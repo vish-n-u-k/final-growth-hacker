@@ -436,6 +436,14 @@ Rebuilt from the owner's brief: show the keywords the site already uses, where i
   - **Editable dates (5 Nov):** "Change date" on any running test (op `change_date`: `id`, `at`; "before" re-read from the check on or before that day) and on a page's "Aiming at this since" (op `kw_since`: `keyword`, `at`; moves the tracked keyword's `addedAt`, so its judge-from date moves too). Inline `DateEdit` in `SearchHubPage.tsx`.
   - Keywords to add come from the Search Agent's keyword ideas (DataForSEO Labs around the starting keywords, kept when the fit check passes), placed on a page sharing 2+ words, else a new post.
 
+## 4f-1. "Things I do myself": stop reminders for work done outside GrowJin (26 Nov)
+
+The owner writes blogs and sends outreach in their own tools and kept getting "not done" in the daily email.
+- **Areas** `blog` / `outreach` / `social` (`lib/daily/done-elsewhere.ts`, pure, also used by the browser; store in `done-elsewhere-store.ts`, `signal_snapshots` `done-elsewhere`: `{ area: { since, until } }`, `until` = last paused day or null).
+- **What's hidden** (`areaOfSignal`): blog = `blog-weekly`, `blog-query:*`, Search Agent `draft:*`; outreach = `outreach-batch`, Lead Agent `approvals`, Search Agent `links`; social = `social-post`. Filtered in `getTodayTasks`, so Today, the daily email and MCP `get_today_tasks` all agree. The daily email also drops the `audit:blog-post` reminder (`areaOfReminder`). Replies (`reply:*`, `link-reply:*`) are never hidden. Signals are not cleared, so turning an area off brings them back.
+- **UI:** `components/DoneElsewhereToggles.tsx` in Settings → Account and Today's Settings (switch per area; "Change…" sets 2 weeks / a month). API `/api/today/done-elsewhere` GET / POST `{ area, on, until? }`. The daily email's task block links to Settings when a hideable task is in it.
+- Checked: `tsc`, the switches in the preview harness with the API faked. Not tried with the database or a real daily email.
+
 ## 4f-0. MCP connection guide for other apps (20 Nov)
 
 `docs/MCP.md`: URL, API key and OAuth sign-in, the JSON-RPC methods, how answers and errors look, every tool (read / changes / costs / sends email), and the rules a client should follow. Update it when a tool is added or the auth changes.

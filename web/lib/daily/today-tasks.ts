@@ -25,6 +25,8 @@ import { isElementEvidence } from '@/lib/audit/elements'
 import { isNotChecked } from '@/lib/modules/types'
 import { isPagePreview } from '@/lib/audit/page-preview'
 import { connectUrl } from '@/lib/integrations/connect-url'
+import { pausedAreas, areaOfSignal } from '@/lib/daily/done-elsewhere'
+import { getDoneElsewhere } from '@/lib/daily/done-elsewhere-store'
 
 // How a task gets done:
 //   code    — Claude changes the website codebase (GitHub repo)
@@ -153,7 +155,7 @@ export async function getTodayTasks(
   }
   const stage: GrowthStage = diagnosis?.stage ?? 'unknown'
 
-  const [[github], allModules, signals, history] = await Promise.all([
+  const [[github], allModules, allSignals, history, elsewhere] = await Promise.all([
     db.select({ metadata: brandIntegrations.metadata })
       .from(brandIntegrations)
       .where(and(
@@ -165,7 +167,14 @@ export async function getTodayTasks(
     db.select().from(modules).where(eq(modules.brandId, brandId)).orderBy(modules.order),
     getOpenSignals(brandId).catch(() => []),
     getSnapshot<TaskHistory>(brandId, 'today-history').then((h) => h ?? {}).catch((): TaskHistory => ({})),
+    getDoneElsewhere(brandId),
   ])
+  // Areas the owner does outside GrowJin ("I do this myself" in Settings) aren't asked for
+  const paused = pausedAreas(elsewhere)
+  const signals = allSignals.filter((s) => {
+    const area = areaOfSignal(s.source, s.signalKey)
+    return !area || !paused.has(area)
+  })
   const githubRepo = (github?.metadata as Record<string, string> | null)?.repo_url ?? null
   const activeModules = allModules.filter((m) => m.status !== 'locked' && m.status !== 'not-applicable')
   const modByType = new Map(activeModules.map((m) => [m.type, m]))

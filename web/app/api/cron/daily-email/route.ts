@@ -10,6 +10,8 @@ import { signReminderToken } from '@/lib/reminders/token'
 import { refreshAuditReminders } from '@/lib/reminders/audit-jobs'
 import { auditJobSource } from '@/lib/reminders/audit-source'
 import { checkBrandFollowups } from '@/lib/gmail/reply-check'
+import { pausedAreas, areaOfReminder, areaOfSignal } from '@/lib/daily/done-elsewhere'
+import { getDoneElsewhere } from '@/lib/daily/done-elsewhere-store'
 import { getTodayTasks, buildTodayPrompt, type TodayTasks, type TaskRoute } from '@/lib/daily/today-tasks'
 import { claudeClickUrl, logActivity } from '@/lib/activity'
 
@@ -497,6 +499,7 @@ function buildTodayTasksSection(today: TodayTasks, brandId: string | null): stri
         </td></tr>
       </table>
       <p style="margin:8px 0 0;font-size:11px;color:#9ca3af;">Opens Claude with today's tasks. Requires the GrowJin connector in Claude.</p>
+      ${today.tasks.some(t => t.kind !== 'item' && areaOfSignal(t.moduleType, t.key)) ? `<p style="margin:6px 0 0;font-size:11px;color:#9ca3af;">Writing blog posts or sending outreach in another tool? <a href="${process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.growjin.com'}/settings?tab=account" style="color:#6b7280;">Tell GrowJin you do it yourself</a> and these reminders stop.</p>` : ''}
     </td></tr>
   </table>`
 }
@@ -619,7 +622,11 @@ export async function GET(req: NextRequest) {
           or(isNull(reminders.snoozedUntil), lte(reminders.snoozedUntil, new Date())),
         ),
       )
-      dueReminders = rows.map(r => ({ ...r, nextDueAt: new Date(r.nextDueAt!) }))
+      // Reminders for areas the owner does outside GrowJin ("I do this myself") stay out
+      const paused = pausedAreas(await getDoneElsewhere(brand.id))
+      dueReminders = rows
+        .filter(r => { const a = areaOfReminder(r.category); return !a || !paused.has(a) })
+        .map(r => ({ ...r, nextDueAt: new Date(r.nextDueAt!) }))
     } catch { /* non-fatal */ }
 
     const html = buildHtml(brand.name, dateLabel, ga4Data, phData, dueReminders, today, brand.id)

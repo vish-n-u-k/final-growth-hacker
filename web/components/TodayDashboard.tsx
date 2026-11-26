@@ -19,6 +19,7 @@ import { connectUrl } from '@/lib/integrations/connect-url'
 import { ListSkeleton, Spinner } from '@/components/ui/loading'
 import Link from 'next/link'
 import DailyEmailToggle from '@/components/DailyEmailToggle'
+import DoneElsewhereToggles from '@/components/DoneElsewhereToggles'
 import ToolHeader from '@/components/ToolHeader'
 import { TrendingUp, ListChecks, PenLine, Share2, CircleCheck, Mail, Search, FileText, Wrench, CircleAlert, Target, Bell, type LucideIcon } from 'lucide-react'
 
@@ -1348,6 +1349,7 @@ export default function TodayDashboard({ initialData, brandName, websiteUrl = nu
       {settingsOpen && (
         <div className="td-settings">
           <DailyEmailToggle initialEnabled={dailyEmailEnabled} email={dailyEmailTo} variant="full" />
+          <DoneElsewhereToggles />
           <div className="td-settings-foot">
             <button type="button" className="btn btn-link" onClick={() => fetchSignals(true)} disabled={refreshing}>
               {refreshing ? <><Spinner />Checking…</> : 'Check for new tasks now'}

@@ -1,5 +1,10 @@
 # What's new in GrowJin
 
+## 26 Nov 2026
+
+### New
+- **Tell GrowJin what you already do yourself.** Writing blog posts or sending outreach in your own tool? In Settings → Account (or Today's Settings), switch on "Things I do myself" for blog posts, outreach emails or social posts. GrowJin stops reminding you about them on Today, in the daily email and in Claude's daily tasks, until you turn it off or for 2 weeks / a month. Replies from people you emailed through GrowJin still show.
+
 ## 20 Nov 2026
 
 ### Fixed

@@ -9,6 +9,7 @@ import { INTEGRATION_GROUPS } from '@/lib/integrations/registry'
 import ThemeToggle from '@/components/ThemeToggle'
 import { Spinner } from '@/components/ui/spinner'
 import DailyEmailToggle from '@/components/DailyEmailToggle'
+import DoneElsewhereToggles from '@/components/DoneElsewhereToggles'
 import UsageSection from '@/components/settings/UsageSection'
 import type { UsageView } from '@/lib/usage'
 
@@ -1475,6 +1476,8 @@ function AccountSection({ userEmail, dailyEmailEnabled: initialDailyEmail, frekt
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '4px' }}>
 
               <DailyEmailToggle variant="full" initialEnabled={initialDailyEmail} email={userEmail} />
+              <div className="st-divider" style={{ margin: '4px 0' }} />
+              <DoneElsewhereToggles />
               <div className="st-divider" style={{ margin: '4px 0' }} />
 
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
