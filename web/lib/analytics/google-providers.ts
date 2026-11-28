@@ -1,4 +1,5 @@
 import { createSign } from 'crypto'
+import { homeVariants, pickProperty } from '@/lib/modules/seo/gsc-indexing'
 
 // ── JWT / token ────────────────────────────────────────────────────────────────
 
@@ -32,23 +33,40 @@ export async function getServiceToken(clientEmail: string, privateKey: string, s
 type GscRow = { keys: string[]; clicks: number; impressions: number; ctr: number; position: number }
 type GscResponse = { rows?: GscRow[] }
 
-async function gscQuery(token: string, siteUrl: string, body: object): Promise<GscResponse | null> {
-  const url     = siteUrl.startsWith('http') ? siteUrl : `https://${siteUrl}`
-  const host    = new URL(url).hostname
-  const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
+// Google's own words when a request fails
+async function googleMessage(res: Response): Promise<string> {
+  const e = await res.json().catch(() => null) as { error?: { message?: string } } | null
+  return e?.error?.message ?? `HTTP ${res.status}`
+}
 
-  for (const siteId of [encodeURIComponent(url), `sc-domain%3A${host}`]) {
-    try {
-      const res = await fetch(
-        `https://www.googleapis.com/webmasters/v3/sites/${siteId}/searchAnalytics/query`,
-        { method: 'POST', headers, body: JSON.stringify(body), signal: AbortSignal.timeout(12000) },
-      )
-      if (!res.ok) continue
-      const data = await res.json() as GscResponse
-      if (data.rows?.length) return data
-    } catch { continue }
+/** The Search Console property that covers the site, from the properties the service account can see. */
+async function gscProperty(token: string, websiteUrl: string): Promise<{ property: string } | { error: string }> {
+  try {
+    const res = await fetch('https://www.googleapis.com/webmasters/v3/sites', { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(10000) })
+    if (!res.ok) return { error: `Couldn't list your Search Console properties: ${await googleMessage(res)}` }
+    const entries = ((await res.json()) as { siteEntry?: { siteUrl: string; permissionLevel: string }[] }).siteEntry ?? []
+    const property = homeVariants(websiteUrl).map(u => pickProperty(entries, u)).find(Boolean)
+    if (property) return { property }
+    return { error: entries.length
+      ? `The connected account can't see a Search Console property for ${websiteUrl}. It sees: ${entries.map(e => e.siteUrl).slice(0, 4).join(', ')}.`
+      : `The connected account can't see any Search Console property. Add it as a user on ${websiteUrl}'s property in Search Console.` }
+  } catch (e) {
+    return { error: `Couldn't reach Search Console (${e instanceof Error ? e.message : 'failed'}).` }
   }
-  return null
+}
+
+async function gscQuery(token: string, property: string, body: object): Promise<{ rows: GscRow[] } | { error: string }> {
+  try {
+    const res = await fetch(
+      `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(property)}/searchAnalytics/query`,
+      // dataState 'all' counts the last 2 days too, which Search Console hasn't finalised yet
+      { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ dataState: 'all', ...body }), signal: AbortSignal.timeout(12000) },
+    )
+    if (!res.ok) return { error: `Search Console refused the request: ${await googleMessage(res)}` }
+    return { rows: ((await res.json()) as GscResponse).rows ?? [] }
+  } catch (e) {
+    return { error: `Couldn't reach Search Console (${e instanceof Error ? e.message : 'failed'}).` }
+  }
 }
 
 export interface GscResult {
@@ -61,6 +79,8 @@ export interface GscResult {
   topQueries: { query: string; clicks: number; impressions: number; position: number }[]
   topPages: { page: string; clicks: number; impressions: number }[]
   clickTrend: { date: string; clicks: number }[]
+  property?: string      // the property read (URL prefix or sc-domain:)
+  errorText?: string     // what went wrong, in plain words, when error is true
 }
 
 /**
@@ -70,28 +90,36 @@ export interface GscResult {
 export async function fetchGsc(clientEmail: string, privateKey: string, siteUrl: string, days: number): Promise<GscResult> {
   const base: GscResult = { connected: true, error: false, clicks: null, impressions: null, avgCtr: null, avgPosition: null, topQueries: [], topPages: [], clickTrend: [] }
   const token = await getServiceToken(clientEmail, privateKey, 'https://www.googleapis.com/auth/webmasters.readonly')
-  if (!token) return { ...base, error: true }
+  if (!token) return { ...base, error: true, errorText: 'Google rejected the service account key. Check it in Settings → Integrations.' }
+  const prop = await gscProperty(token, siteUrl)
+  if ('error' in prop) return { ...base, error: true, errorText: prop.error }
+  const property = prop.property
 
   const endDate   = new Date().toISOString().split('T')[0]
   const startDate = new Date(Date.now() - (days - 1) * 86_400_000).toISOString().split('T')[0]
   const trendDate = new Date(Date.now() - 29  * 86_400_000).toISOString().split('T')[0]  // always 30d
 
-  const [summary, queries, pages, trend] = await Promise.all([
-    gscQuery(token, siteUrl, { startDate, endDate, rowLimit: 1 }),
-    gscQuery(token, siteUrl, { startDate, endDate, dimensions: ['query'], rowLimit: 50, orderBy: [{ fieldName: 'clicks', sortOrder: 'DESCENDING' }] }),
-    gscQuery(token, siteUrl, { startDate, endDate, dimensions: ['page'],  rowLimit: 5,  orderBy: [{ fieldName: 'clicks', sortOrder: 'DESCENDING' }] }),
-    gscQuery(token, siteUrl, { startDate: trendDate, endDate, dimensions: ['date'], rowLimit: 30, orderBy: [{ fieldName: 'date', sortOrder: 'ASCENDING' }] }),
+  const answers = await Promise.all([
+    gscQuery(token, property, { startDate, endDate, rowLimit: 1 }),
+    gscQuery(token, property, { startDate, endDate, dimensions: ['query'], rowLimit: 50, orderBy: [{ fieldName: 'clicks', sortOrder: 'DESCENDING' }] }),
+    gscQuery(token, property, { startDate, endDate, dimensions: ['page'],  rowLimit: 5,  orderBy: [{ fieldName: 'clicks', sortOrder: 'DESCENDING' }] }),
+    gscQuery(token, property, { startDate: trendDate, endDate, dimensions: ['date'], rowLimit: 30, orderBy: [{ fieldName: 'date', sortOrder: 'ASCENDING' }] }),
   ])
+  const failed = answers.find((a): a is { error: string } => 'error' in a)
+  if (failed) return { ...base, property, error: true, errorText: failed.error }
+  const [summary, queries, pages, trend] = answers as { rows: GscRow[] }[]
 
-  const agg = summary?.rows?.[0]
+  const agg = summary.rows[0]
   return {
     ...base,
-    clicks:      agg ? Math.round(agg.clicks)              : null,
-    impressions: agg ? Math.round(agg.impressions)         : null,
+    property,
+    // No rows = nobody saw the site in Google in this period (a real 0, not missing data)
+    clicks:      agg ? Math.round(agg.clicks)              : 0,
+    impressions: agg ? Math.round(agg.impressions)         : 0,
     avgCtr:      agg ? Math.round(agg.ctr * 100)           : null,
     avgPosition: agg ? Math.round(agg.position * 10) / 10 : null,
     // Searches with operators (site:, inurl:, intitle:…) come from SEO and lead tools, ours included, not people
-    topQueries: (queries?.rows ?? [])
+    topQueries: queries.rows
       .filter(r => !/(^|\s)-?(site|inurl|intitle|intext|allinurl|allintitle|related|cache):/i.test(r.keys[0] ?? ''))
       .sort((a, b) => b.clicks - a.clicks || b.impressions - a.impressions)
       .slice(0, 5).map(r => ({
@@ -100,12 +128,12 @@ export async function fetchGsc(clientEmail: string, privateKey: string, siteUrl:
       impressions: Math.round(r.impressions),
       position:    Math.round(r.position * 10) / 10,
     })),
-    topPages: (pages?.rows ?? []).slice(0, 5).map(r => ({
+    topPages: pages.rows.slice(0, 5).map(r => ({
       page:        r.keys[0] ?? '',
       clicks:      Math.round(r.clicks),
       impressions: Math.round(r.impressions),
     })),
-    clickTrend: (trend?.rows ?? []).map(r => ({
+    clickTrend: trend.rows.map(r => ({
       date:   r.keys[0] ?? '',
       clicks: Math.round(r.clicks),
     })),

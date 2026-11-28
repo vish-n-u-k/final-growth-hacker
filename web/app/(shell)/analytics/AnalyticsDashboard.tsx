@@ -30,6 +30,9 @@ export interface ModuleHealth {
   locked: boolean
 }
 
+// Shown blurred behind the "connect Search Console" box only
+const SAMPLE_TREND = [32, 45, 51, 74, 58, 61, 60, 70, 44, 38].map((clicks, i) => ({ date: `d${i}`, clicks }))
+
 interface GscData {
   connected: boolean
   error?: boolean
@@ -44,6 +47,8 @@ interface GscData {
   topQueries: { query: string; clicks: number; impressions: number; position: number }[]
   topPages: { page: string; clicks: number; impressions: number }[]
   clickTrend: { date: string; clicks: number }[]
+  property?: string
+  errorText?: string
 }
 
 interface Ga4Data {
@@ -945,9 +950,13 @@ export default function AnalyticsDashboard({ brand, modules, dailyEmailEnabled: 
               <div style={{ background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 14, padding: '18px 20px' }}>
                 <h3 style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)', marginBottom: 4 }}>Click trend</h3>
                 <p style={{ fontSize: 12, color: 'var(--text-dim)', marginBottom: 16 }}>Organic clicks — last 30 days</p>
-                <div style={{ height: 160, filter: !gsc?.connected ? 'blur(4px)' : 'none' }}>
+                {gsc?.connected && !gsc.error && !gsc.clickTrend.length ? (
+                  <p style={{ height: 160, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: 0, fontSize: 12, color: 'var(--text-faint)', textAlign: 'center' }}>No clicks from Google in the last 30 days.</p>
+                ) : (
+                <div style={{ height: 160, filter: !gsc?.connected || gsc.error ? 'blur(4px)' : 'none' }}>
                   <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart data={gsc?.connected && gsc.clickTrend.length ? gsc.clickTrend : Array.from({ length: 10 }, (_, i) => ({ date: `d${i}`, clicks: Math.round(Math.random() * 80 + 20) }))} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
+                    {/* The made-up line only ever sits blurred behind the "connect" / error box */}
+                    <AreaChart data={gsc?.connected && !gsc.error ? gsc.clickTrend : SAMPLE_TREND} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
                       <defs>
                         <linearGradient id="gscFill" x1="0" y1="0" x2="0" y2="1">
                           <stop offset="0%"   stopColor="var(--green)" stopOpacity={0.25} />
@@ -961,14 +970,18 @@ export default function AnalyticsDashboard({ brand, modules, dailyEmailEnabled: 
                     </AreaChart>
                   </ResponsiveContainer>
                 </div>
+                )}
               </div>
 
               {/* Top queries */}
               <div style={{ background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 14, padding: '18px 20px' }}>
                 <h3 style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)', marginBottom: 4 }}>Top queries</h3>
                 <p style={{ fontSize: 12, color: 'var(--text-dim)', marginBottom: 14 }}>Most clicks, then most times seen · last 7 days</p>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 10, filter: !gsc?.connected ? 'blur(4px)' : 'none' }}>
-                  {(gsc?.connected && gsc.topQueries.length ? gsc.topQueries : [
+                {gsc?.connected && !gsc.error && !gsc.topQueries.length && (
+                  <p style={{ margin: 0, fontSize: 12, color: 'var(--text-faint)' }}>No searches showed your site in the last 7 days.</p>
+                )}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10, filter: !gsc?.connected || gsc.error ? 'blur(4px)' : 'none' }}>
+                  {(gsc?.connected && !gsc.error ? gsc.topQueries : [
                     { query: 'example query one', clicks: 120, impressions: 1400, position: 3.2 },
                     { query: 'example query two', clicks: 84, impressions: 920, position: 5.1 },
                     { query: 'example query three', clicks: 61, impressions: 740, position: 7.8 },
@@ -994,8 +1007,9 @@ export default function AnalyticsDashboard({ brand, modules, dailyEmailEnabled: 
                   <Search size={22} style={{ color: gsc?.error ? '#f87171' : 'var(--text-faint)', marginBottom: 10 }} />
                   {gsc?.error ? (
                     <>
-                      <p style={{ fontSize: 14, fontWeight: 600, color: '#f87171', marginBottom: 4 }}>GSC auth failed</p>
-                      <p style={{ fontSize: 12, color: 'var(--text-dim)' }}>Check your service account key in Settings → Integrations</p>
+                      <p style={{ fontSize: 14, fontWeight: 600, color: '#f87171', marginBottom: 4 }}>Couldn’t read Search Console</p>
+                      <p style={{ fontSize: 12, color: 'var(--text-dim)', maxWidth: 420 }}>{gsc.errorText ?? 'Check your service account key in Settings → Integrations.'}</p>
+                      <p style={{ fontSize: 12, marginTop: 6 }}><a href={connectUrl('gsc_api')} style={{ color: 'var(--accent-foreground)', fontWeight: 600, textDecoration: 'none' }}>Open the Search Console settings →</a></p>
                     </>
                   ) : (
                     <>

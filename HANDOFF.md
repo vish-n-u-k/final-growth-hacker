@@ -436,6 +436,14 @@ Rebuilt from the owner's brief: show the keywords the site already uses, where i
   - **Editable dates (5 Nov):** "Change date" on any running test (op `change_date`: `id`, `at`; "before" re-read from the check on or before that day) and on a page's "Aiming at this since" (op `kw_since`: `keyword`, `at`; moves the tracked keyword's `addedAt`, so its judge-from date moves too). Inline `DateEdit` in `SearchHubPage.tsx`.
   - Keywords to add come from the Search Agent's keyword ideas (DataForSEO Labs around the starting keywords, kept when the fit check passes), placed on a page sharing 2+ words, else a new post.
 
+## 4f-2. Analytics: Search Console property and no sample data (28 Nov)
+
+The owner's screenshot (Flower Resume, Website tab): KPIs "—" with a random chart (`d0…d9`) and "example query one/two/three" shown unblurred.
+- **Cause:** `fetchGsc` (`lib/analytics/google-providers.ts`, used by `/api/analytics/auth-dashboard`, `/website`) guessed the property (`https://<site as typed>` without the trailing slash, then `sc-domain:<host>`) and turned every Google failure into empty data with `error: false`. The page then fell back to sample data whenever the lists were empty.
+- **Now:** lists the service account's properties and picks one with `homeVariants` + `pickProperty` (`homeVariants` moved from `get_gsc_data.ts` to `lib/modules/seo/gsc-indexing.ts`, shared), as the MCP tools do since 4j. Returns `property` and `errorText` (Google's message, or which properties it can see). Queries use `dataState: 'all'` so the last 2 days count. No rows → clicks / impressions 0. Snapshot `_v` 14 so cached snapshots refetch.
+- **Page** (`app/(shell)/analytics/AnalyticsDashboard.tsx`): sample data only blurred behind the connect / error box (`SAMPLE_TREND`, fixed values); connected with no data says "No clicks from Google in the last 30 days" / "No searches showed your site in the last 7 days"; the error box shows `errorText`. `/authAnalytics` no longer shows sample data when connected.
+- Tested `fetchGsc` with Google faked (www prefix for a bare site, domain property, no match, none, no searches, refused). Page not checked in the browser; not run against the real Flower Resume property.
+
 ## 4f-1. "Things I do myself": stop reminders for work done outside GrowJin (26 Nov)
 
 The owner writes blogs and sends outreach in their own tools and kept getting "not done" in the daily email.

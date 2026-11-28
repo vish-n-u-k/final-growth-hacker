@@ -1,5 +1,10 @@
 # What's new in GrowJin
 
+## 28 Nov 2026
+
+### Fixed
+- **Search Console numbers on Analytics.** The Website tab could show "—" for clicks and impressions next to a made-up chart and "example query" rows, even with Search Console connected. It now finds the right Search Console property (with or without www, and domain properties), shows your real numbers, says plainly when nobody searched for you in that period, and tells you what's wrong when Google refuses instead of showing sample data.
+
 ## 26 Nov 2026
 
 ### New

@@ -2,7 +2,7 @@ import { db } from '@/lib/db'
 import { brandIntegrations, brands } from '@/lib/db/schema'
 import { eq, and } from 'drizzle-orm'
 import { getServiceToken } from '@/lib/analytics/google-providers'
-import { pickProperty } from '@/lib/modules/seo/gsc-indexing'
+import { pickProperty, homeVariants } from '@/lib/modules/seo/gsc-indexing'
 
 // MCP get_gsc_data. Finds the Search Console property the service account can see for the brand's
 // site (a URL-prefix property, or a domain property sc-domain:example.com), the same way the
@@ -17,17 +17,6 @@ export type GscRow = { keys?: string[]; clicks: number; impressions: number; ctr
 type SiteEntry = { siteUrl: string; permissionLevel: string }
 
 /** The brand's home page as URL variants (as given, https, with and without www) to match a property. */
-function homeVariants(websiteUrl: string): string[] {
-  const raw = websiteUrl.trim()
-  const url = /^https?:\/\//.test(raw) ? raw : `https://${raw}`
-  try {
-    const u = new URL(url)
-    const bare = u.hostname.replace(/^www\./, '')
-    const path = u.pathname.endsWith('/') ? u.pathname : `${u.pathname}/`
-    return [...new Set([`${u.protocol}//${u.hostname}${path}`, `https://${bare}/`, `https://www.${bare}/`, `http://${bare}/`, `http://www.${bare}/`])]
-  } catch { return [] }
-}
-
 async function googleError(res: Response): Promise<string> {
   const e = await res.json().catch(() => null) as { error?: { message?: string } } | null
   return `Google answered ${res.status}: ${e?.error?.message ?? res.statusText}`

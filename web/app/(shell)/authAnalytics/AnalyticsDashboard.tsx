@@ -2534,7 +2534,7 @@ export default function AnalyticsDashboard({ brand, modules, dailyEmailEnabled: 
                 <p style={{ fontSize: 12, color: 'var(--text-dim)', marginBottom: 16 }}>Organic clicks — last 30 days</p>
                 <div style={{ height: 160, filter: !gsc?.connected ? 'blur(4px)' : 'none' }}>
                   <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart data={gsc?.connected && gsc.clickTrend.length ? gsc.clickTrend : MOCK_GSC_CLICK_TREND} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
+                    <AreaChart data={gsc?.connected && !gsc.error ? gsc.clickTrend : MOCK_GSC_CLICK_TREND} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
                       <defs>
                         <linearGradient id="gscFill" x1="0" y1="0" x2="0" y2="1">
                           <stop offset="0%"   stopColor="var(--green)" stopOpacity={0.25} />
@@ -2558,7 +2558,7 @@ export default function AnalyticsDashboard({ brand, modules, dailyEmailEnabled: 
                   <span>Query</span><span>Clicks</span><span>Impr</span><span>Pos</span>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8, filter: !gsc?.connected ? 'blur(4px)' : 'none' }}>
-                  {(gsc?.connected && gsc.topQueries.length ? gsc.topQueries : [
+                  {(gsc?.connected && !gsc.error ? gsc.topQueries : [
                     { query: 'example query one',   clicks: 120, impressions: 1400, position: 3.2 },
                     { query: 'example query two',   clicks: 84,  impressions: 920,  position: 5.1 },
                     { query: 'example query three', clicks: 61,  impressions: 740,  position: 7.8 },
@@ -2583,7 +2583,7 @@ export default function AnalyticsDashboard({ brand, modules, dailyEmailEnabled: 
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr auto auto', gap: '6px 24px', fontSize: 11, fontWeight: 600, color: 'var(--text-faint)', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: 8, paddingBottom: 8, borderBottom: '1px solid var(--line)' }}>
                     <span>Page</span><span>Clicks</span><span>Impressions</span>
                   </div>
-                  {(gsc?.connected && gsc.topPages.length ? gsc.topPages : [
+                  {(gsc?.connected && !gsc.error ? gsc.topPages : [
                     { page: '/home',              clicks: 340, impressions: 2800 },
                     { page: '/pricing',           clicks: 210, impressions: 1900 },
                     { page: '/blog/example-post', clicks: 130, impressions: 980  },

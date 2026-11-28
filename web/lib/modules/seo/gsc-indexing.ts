@@ -46,6 +46,18 @@ export async function gscFetch<T>(token: string, url: string, init?: RequestInit
 
 // Picks the Search Console property that covers this URL: the longest URL-prefix property it
 // starts with, else a domain property (sc-domain:example.com) for its host.
+/** The home page written each way a URL-prefix property could be set up (with / without www, http / https). */
+export function homeVariants(websiteUrl: string): string[] {
+  const raw = websiteUrl.trim()
+  const url = /^https?:\/\//.test(raw) ? raw : `https://${raw}`
+  try {
+    const u = new URL(url)
+    const bare = u.hostname.replace(/^www\./, '')
+    const path = u.pathname.endsWith('/') ? u.pathname : `${u.pathname}/`
+    return [...new Set([`${u.protocol}//${u.hostname}${path}`, `https://${bare}/`, `https://www.${bare}/`, `http://${bare}/`, `http://www.${bare}/`])]
+  } catch { return [] }
+}
+
 export function pickProperty(entries: { siteUrl: string; permissionLevel: string }[], pageUrl: string): string | null {
   const usable = entries.filter(e => e.permissionLevel !== 'siteUnverifiedUser')
   const prefix = usable
