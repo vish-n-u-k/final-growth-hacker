@@ -1,5 +1,10 @@
 # What's new in GrowJin
 
+## 30 Nov 2026
+
+### Fixed
+- **Sign-ups from ChatGPT (and other links with a UTM tag) no longer show as "Direct".** When your app saves where someone came from at sign-up (`signup_utm_source` in PostHog), or PostHog has a UTM for them from a later visit, GrowJin now uses it. Before, it only read PostHog's first visit, which is often a page inside your app after sign-in with no source. This shows in the users table, sign-ups by source, Today's new sign-ups and user journeys.
+
 ## 26 Nov 2026
 
 ### New

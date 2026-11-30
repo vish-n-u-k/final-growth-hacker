@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { getBrandForUser } from '@/lib/server-session'
 import { posthogForBrand } from '@/lib/posthog/client'
+import { personUtmSql } from '@/lib/posthog/source'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 30
@@ -77,7 +78,7 @@ export async function GET(request: NextRequest) {
 
   const [personRows, activityRows, recentRows] = await Promise.all([
     ph.q(`SELECT coalesce(toString(properties.$name), ''), coalesce(toString(properties.$email), ''), toString(created_at),
-                 coalesce(toString(properties.$initial_utm_source), ''), coalesce(toString(properties.$initial_utm_medium), ''),
+                 ${personUtmSql('properties')}, coalesce(toString(properties.$initial_utm_medium), ''),
                  coalesce(toString(properties.$initial_utm_campaign), ''), coalesce(toString(properties.$initial_referring_domain), ''),
                  coalesce(toString(properties.$initial_referrer), ''), coalesce(toString(properties.$initial_current_url), ''),
                  coalesce(toString(properties.$geoip_country_name), ''), coalesce(toString(properties.$geoip_city_name), ''),

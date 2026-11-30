@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { db } from '@/lib/db'
 import { brands, brandIntegrations } from '@/lib/db/schema'
 import { eq, and } from 'drizzle-orm'
+import { personUtmSql } from '@/lib/posthog/source'
 
 export const dynamic = 'force-dynamic'
 
@@ -144,7 +145,7 @@ export async function GET(request: NextRequest) {
         ${personsPlanExpr},
         properties.$initial_referring_domain,
         properties.$initial_current_url,
-        properties.$initial_utm_source,
+        ${personUtmSql('properties')},
         properties.$initial_device_type
       FROM persons
       WHERE is_identified = 1
@@ -179,7 +180,7 @@ export async function GET(request: NextRequest) {
         ${eventsPlanExpr},
         person.properties.$initial_referring_domain,
         person.properties.$initial_current_url,
-        person.properties.$initial_utm_source,
+        ${personUtmSql('person.properties')},
         properties.$device_type
       FROM events
       WHERE event = '$identify'
@@ -216,7 +217,7 @@ export async function GET(request: NextRequest) {
         count() as sessions,
         any(person.properties.$initial_referring_domain),
         any(person.properties.$initial_current_url),
-        any(person.properties.$initial_utm_source),
+        any(${personUtmSql('person.properties')}),
         groupUniqArray(5)(event) as top_events,
         any(properties.$device_type)
       FROM events
@@ -253,7 +254,7 @@ export async function GET(request: NextRequest) {
         ${eventsPlanExpr},
         person.properties.$initial_referring_domain,
         person.properties.$initial_current_url,
-        person.properties.$initial_utm_source,
+        ${personUtmSql('person.properties')},
         properties.$device_type
       FROM events
       WHERE event IN ('account_deleted', 'user_deleted', 'delete_account')
@@ -291,7 +292,7 @@ export async function GET(request: NextRequest) {
         any(${eventsPlanExpr}),
         any(person.properties.$initial_referring_domain),
         any(person.properties.$initial_current_url),
-        any(person.properties.$initial_utm_source),
+        any(${personUtmSql('person.properties')}),
         groupUniqArray(5)(event) as top_events,
         any(properties.$device_type)
       FROM events

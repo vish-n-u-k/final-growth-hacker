@@ -4,7 +4,7 @@ import { createClient } from '@/lib/supabase/server'
 import { db } from '@/lib/db'
 import { brands, brandIntegrations } from '@/lib/db/schema'
 import { eq, and } from 'drizzle-orm'
-import { normalizeSource } from '@/lib/posthog/source'
+import { normalizeSource, personUtmSql } from '@/lib/posthog/source'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 55
@@ -190,7 +190,7 @@ export async function GET(request: NextRequest) {
             ),
             toString(created_at),
             coalesce(toString(properties.$initial_referring_domain), ''),
-            coalesce(toString(properties.$initial_utm_source), ''),
+            ${personUtmSql('properties')},
             coalesce(toString(properties.$initial_utm_medium), ''),
             coalesce(toString(properties.$geoip_country_name), ''),
             coalesce(toString(properties.$initial_current_url), '')
@@ -225,7 +225,7 @@ export async function GET(request: NextRequest) {
         // Signups per source (30d)
         hogqlRows(host, projectId, key, `
           SELECT
-            coalesce(toString(properties.$initial_utm_source), ''),
+            ${personUtmSql('properties')},
             coalesce(toString(properties.$initial_referring_domain), ''),
             count()
           FROM persons
@@ -249,7 +249,7 @@ export async function GET(request: NextRequest) {
         // Active users per source (7d)
         hogqlRows(host, projectId, key, `
           SELECT
-            coalesce(toString(p.properties.$initial_utm_source), ''),
+            ${personUtmSql('p.properties')},
             coalesce(toString(p.properties.$initial_referring_domain), ''),
             count(DISTINCT e.person_id)
           FROM events e

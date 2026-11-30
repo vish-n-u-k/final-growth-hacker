@@ -3,7 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { db } from '@/lib/db'
 import { brands, brandIntegrations } from '@/lib/db/schema'
 import { eq, and } from 'drizzle-orm'
-import { normalizeSource } from '@/lib/posthog/source'
+import { normalizeSource, personUtmSql } from '@/lib/posthog/source'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 30
@@ -81,7 +81,7 @@ export async function GET(request: NextRequest) {
         coalesce(toString(properties.$name), ''),
         toString(created_at),
         coalesce(toString(properties.$initial_referring_domain), ''),
-        coalesce(toString(properties.$initial_utm_source), ''),
+        ${personUtmSql('properties')},
         coalesce(toString(properties.$initial_utm_medium), ''),
         coalesce(toString(properties.$geoip_country_name), ''),
         coalesce(toString(properties.$initial_current_url), '')

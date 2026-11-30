@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { getBrandForUser } from '@/lib/server-session'
 import { buildPostHogFilter } from '@/lib/posthog/filter'
-import { normalizeSource } from '@/lib/posthog/source'
+import { normalizeSource, personUtmSql } from '@/lib/posthog/source'
 import { posthogForBrand } from '@/lib/posthog/client'
 import { db } from '@/lib/db'
 import { brandIntegrations } from '@/lib/db/schema'
@@ -97,7 +97,7 @@ export async function GET(request: NextRequest) {
     q(`SELECT count(DISTINCT if(created_at >= ${since}, ${personKey}, null)), count(DISTINCT if(created_at < ${since}, ${personKey}, null))
        FROM persons WHERE is_identified = 1 AND created_at >= ${priorFrom} ${personAnd}`),
     q(`SELECT coalesce(toString(properties.$name), ''), coalesce(toString(properties.$email), ''), toString(created_at),
-              coalesce(toString(properties.$initial_utm_source), ''), coalesce(toString(properties.$initial_referring_domain), ''),
+              ${personUtmSql('properties')}, coalesce(toString(properties.$initial_referring_domain), ''),
               coalesce(toString(properties.$geoip_country_name), ''), coalesce(toString(properties.$initial_current_url), ''), toString(id)
        FROM persons WHERE is_identified = 1 AND created_at >= ${since} ${personAnd}
        ORDER BY created_at DESC LIMIT 40`),
@@ -124,7 +124,7 @@ export async function GET(request: NextRequest) {
        FROM events WHERE event = '$identify' AND timestamp >= ${priorFrom} AND ${existingUsers}`),
     q(`SELECT toString(person_id), toString(max(timestamp)), count(),
               any(coalesce(toString(person.properties.$name), '')), any(coalesce(toString(person.properties.$email), '')),
-              any(coalesce(toString(person.properties.$initial_utm_source), '')), any(coalesce(toString(person.properties.$initial_referring_domain), '')),
+              any(${personUtmSql('person.properties')}), any(coalesce(toString(person.properties.$initial_referring_domain), '')),
               any(coalesce(toString(properties.$geoip_country_name), '')), any(coalesce(toString(properties.$device_type), ''))
        FROM events WHERE event = '$identify' AND timestamp >= ${since} AND ${existingUsers}
        GROUP BY person_id ORDER BY max(timestamp) DESC LIMIT 8`),
