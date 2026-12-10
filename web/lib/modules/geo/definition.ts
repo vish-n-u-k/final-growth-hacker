@@ -1,4 +1,5 @@
 import type { ModuleDefinition } from '../types'
+import { BRAND } from '@/lib/brand'
 
 export const GEO_MODULE: ModuleDefinition = {
   type: 'geo',
@@ -395,7 +396,7 @@ Rules:
           slug: 'competitor-gap',
           label: 'Side by Side with Your Competitors',
           order: 2,
-          description: 'GrowJin loads up to 3 competitor websites and compares the things AI engines look for. Competitors come from GEO setup, then Competitor Analysis; if there are none, GrowJin suggests likely ones.',
+          description: `${BRAND.name} loads up to 3 competitor websites and compares the things AI engines look for. Competitors come from GEO setup, then Competitor Analysis; if there are none, ${BRAND.name} suggests likely ones.`,
           items: [
             { slug: 'geo-gap-llms', label: 'AI guidance file (llms.txt) is as good as competitors\'', prompt: 'Rule engine check.', order: 1, weight: 2 },
             { slug: 'geo-gap-schema', label: 'Structured data matches what competitors have', prompt: 'Rule engine check.', order: 2, weight: 2 },

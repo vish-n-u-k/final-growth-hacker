@@ -1,10 +1,11 @@
+import { BRAND } from '@/lib/brand'
 // The Lead Finder search: Claude's instructions for finding leads with the dataforseo, hunter and apify
 // tools (lib/leads/engine.ts runs it). The owner's "Growjin Lead Engine" prompt, with three changes:
 // the profile goes in section 8 (it said 9), the app removes repeats (section 2), and the app stops a
 // run at its spending cap (section 7). Plus word limits on every lead field (section 8 notes), since users
 // complain about too much text. Edit the logic here; the code only runs it and saves the answer.
 
-export const ENGINE_PROMPT = `# Growjin Lead Engine
+export const ENGINE_PROMPT = `# ${BRAND.name} Lead Engine
 
 ## 1. Your job
 

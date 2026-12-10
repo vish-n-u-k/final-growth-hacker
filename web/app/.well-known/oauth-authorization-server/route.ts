@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand'
 export const dynamic = 'force-dynamic'
 
 const CORS = {
@@ -10,7 +11,7 @@ export function OPTIONS() {
 }
 
 export function GET() {
-  const base = (process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.growjin.com').replace(/\/$/, '')
+  const base = (process.env.NEXT_PUBLIC_APP_URL ?? `https://app.${BRAND.domain}`).replace(/\/$/, '')
 
   return Response.json(
     {

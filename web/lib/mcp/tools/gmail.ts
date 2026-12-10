@@ -8,6 +8,7 @@ import { daysFrom, loadBrandContext, textToHtml } from '@/lib/agents/context'
 import { readLeadData, updateLeadData } from '@/lib/agents/store'
 import { leadFallback, OPT_OUT } from '@/lib/agents/lead-agent'
 import { readMcpSendPermission } from '@/lib/mcp/gmail-permission'
+import { BRAND } from '@/lib/brand'
 
 // MCP tools gmail_status and send_email: send from the brand's connected Gmail, only once the user has
 // switched on "Let Claude send email" in Settings → Connect Claude. Sent emails are saved to
@@ -63,13 +64,13 @@ async function status(brandId: string, via: Via = 'mcp'): Promise<Status> {
   if (connected) {
     try { await getValidGmailToken(brandId) } catch (e) {
       connected = false
-      problem = `Gmail needs reconnecting (${e instanceof Error ? e.message : 'token expired'}). Reconnect it in GrowJin → Email Outreach.`
+      problem = `Gmail needs reconnecting (${e instanceof Error ? e.message : 'token expired'}). Reconnect it in ${BRAND.name} → Email Outreach.`
     }
-  } else problem = 'Gmail is not connected. Connect it in GrowJin → Email Outreach.'
+  } else problem = `Gmail is not connected. Connect it in ${BRAND.name} → Email Outreach.`
   const scopes = row?.scopes ?? []
   const canSend = connected && (!scopes.length || scopes.some(s => SEND_SCOPES.includes(s)))
-  if (connected && !canSend) problem = 'Gmail is connected without permission to send. Reconnect it in GrowJin → Email Outreach and allow sending.'
-  if (canSend && !perm.on) problem = `The user hasn't allowed Claude to send email yet. They can switch on "Let Claude send email" in GrowJin → Settings → Connect Claude (${SETTINGS_URL}).`
+  if (connected && !canSend) problem = `Gmail is connected without permission to send. Reconnect it in ${BRAND.name} → Email Outreach and allow sending.`
+  if (canSend && !perm.on) problem = `The user hasn't allowed Claude to send email yet. They can switch on "Let Claude send email" in ${BRAND.name} → Settings → Connect Claude (${SETTINGS_URL}).`
   return {
     connected, address, can_send: canSend, sending_allowed: perm.on,
     daily_limit: perm.dailyLimit, sent_today: sent, left_today: Math.max(0, perm.dailyLimit - sent),

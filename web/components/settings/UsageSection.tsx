@@ -4,6 +4,7 @@
 // AI, Hunter credits), split by tool, by DataForSEO API and by AI feature, plus past months.
 
 import type { UsageView } from '@/lib/usage'
+import { BRAND } from '@/lib/brand'
 
 const usd = (n: number) => (n <= 0 ? '$0' : n < 0.01 ? `$${n.toFixed(3)}` : `$${n.toFixed(2)}`)
 const credits = (n: number) => `${n} Hunter credit${n === 1 ? '' : 's'}`
@@ -43,7 +44,7 @@ export default function UsageSection({ usage }: { usage: UsageView | null }) {
     <div className="st-section">
       <div className="st-section-hd">
         <h2 className="st-section-title">Usage &amp; costs</h2>
-        <p className="st-section-desc">What GrowJin spent on outside services for this account. Months run from the 1st (UTC).</p>
+        <p className="st-section-desc">What {BRAND.name} spent on outside services for this account. Months run from the 1st (UTC).</p>
       </div>
 
       {!usage ? (

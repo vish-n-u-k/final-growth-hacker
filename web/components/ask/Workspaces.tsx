@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { LeadList, ThreadList, ToolLead, ToolThread } from '@/lib/mcp/tools/inbox'
 import { copy, LeadPanel, ReplyPanel, tool, Top } from './AskPanel'
+import { BRAND } from '@/lib/brand'
 
 // Ask's workspaces (design-previews/seo-ask/ask-everything-here.html): Leads, Email and Write, in a
 // panel over Ask, so nothing sends people to the old pages. Everything is read and done through the
@@ -124,7 +125,7 @@ function FindLeads({ onBack, onClose, onChange }: { onBack: () => void; onClose:
     setError(''); setStarted(true)
     const r = await fetch('/api/leads/engine', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'start' }) })
     const j = await r.json().catch(() => ({})) as { job?: EngineStatus; error?: string; queued?: boolean }
-    if (j.queued) { setStarted(false); return setQueued(j.error ?? 'Sent to the GrowJin team.') }
+    if (j.queued) { setStarted(false); return setQueued(j.error ?? `Sent to the ${BRAND.name} team.`) }
     if (!r.ok || !j.job) { setStarted(false); return setError(j.error ?? 'Couldn’t start a search.') }
     setJob(j.job); timer.current = setTimeout(poll, 4000)
   }
@@ -181,7 +182,7 @@ function SentLeads({ onBack, onClose }: { onBack: () => void; onClose: () => voi
           {rows.slice(0, 80).map(l => (
             <div key={l.id} className={`ask-row is-static${l.status === 'replied' ? ' is-reply' : ''}`}>
               <span><b>{l.name}</b><small>{l.reply_says ? `“${l.reply_says}”` : l.why}</small></span>
-              <em>{word[l.status] ?? l.status}{l.sent_at ? ` · ${ago(l.sent_at)}` : ''}{l.skipped_by === 'GrowJin' ? ' by GrowJin' : ''}</em>
+              <em>{word[l.status] ?? l.status}{l.sent_at ? ` · ${ago(l.sent_at)}` : ''}{l.skipped_by === `${BRAND.name}` ? ` by ${BRAND.name}` : ''}</em>
             </div>
           ))}
         </div>
@@ -431,7 +432,7 @@ function PostView({ t, onBack, onClose }: { t: Topic; onBack: () => void; onClos
     const r = await tool<{ ok?: boolean; message?: string }>('mark_blog_published', { blog_id: t.blog_id, ...(url ? { live_url: url } : {}) })
     setBusy('')
     if (r.error) return setError(r.error)
-    setSaid('Marked as published. GrowJin checks it’s live and on Google.'); setAsking(false)
+    setSaid(`Marked as published. ${BRAND.name} checks it’s live and on Google.`); setAsking(false)
   }
 
   return (
@@ -457,7 +458,7 @@ function PostView({ t, onBack, onClose }: { t: Topic; onBack: () => void; onClos
               <button type="button" className="ask-btn" disabled={!!busy} onClick={published}>Done</button>
             </div>
           )}
-          {!t.blog_id && <p className="ask-faint">Not saved in GrowJin: copy it before closing.</p>}
+          {!t.blog_id && <p className="ask-faint">Not saved in {BRAND.name}: copy it before closing.</p>}
         </>}
       {error && <p className="ask-err" role="alert">{error}</p>}
       {said && !error && <p className="ask-said" role="status">{said}</p>}

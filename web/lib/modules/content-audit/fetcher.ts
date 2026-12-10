@@ -6,6 +6,7 @@ import { fetchGscPageTraffic, type GscPageRow } from '@/lib/modules/seo/keyword-
 import { readHomepage } from '@/lib/modules/brand-audit/fetcher'
 import { isJsShell } from '@/lib/audit/js-shell'
 import { detectBlock, type BlockInfo } from '@/lib/audit/blocked'
+import { BRAND } from '@/lib/brand'
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -60,7 +61,7 @@ export interface ContentAuditFetchResult {
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
-const UA = 'Mozilla/5.0 (compatible; GrowJinBot/1.0; +https://growjin.com)'
+const UA = `Mozilla/5.0 (compatible; ${BRAND.name}Bot/1.0; +https://${BRAND.domain})`
 const PAGE_TIMEOUT_MS = 8000
 const MAX_PAGES = 40
 const MAX_KEY_PAGES = 10  // marketing pages read before the posts

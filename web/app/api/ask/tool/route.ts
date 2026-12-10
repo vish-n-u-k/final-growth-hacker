@@ -8,6 +8,7 @@ import { db } from '@/lib/db'
 import { modules } from '@/lib/db/schema'
 import { getAnalysisMode } from '@/lib/modules/analysis-mode'
 import { queueAnalysisRequest } from '@/lib/modules/analysis-queue'
+import { BRAND } from '@/lib/brand'
 
 // Ask's panels, and actions Claude proposed that the owner approved, call the MCP tools through here:
 // POST { name, args } → the tool's answer. Only the tools in UI_TOOLS; each is the person's own click.
@@ -32,7 +33,7 @@ export async function POST(req: NextRequest) {
       if (!mod) return NextResponse.json({ error: `No roadmap step called “${String(input.module_type ?? '')}”.` })
       if (mod.type !== 'foundation') {
         await queueAnalysisRequest({ userId: user?.id ?? '', userEmail: user?.email ?? '', moduleId: mod.id, moduleName: mod.name ?? mod.type })
-        return NextResponse.json({ message: `Sent to the GrowJin team: they’ll re-check ${mod.name ?? mod.type} and email you when it’s done.` })
+        return NextResponse.json({ message: `Sent to the ${BRAND.name} team: they’ll re-check ${mod.name ?? mod.type} and email you when it’s done.` })
       }
     }
   }

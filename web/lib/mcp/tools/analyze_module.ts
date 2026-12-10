@@ -23,6 +23,7 @@ import { withAIContext } from '@/lib/ai/client'
 import type { ModuleAnalysisResult, DynamicModuleAnalysisResult } from '@/lib/modules/types'
 import { getAllItems } from '@/lib/modules/types'
 import { moduleScore } from '@/lib/modules/score'
+import { BRAND } from '@/lib/brand'
 
 async function runModuleAnalysis(
   moduleType: string,
@@ -103,7 +104,7 @@ export async function analyzeModule(brandId: string, moduleType: string) {
 
   // Pro gate — a no-op unless BILLING_ENABLED=true.
   if (!canUseModule(await getAccess(brand.id), mod.type)) {
-    return { error: `${mod.name} is part of GrowJin Pro. Upgrade in the GrowJin app (Pricing) to analyse it.` }
+    return { error: `${mod.name} is part of ${BRAND.name} Pro. Upgrade in the ${BRAND.name} app (Pricing) to analyse it.` }
   }
 
   const def = MODULE_MAP[mod.type]

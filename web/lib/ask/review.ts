@@ -17,6 +17,7 @@ import { logAnthropicUsage, withAIContext } from '@/lib/ai/client'
 import { loadBrandContext } from '@/lib/agents/context'
 import { getSnapshot, saveSnapshot } from '@/lib/signals'
 import { memoryBlock } from './memory'
+import { BRAND } from '@/lib/brand'
 
 const MODEL = 'claude-opus-5-5'
 const KEY = 'ask:review'
@@ -79,7 +80,7 @@ export async function readPage(url: string): Promise<Record<string, unknown>> {
   const started = Date.now()
   let res: Response
   try {
-    res = await fetch(u, { redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (compatible; GrowJinBot/1.0; +https://growjin.com)', Accept: 'text/html' }, signal: AbortSignal.timeout(12_000) })
+    res = await fetch(u, { redirect: 'follow', headers: { 'User-Agent': `Mozilla/5.0 (compatible; ${BRAND.name}Bot/1.0; +https://${BRAND.domain})`, Accept: 'text/html' }, signal: AbortSignal.timeout(12_000) })
   } catch (e) {
     return { url: u, error: `Couldn’t open the page: ${e instanceof Error ? e.message : 'error'}` }
   }
@@ -138,7 +139,7 @@ Rules:
 - Only say what you saw or what the data showed. If a page couldn't be read, say so instead of guessing.
 - Plain, short sentences. No jargon, no tool names.
 - Scores are 1–10 per area, honest; 7+ only when it's genuinely good.
-- profile_mismatch: one or two sentences when what the site says differs from the brand profile the owner gave GrowJin, else empty.`
+- profile_mismatch: one or two sentences when what the site says differs from the brand profile the owner gave ${BRAND.name}, else empty.`
 
 const ASK_TOOLS: Anthropic.Tool[] = [
   {

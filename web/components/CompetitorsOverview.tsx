@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import type { ComparisonTable } from '@/lib/modules/competitor-analysis/summary'
 import { Spinner } from '@/components/ui/spinner'
+import { BRAND } from '@/lib/brand'
 
 // Competitor Analysis: you and up to 3 competitors side by side (what each homepage shows), and
 // the list itself — which competitors, whether GrowJin picked them — with a way to change it.
@@ -34,7 +35,7 @@ export default function CompetitorsOverview({ table, busy, onSave }: { table: Co
             {comps.length === 0
               ? 'No competitor sites could be read this time. Add the ones you lose customers to.'
               : suggested
-                ? 'GrowJin picked these. If they aren\'t who you really compete with, change them.'
+                ? `${BRAND.name} picked these. If they aren't who you really compete with, change them.`
                 : 'Your competitors, side by side with you, from what each homepage shows.'}
           </p>
         </div>

@@ -1,4 +1,5 @@
 import { discoverAllUrls, formatUrlProfile, type UrlDiscoveryResult } from '@/lib/audit/url-discovery'
+import { BRAND } from '@/lib/brand'
 
 export interface CompetitorData {
   url: string
@@ -20,7 +21,7 @@ async function safeFetch(url: string, timeoutMs = 12000): Promise<string | null>
   try {
     const res = await fetch(url, {
       signal: AbortSignal.timeout(timeoutMs),
-      headers: { 'User-Agent': 'GrowJinBot/1.0 (Competitor Analyser)' },
+      headers: { 'User-Agent': `${BRAND.name}Bot/1.0 (Competitor Analyser)` },
     })
     if (!res.ok) return null
     return await res.text()

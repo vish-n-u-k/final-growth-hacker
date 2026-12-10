@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import type { SiteCheckResult } from '@/app/api/check-site/route'
 import { LoadingState, Spinner, WhileYouWait } from '@/components/ui/loading'
+import { BRAND } from '@/lib/brand'
 
 type State = 'step1' | 'step2' | 'error'
 type SiteCheck = { status: 'checking' } | ({ status: 'done' } & SiteCheckResult) | null
@@ -184,9 +185,9 @@ export default function OnboardingPage() {
       <header className="ob-header">
         <div className="logo">
           <span className="mark">
-            <img src="/growjinlogo.svg" alt="" />
+            <img src={`${BRAND.logo}`} alt="" />
           </span>
-          GrowJin
+          {BRAND.name}
         </div>
       </header>
 

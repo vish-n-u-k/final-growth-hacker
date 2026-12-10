@@ -6,6 +6,7 @@ import { db } from '@/lib/db'
 import { brands, brainContext } from '@/lib/db/schema'
 import { eq } from 'drizzle-orm'
 import { callAI } from '@/lib/ai/client'
+import { BRAND } from '@/lib/brand'
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -104,7 +105,7 @@ async function scrapeCompany(domain: string): Promise<string> {
   try {
     const url = domain.startsWith('http') ? domain : `https://${domain}`
     const res = await fetch(url, {
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; GrowJin/1.0; +https://growjin.com)' },
+      headers: { 'User-Agent': `Mozilla/5.0 (compatible; ${BRAND.name}/1.0; +https://${BRAND.domain})` },
       signal: AbortSignal.timeout(8000),
     })
     if (!res.ok) return ''

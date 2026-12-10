@@ -1,6 +1,7 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { AUTH_COOKIE_OPTIONS } from '@/lib/supabase/cookie-options'
+import { routeOff, homePath } from '@/lib/features'
 
 // A redirect built from scratch drops the session cookies the refresh just set, so carry them over.
 function redirectWithCookies(to: URL, from: NextResponse) {
@@ -78,6 +79,14 @@ async function handle(request: NextRequest) {
       return redirectWithCookies(new URL(next, request.url), supabaseResponse)
     }
     url.pathname = '/start'
+    return redirectWithCookies(url, supabaseResponse)
+  }
+
+  // Features switched off for this deployment (NEXT_PUBLIC_FEATURES, lib/features.ts) go home
+  if (user && !pathname.startsWith('/api/') && routeOff(pathname)) {
+    const url = request.nextUrl.clone()
+    url.pathname = homePath()
+    url.search = ''
     return redirectWithCookies(url, supabaseResponse)
   }
 

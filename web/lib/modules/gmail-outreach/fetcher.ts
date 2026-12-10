@@ -1,4 +1,5 @@
 import * as cheerio from 'cheerio'
+import { BRAND } from '@/lib/brand'
 
 export interface GmailOutreachFetchResult {
   url: string
@@ -26,7 +27,7 @@ export async function fetchGmailOutreachData(
 
   try {
     const res = await fetch(url, {
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; GrowJinBot/1.0)' },
+      headers: { 'User-Agent': `Mozilla/5.0 (compatible; ${BRAND.name}Bot/1.0)` },
       signal: AbortSignal.timeout(12000),
     })
     if (!res.ok) return result

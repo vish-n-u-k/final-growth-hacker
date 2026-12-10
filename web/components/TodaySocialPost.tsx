@@ -13,6 +13,7 @@ import { connectUrl } from '@/lib/integrations/connect-url'
 import TimezoneSelect, { canonicalTimezone } from '@/components/TimezoneSelect'
 import TimeField from '@/components/TimeField'
 import { Skeleton, Spinner } from '@/components/ui/loading'
+import { BRAND } from '@/lib/brand'
 
 export interface PostIdea {
   label: string
@@ -109,7 +110,7 @@ export default function TodaySocialPost({ connected, ideas: auditIdeas, defaultP
 
   const readError = async (res: Response) => {
     const d = await res.json().catch(() => null) as { error?: string; upgrade?: boolean } | null
-    if (res.status === 402 || d?.upgrade) return 'Posting from GrowJin is part of GrowJin Pro.'
+    if (res.status === 402 || d?.upgrade) return `Posting from ${BRAND.name} is part of ${BRAND.name} Pro.`
     return d?.error ?? `Something went wrong (${res.status}). Please try again.`
   }
 
@@ -141,7 +142,7 @@ export default function TodaySocialPost({ connected, ideas: auditIdeas, defaultP
       else if (d.status === 'failed') { setError(d.error ?? 'Frekto couldn\'t create this post. Try another idea.'); setStage('choose') }
       else watch(d.job_id)
     } catch {
-      setError('Couldn\'t reach GrowJin. Check your connection and try again.'); setStage('choose')
+      setError(`Couldn't reach ${BRAND.name}. Check your connection and try again.`); setStage('choose')
     }
   }
 
@@ -158,7 +159,7 @@ export default function TodaySocialPost({ connected, ideas: auditIdeas, defaultP
       })
       const d = await res.json().catch(() => ({})) as { ok?: boolean; error?: string; regenerated?: boolean; next_step?: string }
       if (!res.ok || !d.ok) {
-        setError(res.status === 402 ? 'Posting from GrowJin is part of GrowJin Pro.' : d.error ?? 'Couldn\'t publish this. Please try again.')
+        setError(res.status === 402 ? `Posting from ${BRAND.name} is part of ${BRAND.name} Pro.` : d.error ?? 'Couldn\'t publish this. Please try again.')
         setCanRegenerate(!!d.next_step?.includes('allow_regenerate'))
         setStage('preview'); return
       }
@@ -168,7 +169,7 @@ export default function TodaySocialPost({ connected, ideas: auditIdeas, defaultP
       setStage('published')
       onPublished()
     } catch {
-      setError('Couldn\'t reach GrowJin. Check your connection and try again.'); setStage('preview')
+      setError(`Couldn't reach ${BRAND.name}. Check your connection and try again.`); setStage('preview')
     }
   }
 
@@ -178,7 +179,7 @@ export default function TodaySocialPost({ connected, ideas: auditIdeas, defaultP
       <div className="tsp">
         <div className="tsp-note">
           <b>Connect Frekto to post from here</b>
-          <p>GrowJin creates and publishes posts through your Frekto account. Connect it once, then come back to this card.</p>
+          <p>{BRAND.name} creates and publishes posts through your Frekto account. Connect it once, then come back to this card.</p>
         </div>
         <div className="tsp-foot">
           <a className="tsp-btn" href={connectUrl('frekto')}>Connect Frekto</a>

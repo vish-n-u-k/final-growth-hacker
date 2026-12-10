@@ -14,6 +14,7 @@ import {
   anchorIn, bestPage, formatOf, groupKeywords, isQuestion, pathOf, placement, samePage, slugWords, tokens, trendOf,
   type Month, type PageFacts, type Trend,
 } from './blog-keywords-pure'
+import { BRAND } from '@/lib/brand'
 
 // The blog_keywords tool: the owner's weekly blog keyword routine (discover → evaluate → plan →
 // track) from DataForSEO, Search Console, GA4, the site's own pages and what GrowJin already knows
@@ -495,7 +496,7 @@ const tidy = (s: string) => s.replace(/\s+/g, ' ').trim()
 export async function pageFacts(url: string, ms = 10_000): Promise<PageFacts> {
   const empty: PageFacts = { url, title: '', meta: '', h1: [], h2: [], h3: [], words: 0, first_100_words: '', image_alts: [], images_without_alt: 0, internal_links: [], text: '' }
   try {
-    const res = await fetch(url, { redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (compatible; GrowJinBot/1.0; +https://growjin.com)', Accept: 'text/html' }, signal: AbortSignal.timeout(ms) })
+    const res = await fetch(url, { redirect: 'follow', headers: { 'User-Agent': `Mozilla/5.0 (compatible; ${BRAND.name}Bot/1.0; +https://${BRAND.domain})`, Accept: 'text/html' }, signal: AbortSignal.timeout(ms) })
     if (!res.ok) return { ...empty, error: `HTTP ${res.status}` }
     const html = await res.text()
     const $ = cheerio.load(html)

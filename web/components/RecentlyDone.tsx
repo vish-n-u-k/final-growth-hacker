@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from 'react'
 import type { DoneTask } from '@/app/api/today/done/route'
+import { BRAND } from '@/lib/brand'
 
-const BY: Record<DoneTask['source'], string> = { claude: 'Claude', agent: 'GrowJin auto-fix', ai: 'AI check', user: 'You' }
+const BY: Record<DoneTask['source'], string> = { claude: 'Claude', agent: `${BRAND.name} auto-fix`, ai: 'AI check', user: 'You' }
 
 function ago(iso: string): string {
   const days = Math.floor((Date.now() - Date.parse(iso)) / 86_400_000)

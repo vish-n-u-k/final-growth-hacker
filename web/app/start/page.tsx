@@ -4,7 +4,7 @@ import { db } from '@/lib/db'
 import { modules } from '@/lib/db/schema'
 import { getSessionUser, getBrandForUser, getAccessCached } from '@/lib/server-session'
 import { hasEarlyAccess } from '@/lib/early-access'
-import { askIsHome } from '@/lib/features'
+import { askIsHome, routeOff, homePath } from '@/lib/features'
 
 export const dynamic = 'force-dynamic'
 
@@ -22,5 +22,6 @@ export default async function Start() {
     db.select({ id: modules.id }).from(modules).where(eq(modules.brandId, brand.id)).limit(1),
     getAccessCached(brand.id, user.email),
   ])
-  redirect(mod && access.pro ? '/today' : '/dashboard')
+  const target = mod && access.pro ? '/today' : '/dashboard'
+  redirect(routeOff(target) ? homePath() : target)
 }

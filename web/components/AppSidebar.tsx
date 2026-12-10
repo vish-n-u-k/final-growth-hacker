@@ -4,7 +4,7 @@ import Link, { useLinkStatus } from 'next/link'
 import ArrowIcon from '@/components/ArrowIcon'
 import { usePathname, useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
-import { askIsHome, isComingSoon } from '@/lib/features'
+import { askIsHome, isComingSoon, routeOff, homePath } from '@/lib/features'
 import InstallAppButton from '@/components/InstallAppButton'
 import ThemeToggle from '@/components/ThemeToggle'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -13,6 +13,7 @@ import { buildRoadmapPhases, currentRoadmapType, progressColor, roadmapState, ty
 import { Spinner } from '@/components/ui/spinner'
 import ToolIcon from '@/components/ToolIcon'
 import { TOOL_GROUPS, type ToolItem } from '@/lib/tools'
+import { BRAND } from '@/lib/brand'
 
 type NavItem = Omit<ToolItem, 'desc'>
 
@@ -108,7 +109,7 @@ function RoadmapNav({ modules, pathname, onNavigate, showUpgrade }: {
                       href={`/dashboard?module=${encodeURIComponent(m.type)}`}
                       className={`app-rm-mod app-rm-mod--${state}${selected ? ' is-selected' : ''}`}
                       aria-current={selected ? 'page' : undefined}
-                      title={st.pro ? `${m.name} — GrowJin Pro` : st.locked ? `${m.name} — locked until the module before it is further along` : st.soon ? `${m.name} — coming soon` : `${m.name} — ${st.score}%`}
+                      title={st.pro ? `${m.name} — ${BRAND.name} Pro` : st.locked ? `${m.name} — locked until the module before it is further along` : st.soon ? `${m.name} — coming soon` : `${m.name} — ${st.score}%`}
                       onClick={e => {
                         onNavigate()
                         if (onDashboard) { e.preventDefault(); pickModule(m.type) }
@@ -170,7 +171,7 @@ export default function AppSidebar({
     : NAV
   // Parked tools (lib/features.ts) are left out. Today ("what do I do now?") always sits first,
   // above the roadmap.
-  const todayItem = allItems.find(i => i.href === '/today')
+  const todayItem = routeOff('/today') ? undefined : allItems.find(i => i.href === '/today')
   const notToday = (i: NavItem) => i.href !== '/today'
   const allGroups: (NavGroup & { pro?: boolean })[] = [
     ...(todayItem ? [{ label: '', items: [todayItem] }] : []),
@@ -178,13 +179,13 @@ export default function AppSidebar({
   ]
   // Ask is home for early access (lib/features.ts): Ask first, Today and Growth Path hidden
   const askHome = askIsHome(earlyAccess)
-  const home = askHome ? '/ask' : '/dashboard'
+  const home = askHome ? '/ask' : routeOff('/dashboard') ? homePath() : '/dashboard'
   const groups: (NavGroup & { pro?: boolean })[] = askHome
     ? [
         { label: '', items: [{ href: '/ask', label: 'Ask', icon: 'ask' }] },
         ...allGroups.map(g => ({ ...g, items: g.items.filter(i => i.href !== '/dashboard' && i.href !== '/today') })).filter(g => g.items.length > 0),
       ]
-    : [{ label: '', items: [{ href: '/ask', label: 'Ask', icon: 'ask' }] }, ...allGroups]
+    : [...(routeOff('/ask') ? [] : [{ label: '', items: [{ href: '/ask', label: 'Ask', icon: 'ask' }] }]), ...allGroups]
   const actualPath = usePathname()
   // The link just clicked counts as active straight away, so the menu reacts before the page arrives.
   const [pendingHref, setPendingHref] = useState<string | null>(null)
@@ -242,10 +243,10 @@ export default function AppSidebar({
     <>
     {/* Settings has its own section menu and a back arrow on phones, so the GrowJin bar is left out there. */}
     {!pathname.startsWith('/settings') && <header className="app-mobilebar">
-      <Link href={home} className="app-mobilebar-brand app-brand-link" aria-label={askHome ? 'GrowJin: go to Ask' : 'GrowJin: go to Growth Path'}>
+      <Link href={home} className="app-mobilebar-brand app-brand-link" aria-label={askHome ? `${BRAND.name}: go to Ask` : `${BRAND.name}: go to Growth Path`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/growjinlogo.svg" alt="" width={24} height={24} className="app-sidebar-logo" />
-        GrowJin
+        <img src={`${BRAND.logo}`} alt="" width={24} height={24} className="app-sidebar-logo" />
+        {BRAND.name}
       </Link>
       <button
         ref={menuBtnRef}
@@ -261,10 +262,10 @@ export default function AppSidebar({
     <div className={`app-drawer-backdrop${open ? ' open' : ''}`} onClick={() => setOpen(false)} aria-hidden="true" />
     <nav id="app-sidebar" className={`app-sidebar${open ? ' open' : ''}`} aria-label="Main">
       <div className="app-sidebar-brand">
-        <Link href={home} className="app-brand-link" onClick={closeOnNav} aria-label={askHome ? 'GrowJin: go to Ask' : 'GrowJin: go to Growth Path'}>
+        <Link href={home} className="app-brand-link" onClick={closeOnNav} aria-label={askHome ? `${BRAND.name}: go to Ask` : `${BRAND.name}: go to Growth Path`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/growjinlogo.svg" alt="" width={24} height={24} className="app-sidebar-logo" />
-          GrowJin
+          <img src={`${BRAND.logo}`} alt="" width={24} height={24} className="app-sidebar-logo" />
+          {BRAND.name}
         </Link>
         <button ref={closeBtnRef} className="app-drawer-close" onClick={() => setOpen(false)} aria-label="Close menu">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>

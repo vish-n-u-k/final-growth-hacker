@@ -1,4 +1,5 @@
 import { fetchAnalyticsData, type AnalyticsData } from './analytics-fetcher'
+import { BRAND } from '@/lib/brand'
 
 const META_BASE = 'https://graph.facebook.com/v23.0'
 
@@ -88,7 +89,7 @@ async function checkWebsiteForPixel(websiteUrl: string): Promise<{ pixelInHtml: 
     const timer = setTimeout(() => controller.abort(), 10000)
     const res = await fetch(websiteUrl, {
       signal: controller.signal,
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; GrowJin/1.0)' },
+      headers: { 'User-Agent': `Mozilla/5.0 (compatible; ${BRAND.name}/1.0)` },
     })
     clearTimeout(timer)
     if (!res.ok) return null

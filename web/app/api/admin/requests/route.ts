@@ -5,6 +5,7 @@ import { analysisRequests, moduleItems, brands } from '@/lib/db/schema'
 import { eq, desc } from 'drizzle-orm'
 import { getValidAdminGmailToken } from '@/lib/gmail/admin-token'
 import { ASK_REQUEST_NAME, REVIEW_REQUEST_NAME } from '@/lib/ask/types'
+import { BRAND } from '@/lib/brand'
 
 function buildNotificationEmail(opts: {
   moduleName: string
@@ -30,12 +31,12 @@ function buildNotificationEmail(opts: {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0;padding:32px 16px 40px;background:#f2f4f3;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
   <tr><td align="center">
 
-    <!-- GrowJin header mark -->
+    <!-- ${BRAND.name} header mark -->
     <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;margin-bottom:14px;">
       <tr>
         <td style="padding:0 4px;">
-          <img src="https://app.growjin.com/favicon.svg" alt="" width="22" height="22" style="width:22px;height:22px;vertical-align:middle;margin-right:6px;" />
-          <span style="font-size:18px;font-weight:700;color:#2fbf71;letter-spacing:-0.4px;vertical-align:middle;">GrowJin</span>
+          <img src="https://app.${BRAND.domain}/favicon.svg" alt="" width="22" height="22" style="width:22px;height:22px;vertical-align:middle;margin-right:6px;" />
+          <span style="font-size:18px;font-weight:700;color:#2fbf71;letter-spacing:-0.4px;vertical-align:middle;">${BRAND.name}</span>
         </td>
       </tr>
     </table>
@@ -86,7 +87,7 @@ function buildNotificationEmail(opts: {
           </table>
 
           <p style="margin:0 0 28px;font-size:15px;line-height:1.75;color:#1a2e20;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
-            Log in to GrowJin to view your full results, see what needs fixing, and track your progress.
+            Log in to ${BRAND.name} to view your full results, see what needs fixing, and track your progress.
           </p>
 
           <!-- CTA button -->
@@ -104,7 +105,7 @@ function buildNotificationEmail(opts: {
             <a href="${dashboardUrl}" style="color:#2fbf71;text-decoration:underline;">${dashboardUrl}</a>
           </p>
 
-          <p style="margin:0;font-size:15px;line-height:1.75;color:#1a2e20;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">&#8212; The GrowJin Team</p>
+          <p style="margin:0;font-size:15px;line-height:1.75;color:#1a2e20;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">&#8212; The ${BRAND.name} Team</p>
 
         </td>
       </tr>
@@ -113,7 +114,7 @@ function buildNotificationEmail(opts: {
       <tr>
         <td style="padding:18px 40px;background:#f7f9f7;border-top:1px solid #e0e8e3;text-align:center;">
           <p style="margin:0;font-size:12px;color:#8a9e90;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
-            You received this email because you requested an analysis on <a href="https://app.growjin.com" style="color:#2fbf71;text-decoration:none;">GrowJin</a>.
+            You received this email because you requested an analysis on <a href="https://app.${BRAND.domain}" style="color:#2fbf71;text-decoration:none;">${BRAND.name}</a>.
           </p>
         </td>
       </tr>
@@ -183,7 +184,7 @@ export async function PATCH(req: NextRequest) {
     const aiPct = review ? null : totalWeight > 0 ? Math.round((verifiedWeight / totalWeight) * 100) : 0
 
     // An Ask website review opens on Ask; a module on its page
-    const dashboardUrl = askWork ? 'https://app.growjin.com/ask' : review ? 'https://app.growjin.com/ask?review=1' : `https://app.growjin.com/dashboard/${request.moduleId}`
+    const dashboardUrl = askWork ? `https://app.${BRAND.domain}/ask` : review ? `https://app.${BRAND.domain}/ask?review=1` : `https://app.${BRAND.domain}/dashboard/${request.moduleId}`
     const bodyHtml = buildNotificationEmail({
       moduleName:      askWork ? 'Ask' : review ? 'website review' : request.moduleName,
       brandName:       request.brandName,

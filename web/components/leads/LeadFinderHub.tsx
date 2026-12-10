@@ -15,6 +15,7 @@ import type { Platform, SavedReview, SavedScan } from '@/lib/lead-finder/saved'
 import { MAX_SCORED, buildItems, buildSources, byFit, isForum, mergeReviews, rivalId, type Item, type Source } from './model'
 import { IcpFields } from '@/components/agents/IcpFields'
 import { platformOf } from '@/lib/agents/profiles'
+import { BRAND } from '@/lib/brand'
 
 // Lead Finder: every place leads come from on one board. The buttons at the top are the sources
 // (Google Maps, each competitor's unhappy reviewers, Reddit, Hacker News, your own lists); the panel
@@ -371,7 +372,7 @@ export default function LeadFinderHub({ initial, scans: initialScans, competitor
               <span className="lfh-pill">{PLATFORM[cur.platform ?? 'trustpilot']}</span>
               {reading[cur.id] ? <span>{reading[cur.id]}</span> : checking === cur.id ? <><Spinner /> Checking who fits…</> : cur.scans?.[0] ? <><Ic d={P.clock} size={14} />{fmtAgo(cur.scans[0].scannedAt)}</> : null}
             </div>
-            {!flags.trustpilot && cur.platform === 'trustpilot' && <div className="lfh-meta lfh-warn">Trustpilot needs GrowJin&apos;s DataForSEO account, which isn&apos;t set up yet.</div>}
+            {!flags.trustpilot && cur.platform === 'trustpilot' && <div className="lfh-meta lfh-warn">Trustpilot needs {BRAND.name}&apos;s DataForSEO account, which isn&apos;t set up yet.</div>}
           </div>
         </section>
       )
@@ -392,9 +393,9 @@ export default function LeadFinderHub({ initial, scans: initialScans, competitor
               {cur.type === 'forum' && <span>· You post every reply yourself</span>}
               {cur.type === 'companies' && <span>· Online businesses, emails from Hunter</span>}
             </div>
-            {cur.type === 'companies' && !flags.hunter && <div className="lfh-meta lfh-warn">Company emails need GrowJin&apos;s Hunter key, which isn&apos;t set up yet.</div>}
+            {cur.type === 'companies' && !flags.hunter && <div className="lfh-meta lfh-warn">Company emails need {BRAND.name}&apos;s Hunter key, which isn&apos;t set up yet.</div>}
             {cur.type !== 'forum' && flags.hunterOut && !demo && <div className="lfh-meta lfh-warn">Hunter&apos;s email credits are used up, so new leads come without an email until they renew. You can still add one by hand.</div>}
-            {cur.type !== 'companies' && !flags.dataforseo && <div className="lfh-meta lfh-warn">{cur.type === 'maps' ? 'Google Maps' : 'Reddit'} search needs GrowJin&apos;s DataForSEO account, which isn&apos;t set up yet.</div>}
+            {cur.type !== 'companies' && !flags.dataforseo && <div className="lfh-meta lfh-warn">{cur.type === 'maps' ? 'Google Maps' : 'Reddit'} search needs {BRAND.name}&apos;s DataForSEO account, which isn&apos;t set up yet.</div>}
           </div>
           <div className="lfh-actbox">{busyBtn('Search now', () => call('run'), running, !cur.on)}</div>
         </section>

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import type { Memory, MemItem } from '@/lib/ask/memory'
 import { Top } from './AskPanel'
+import { BRAND } from '@/lib/brand'
 
 // "What Ask remembers" (lib/ask/memory.ts): the owner's rules (edit, delete, add, paste in from another
 // Claude chat) and the patterns Ask noticed from what they do (make one a rule, or remove it).
@@ -32,7 +33,7 @@ export function MemoryPanel({ onClose }: { onClose: () => void }) {
     setBusy(false)
     if (j.error) return setError(j.error)
     if (j.memory) setM(j.memory)
-    if (j.queued) setSaid('Sent to the GrowJin team. New patterns will show here once they’ve run it.')
+    if (j.queued) setSaid(`Sent to the ${BRAND.name} team. New patterns will show here once they’ve run it.`)
     else if (ok) setSaid(ok)
   }
 

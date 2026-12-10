@@ -12,6 +12,7 @@ import ToolHeader from '@/components/ToolHeader'
 import { utcToZoned, zonedToUtc } from '@/lib/frekto/time'
 import { auditJobSource } from '@/lib/reminders/audit-source'
 import type { AuditJobSuggestion } from '@/lib/reminders/audit-jobs'
+import { BRAND } from '@/lib/brand'
 
 interface Reminder {
   id: string
@@ -172,7 +173,7 @@ export default function RemindersPage({
       const res = await fetch(url, init)
       if (res.ok) return true
       const data = await res.json().catch(() => ({}))
-      setToast({ kind: 'error', text: data?.upgrade ? 'This needs GrowJin Pro.' : `${failText}${data?.error ? `: ${data.error}` : ''}` })
+      setToast({ kind: 'error', text: data?.upgrade ? `This needs ${BRAND.name} Pro.` : `${failText}${data?.error ? `: ${data.error}` : ''}` })
     } catch {
       setToast({ kind: 'error', text: `${failText}: check your connection.` })
     }
@@ -191,7 +192,7 @@ export default function RemindersPage({
       const res = await fetch('/api/reminders', json('POST', body))
       const data = await res.json().catch(() => ({}))
       if (res.ok && data?.reminder) return data.reminder as Reminder
-      setToast({ kind: 'error', text: data?.upgrade ? 'This needs GrowJin Pro.' : `${failText}${data?.error ? `: ${data.error}` : ''}` })
+      setToast({ kind: 'error', text: data?.upgrade ? `This needs ${BRAND.name} Pro.` : `${failText}${data?.error ? `: ${data.error}` : ''}` })
     } catch {
       setToast({ kind: 'error', text: `${failText}: check your connection.` })
     }
@@ -628,8 +629,8 @@ export default function RemindersPage({
       <header className="shell-dup-header">
         <div className="md-header-inner">
           <div className="logo" style={{ cursor: 'pointer' }} onClick={() => router.push('/dashboard')}>
-            <span className="mark"><img src="/growjinlogo.svg" alt="" /></span>
-            GrowJin
+            <span className="mark"><img src={`${BRAND.logo}`} alt="" /></span>
+            {BRAND.name}
           </div>
           <div className="md-header-actions">
             <ThemeToggle />
@@ -671,8 +672,8 @@ export default function RemindersPage({
               {changes.length === 0 && (
                 <div className="rm-note">
                   {searchConnected
-                    ? 'Nothing needs attention. GrowJin checks your Google Search, email DNS and ads every night and adds a card here when something drops or breaks.'
-                    : <>Nothing yet. <a href={connectUrl('gsc_api')}>Connect Google Search Console</a> and GrowJin will tell you when a page loses Google clicks, ranks on page 1 but rarely gets clicked, or a search falls off the first page.</>}
+                    ? `Nothing needs attention. ${BRAND.name} checks your Google Search, email DNS and ads every night and adds a card here when something drops or breaks.`
+                    : <>Nothing yet. <a href={connectUrl('gsc_api')}>Connect Google Search Console</a> and {BRAND.name} will tell you when a page loses Google clicks, ranks on page 1 but rarely gets clicked, or a search falls off the first page.</>}
                 </div>
               )}
             </div>

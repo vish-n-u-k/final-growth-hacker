@@ -2,6 +2,7 @@ import { db } from '@/lib/db'
 import { brands, analysisRequests } from '@/lib/db/schema'
 import { eq } from 'drizzle-orm'
 import { Resend } from 'resend'
+import { BRAND } from '@/lib/brand'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
@@ -28,12 +29,12 @@ export async function queueAnalysisRequest(opts: {
     status: 'pending',
   })
 
-  const moduleUrl = `https://app.growjin.com/dashboard/${opts.moduleId}`
+  const moduleUrl = `https://app.${BRAND.domain}/dashboard/${opts.moduleId}`
 
   // Fire email notification (non-fatal)
   try {
     await resend.emails.send({
-      from: 'GrowJin <onboarding@resend.dev>',
+      from: `${BRAND.name} <onboarding@resend.dev>`,
       to: 'vishnu@kuchnaya.com',
       subject: `Analysis Requested: ${brandName} / ${opts.moduleName}`,
       text: [
@@ -44,7 +45,7 @@ export async function queueAnalysisRequest(opts: {
         `Module URL: ${moduleUrl}`,
         ...(opts.reason ? [``, `Direct run failed with: ${opts.reason}`] : []),
         ``,
-        `Admin queue: https://app.growjin.com/admin`,
+        `Admin queue: https://app.${BRAND.domain}/admin`,
       ].join('\n'),
     })
   } catch (err) {

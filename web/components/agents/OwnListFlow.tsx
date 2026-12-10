@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import { Spinner } from '@/components/ui/spinner'
 import { Flow, Side } from '@/components/tool-ui'
 import { EMAIL, MAX_LIST, fillFor, readPasted, type Person, type Skipped } from '@/lib/agents/own-list-text'
+import { BRAND } from '@/lib/brand'
 
 // "Add your own emails" in the Lead Agent's Email tab, in three steps like an Email Outreach
 // campaign: who gets it (paste or upload), the email (one for all, name and company filled in),
@@ -189,7 +190,7 @@ export default function OwnListFlow({ call, busy, gmail, dailyLimit, followUpDay
 
   if (step === 2) {
     const p = people.length ? people[who % people.length] : undefined
-    return flow('What’s the email about?', 'One line is enough. GrowJin writes one email and puts in each person’s first name and company.',
+    return flow('What’s the email about?', `One line is enough. ${BRAND.name} writes one email and puts in each person’s first name and company.`,
       <div className="tu-stack">
         {skipped.length > 0 && (
           <p className="cl-muted own-skips">Skipped {skipped.length}: {skipped.slice(0, 6).map(s => `${s.email} (${s.why})`).join(', ')}{skipped.length > 6 ? ` and ${skipped.length - 6} more` : ''}.</p>

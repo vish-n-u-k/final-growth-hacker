@@ -16,6 +16,7 @@ import { execFile } from 'child_process'
 import { promisify } from 'util'
 import { discoverAllUrls, type UrlDiscoveryResult } from './url-discovery'
 import { detectBlock, blockedSkipText, isFirewallRefusal, type BlockInfo } from '@/lib/audit/blocked'
+import { BRAND } from '@/lib/brand'
 
 const execFileAsync = promisify(execFile)
 
@@ -70,7 +71,7 @@ function f(key: string, level: SeoFindingLevel, text: string, fix?: string): Seo
   return out
 }
 
-const UA = 'Mozilla/5.0 (compatible; GrowJinBot/1.0; +https://growjin.com)'
+const UA = `Mozilla/5.0 (compatible; ${BRAND.name}Bot/1.0; +https://${BRAND.domain})`
 
 // ── SSL check ─────────────────────────────────────────────────────────────────
 

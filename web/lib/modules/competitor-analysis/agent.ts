@@ -5,6 +5,7 @@ import { hostOf, type CompetitorAnalysisFetchResult, type SiteProfile } from './
 import { blockedSkipText } from '@/lib/audit/blocked'
 import { parseClaudeJsonArray } from '@/lib/modules/parse-utils'
 import { COMPETITOR_SUMMARY_SLUG, type ComparisonCell, type ComparisonTable } from './summary'
+import { BRAND } from '@/lib/brand'
 
 // Competitor Analysis: the facts are fixed "parity" checks with stable slugs — one fails only when
 // a competitor has something you don't — so ticks and the score stay put between runs. Claude only
@@ -189,7 +190,7 @@ export async function analyzeCompetitorAnalysis(data: CompetitorAnalysisFetchRes
 Industry: ${data.industry ?? 'not provided'}
 Target audience: ${data.targetAudience ?? 'not provided'}
 Main selling point: ${data.usp ?? 'not provided'}
-${data.suggested ? 'Note: GrowJin picked these competitors; the brand hasn\'t confirmed them.\n' : ''}
+${data.suggested ? `Note: ${BRAND.name} picked these competitors; the brand hasn't confirmed them.\n` : ''}
 ${[data.you, ...data.competitors].map(siteBlock).join('\n\n')}
 
 === Side by side (from the homepages) ===

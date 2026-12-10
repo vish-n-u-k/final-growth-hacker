@@ -9,6 +9,7 @@ import { and, eq } from 'drizzle-orm'
 import { callFrektoMcpTool } from '@/lib/frekto/mcp'
 import { zonedToUtc } from '@/lib/frekto/time'
 import { frektoJobFailed, frektoNetworkError, frektoResponseError } from '@/lib/frekto/errors'
+import { BRAND } from '@/lib/brand'
 export { zonedToUtc }
 
 const FREKTO_BASE = 'https://api.frekto.ai'
@@ -55,7 +56,7 @@ async function getFrekto(brandId: string) {
   }
 }
 
-const NOT_CONNECTED = { error: 'Frekto is not connected to GrowJin. Go to GrowJin Settings → Integrations → Frekto and add your API key.' }
+const NOT_CONNECTED = { error: `Frekto is not connected to ${BRAND.name}. Go to ${BRAND.name} Settings → Integrations → Frekto and add your API key.` }
 
 function formatFor(platform: string, postType: PostType): string {
   if (postType === 'story' || postType === 'reel') return '9:16'

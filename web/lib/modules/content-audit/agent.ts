@@ -5,6 +5,7 @@ import type { ContentAuditFetchResult, PageSummary } from './fetcher'
 import { blockedSkipText } from '@/lib/audit/blocked'
 import { parseClaudeJsonArray } from '@/lib/modules/parse-utils'
 import { CONTENT_SUMMARY_SLUG, type ContentOverview } from './summary'
+import { BRAND } from '@/lib/brand'
 
 // Content Audit: the facts (how much content, how fresh, how substantial, whether posts lead to the
 // product) are fixed rule checks with stable slugs, so ticks and the score stay put between runs.
@@ -266,7 +267,7 @@ export function computeVerdicts(data: ContentAuditFetchResult): PageVerdict[] {
       const target = redirectTarget(p, content, tpl)
       const check = s ? ''
         : data.search.connected ? ' First check in your analytics that it gets no visits (Search Console couldn\'t tell us this time).'
-        : ' First check it gets no visits (connect Google Search Console and GrowJin checks this for you).'
+        : ` First check it gets no visits (connect Google Search Console and ${BRAND.name} checks this for you).`
       return v(p, 'Remove', 'Medium', `Almost empty: ${p.wordCount} words${s ? ', and Google sent it no visits in 90 days' : ''}.`,
         `${target
           ? `Delete it and redirect (301) its address to ${pathOf(target.url)}, the closest related article — not the homepage.`

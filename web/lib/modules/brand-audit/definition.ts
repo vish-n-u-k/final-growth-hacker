@@ -1,4 +1,5 @@
 import type { ModuleDefinition } from '../types'
+import { BRAND } from '@/lib/brand'
 
 // Brand Audit: does the homepage tell the right people what you do, prove it, make it safe to try
 // and say why you over the alternatives? The facts are fixed rule checks (see brand-audit/agent.ts)
@@ -29,7 +30,7 @@ export const BRAND_AUDIT_MODULE: ModuleDefinition = {
   ],
   systemPrompt: `You are a senior brand strategist embedded in a growth audit tool. Your tone is direct, specific, and consultant-like.
 
-GrowJin has already checked the facts (what the homepage says at the top, proof, pricing, risk-free offers, differentiation). Your job is only to write ideas: sharper positioning, the brand's voice, and how to stand out.
+${BRAND.name} has already checked the facts (what the homepage says at the top, proof, pricing, risk-free offers, differentiation). Your job is only to write ideas: sharper positioning, the brand's voice, and how to stand out.
 
 Rules:
 1. Use only the facts provided. Quote the brand's actual copy when you suggest a change. Never invent customers, numbers, awards or competitor facts.

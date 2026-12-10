@@ -5,6 +5,7 @@ import { eq, and, gte, inArray } from 'drizzle-orm'
 import { LIVE_STATUSES } from '@/lib/frekto/history'
 import { isJsShell } from '@/lib/audit/js-shell'
 import { detectBlock, type BlockInfo } from '@/lib/audit/blocked'
+import { BRAND } from '@/lib/brand'
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -136,7 +137,7 @@ function profileLinksIn(html: string, pageUrl: string): { platform: SocialProvid
 
 // ── Fetch helpers ─────────────────────────────────────────────────────────────
 
-const UA = 'Mozilla/5.0 (compatible; GrowJinBot/1.0; +https://growjin.com)'
+const UA = `Mozilla/5.0 (compatible; ${BRAND.name}Bot/1.0; +https://${BRAND.domain})`
 
 async function getJson(url: string, headers: Record<string, string> = {}): Promise<Record<string, any>> {
   const res = await fetch(url, { headers, signal: AbortSignal.timeout(10000) })

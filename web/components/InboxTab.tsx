@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { LoadingState, Spinner } from '@/components/ui/spinner'
+import { BRAND } from '@/lib/brand'
 
 // Inbox limited to the threads GrowJin sent (campaigns, outreach, follow-ups, Lead Agent and
 // link-building emails). The list comes from our own records; a thread's messages are loaded
@@ -157,7 +158,7 @@ export default function InboxTab({
     <div className="gh-inbox-wrap">
       <div className="gh-inbox-filters">
         <span className="gh-filter-info">
-          Only emails sent from GrowJin are shown. The rest of your Gmail stays out of here.
+          Only emails sent from {BRAND.name} are shown. The rest of your Gmail stays out of here.
         </span>
         <span className="gh-filter-sep" />
         <button className="gh-qa-btn" onClick={refresh} disabled={refreshing}>
@@ -169,7 +170,7 @@ export default function InboxTab({
 
       {conversations.length === 0 ? (
         <div className="gh-conv-empty">
-          No emails sent from GrowJin yet. Send a campaign and the conversations will show up here.
+          No emails sent from {BRAND.name} yet. Send a campaign and the conversations will show up here.
         </div>
       ) : (
         <div className="gh-inbox-layout gh-conv-layout">

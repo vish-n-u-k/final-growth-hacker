@@ -11,6 +11,7 @@ import { callFrektoMcpTool } from '@/lib/frekto/mcp'
 import { zonedToUtc } from '@/lib/frekto/posts'
 import { validTimezone } from '@/lib/frekto/time'
 import { frektoJobFailed, frektoNetworkError, frektoResponseError } from '@/lib/frekto/errors'
+import { BRAND } from '@/lib/brand'
 
 export { validTimezone, utcToZoned } from '@/lib/frekto/time'
 
@@ -293,7 +294,7 @@ export async function cancelPost(brandId: string, postId: string): Promise<Resul
   const frekto = await getFrektoForBrand(brandId)
   if (!frekto) return { ok: false, error: NOT_CONNECTED, status: 400 }
   const scheduledId = await ensureScheduledId(post, frekto.apiKey)
-  if (!scheduledId) return { ok: false, error: 'GrowJin doesn\'t have Frekto\'s schedule id for this post. Cancel it in your Frekto dashboard.', status: 409 }
+  if (!scheduledId) return { ok: false, error: `${BRAND.name} doesn't have Frekto's schedule id for this post. Cancel it in your Frekto dashboard.`, status: 409 }
 
   const mcp = await callFrektoMcpTool(frekto.apiKey, 'cancel_scheduled_post', { scheduled_id: scheduledId })
   if (!mcp.ok) return { ok: false, error: `Frekto couldn't cancel it: ${mcp.error}`, status: 502 }
@@ -310,7 +311,7 @@ export async function reschedulePost(brandId: string, postId: string, when: When
   const frekto = await getFrektoForBrand(brandId)
   if (!frekto) return { ok: false, error: NOT_CONNECTED, status: 400 }
   const scheduledId = await ensureScheduledId(post, frekto.apiKey)
-  if (!scheduledId) return { ok: false, error: 'GrowJin doesn\'t have Frekto\'s schedule id for this post. Change it in your Frekto dashboard.', status: 409 }
+  if (!scheduledId) return { ok: false, error: `${BRAND.name} doesn't have Frekto's schedule id for this post. Change it in your Frekto dashboard.`, status: 409 }
 
   const { args, scheduledAt } = whenArgs(when, frekto.timezone)
   const mcp = await callFrektoMcpTool(frekto.apiKey, 'reschedule_post', { scheduled_id: scheduledId, ...args })

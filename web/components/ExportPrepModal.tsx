@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react'
 import { Spinner } from '@/components/ui/spinner'
+import { BRAND } from '@/lib/brand'
 
 interface Props {
   moduleName: string
@@ -11,7 +12,7 @@ interface Props {
   onMarkConnected: () => void
 }
 
-const MCP_URL = 'https://app.growjin.com/api/mcp'
+const MCP_URL = `https://app.${BRAND.domain}/api/mcp`
 
 export default function ExportPrepModal({ moduleName, singleIssue = false, onDownload, onSkip, onMarkConnected }: Props) {
   const [mcpOpen, setMcpOpen] = useState(false)
@@ -80,7 +81,7 @@ export default function ExportPrepModal({ moduleName, singleIssue = false, onDow
               </div>
               <div style={{ flex: 1, textAlign: 'left' }}>
                 <div style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--text)' }}>Solve with Claude MCP</div>
-                <div style={{ fontSize: 12, color: 'var(--text-dim)', marginTop: 2 }}>Connect Claude to your GrowJin data — ask questions live, no file needed</div>
+                <div style={{ fontSize: 12, color: 'var(--text-dim)', marginTop: 2 }}>Connect Claude to your {BRAND.name} data — ask questions live, no file needed</div>
               </div>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style={{ transform: mcpOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s', flexShrink: 0 }}>
                 <path d="M6 9l6 6 6-6" stroke="var(--text-dim)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -96,7 +97,7 @@ export default function ExportPrepModal({ moduleName, singleIssue = false, onDow
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
                   {([
                     <>Go to <a href="https://claude.ai" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--green)', textDecoration: 'none' }}>claude.ai</a> → Settings → Connectors → Add</>,
-                    <>Set Name to <code style={{ fontSize: 11, background: 'var(--bg)', padding: '1px 5px', borderRadius: 3, color: 'var(--text)' }}>GrowJin</code> and paste the URL below into the server URL field</>,
+                    <>Set Name to <code style={{ fontSize: 11, background: 'var(--bg)', padding: '1px 5px', borderRadius: 3, color: 'var(--text)' }}>{BRAND.name}</code> and paste the URL below into the server URL field</>,
                     <>Click Add — you&apos;ll be redirected to log in and it connects automatically</>,
                   ] as React.ReactNode[]).map((text, i) => (
                     <div key={i} style={{ display: 'flex', gap: 9, alignItems: 'flex-start' }}>

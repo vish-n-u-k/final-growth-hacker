@@ -5,6 +5,7 @@ import { eq } from 'drizzle-orm'
 import { verifyReminderToken } from '@/lib/reminders/token'
 import { completeReminder } from '@/lib/reminders/complete'
 import { withUtm } from '@/lib/email/clean'
+import { BRAND } from '@/lib/brand'
 
 export const dynamic = 'force-dynamic'
 
@@ -12,7 +13,7 @@ export const dynamic = 'force-dynamic'
 // scanners open every link, so a GET that changed state would tick reminders nobody did.
 // The confirm button POSTs back here. The signed token is the auth (no session needed).
 
-const appUrl = () => process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.growjin.com'
+const appUrl = () => process.env.NEXT_PUBLIC_APP_URL ?? `https://app.${BRAND.domain}`
 // People land here from the daily email, so the links into the app carry its UTM tags
 const remindersUrl = () => withUtm(`${appUrl()}/reminders`, 'daily_digest')
 
@@ -22,7 +23,7 @@ function esc(s: string): string {
 
 function page(body: string, status = 200): NextResponse {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>GrowJin reminder</title>
+<meta name="robots" content="noindex"><title>${BRAND.name} reminder</title>
 <style>body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f6f7f9;color:#111827;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:16px}
 .card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:28px;max-width:420px;width:100%;box-sizing:border-box}
 h1{font-size:18px;margin:0 0 8px}p{margin:0 0 20px;color:#4b5563;font-size:14px;line-height:1.5}

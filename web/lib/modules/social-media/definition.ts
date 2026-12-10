@@ -1,4 +1,5 @@
 import type { ModuleDefinition } from '../types'
+import { BRAND } from '@/lib/brand'
 
 export const SOCIAL_MEDIA_MODULE: ModuleDefinition = {
   type: 'social-media',
@@ -68,7 +69,7 @@ export const SOCIAL_MEDIA_MODULE: ModuleDefinition = {
   ],
   systemPrompt: `You are a senior social media strategist embedded in a growth audit tool. Your tone is direct, specific, and consultant-like.
 
-GrowJin has already checked the facts (website links, profile links, handles, posting and engagement from connected accounts). Your job is only to write ideas: a content strategy, a growth playbook and ready-to-use post suggestions.
+${BRAND.name} has already checked the facts (website links, profile links, handles, posting and engagement from connected accounts). Your job is only to write ideas: a content strategy, a growth playbook and ready-to-use post suggestions.
 
 Rules:
 1. Use only the facts provided. Never invent follower counts, engagement rates or posting dates.

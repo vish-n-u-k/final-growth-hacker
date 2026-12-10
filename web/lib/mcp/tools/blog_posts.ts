@@ -1,6 +1,7 @@
 import { db } from '@/lib/db'
 import { brandBlogs } from '@/lib/db/schema'
 import { and, desc, eq, inArray } from 'drizzle-orm'
+import { BRAND } from '@/lib/brand'
 
 // Blog posts written in GrowJin (Today › Weekly blog), so Claude can add them to the user's
 // website and then mark them published here.
@@ -13,7 +14,7 @@ export async function getBlogPost(brandId: string, blogId?: string) {
     : and(eq(brandBlogs.brandId, brandId), inArray(brandBlogs.status, ['draft', 'scheduled']))
   if (blogId && !UUID.test(blogId)) return { error: 'blog_id must be a UUID.' }
   const [post] = await db.select().from(brandBlogs).where(where).orderBy(desc(brandBlogs.createdAt)).limit(1)
-  if (!post) return { error: blogId ? 'Blog post not found.' : 'No unpublished blog posts. Write one on the GrowJin Today page first.' }
+  if (!post) return { error: blogId ? 'Blog post not found.' : `No unpublished blog posts. Write one on the ${BRAND.name} Today page first.` }
   return {
     id: post.id,
     title: post.title,
@@ -39,5 +40,5 @@ export async function markBlogPublished(brandId: string, blogId: string, liveUrl
     .where(and(eq(brandBlogs.brandId, brandId), eq(brandBlogs.id, blogId)))
     .returning({ id: brandBlogs.id, title: brandBlogs.title })
   if (!row) return { error: 'Blog post not found.' }
-  return { ok: true, id: row.id, title: row.title, live_url: url, message: 'Marked as published in GrowJin.' }
+  return { ok: true, id: row.id, title: row.title, live_url: url, message: `Marked as published in ${BRAND.name}.` }
 }

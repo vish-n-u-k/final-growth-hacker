@@ -17,6 +17,7 @@ import {
   brandedQueryMatcher,
 } from './keyword-fetchers'
 import { fetchGscIndexing, type GscIndexingResult, type InspectedUrl } from './gsc-indexing'
+import { BRAND } from '@/lib/brand'
 
 export interface SeoIntegrations {
   serpApiKey?: string
@@ -77,7 +78,7 @@ async function fetchPageContent(websiteUrl: string): Promise<{
     const urlPath = new URL(url).pathname.replace(/\/$/, '')
     const domain = new URL(url).hostname
     const res = await fetch(url, {
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; GrowJinBot/1.0; +https://growjin.com)' },
+      headers: { 'User-Agent': `Mozilla/5.0 (compatible; ${BRAND.name}Bot/1.0; +https://${BRAND.domain})` },
       signal: AbortSignal.timeout(10000),
     })
     if (!res.ok) return { ...empty, urlPath }
@@ -498,8 +499,8 @@ export function indexingResults(
   const unavailable = (detail: string, action: string) => ['idx.homepage', 'idx.pages', 'idx.sitemap'].map(slug => ({
     slug, detail, narrative: '', action, verified: false, isFail: false,
   }))
-  if (!data) return unavailable('Not checked yet: Google Search Console isn\'t connected.', 'Connect the Google Search Console API in Settings → Integrations so GrowJin can check this with Google\'s own data, then re-analyse.')
-  if (!data.ok) return unavailable('Not checked: GrowJin couldn\'t read your Search Console data.', data.reason)
+  if (!data) return unavailable('Not checked yet: Google Search Console isn\'t connected.', `Connect the Google Search Console API in Settings → Integrations so ${BRAND.name} can check this with Google's own data, then re-analyse.`)
+  if (!data.ok) return unavailable(`Not checked: ${BRAND.name} couldn't read your Search Console data.`, data.reason)
 
   const out: (ModuleAnalysisResult & { isFail: boolean })[] = []
 

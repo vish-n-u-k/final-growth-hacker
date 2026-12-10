@@ -4,6 +4,7 @@ import { useState } from 'react'
 import type { DBItemFull } from '@/lib/modules/types'
 import { connectUrl } from '@/lib/integrations/connect-url'
 import { Spinner } from '@/components/ui/loading'
+import { BRAND } from '@/lib/brand'
 
 export interface CampaignBrief {
   campaignName: string
@@ -73,12 +74,12 @@ export default function MetaAdLaunchPanel({ moduleId, item, demo = false }: Prop
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ moduleId, brief }),
       })
-      const data = await res.json().catch(() => ({ error: `Something went wrong on GrowJin's side (error ${res.status}). Try again in a minute.` })) as { images?: { url: string; index: number }[]; error?: string }
+      const data = await res.json().catch(() => ({ error: `Something went wrong on ${BRAND.name}'s side (error ${res.status}). Try again in a minute.` })) as { images?: { url: string; index: number }[]; error?: string }
       if (!res.ok || data.error) { setError(data.error ?? 'Frekto couldn\'t make the ad creative. Try again.'); setState('error'); return }
       setImages(data.images ?? [])
       setState('creative-ready')
     } catch (e) {
-      setError(e instanceof Error && e.name !== 'TypeError' ? e.message : 'Couldn\'t reach GrowJin. Check your connection and try again.')
+      setError(e instanceof Error && e.name !== 'TypeError' ? e.message : `Couldn't reach ${BRAND.name}. Check your connection and try again.`)
       setState('error')
     }
   }

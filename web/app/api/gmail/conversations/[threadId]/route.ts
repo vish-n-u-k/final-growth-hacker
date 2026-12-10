@@ -7,6 +7,7 @@ import { eq } from 'drizzle-orm'
 import { getValidGmailToken } from '@/lib/gmail/token'
 import { isOwnThread } from '@/lib/gmail/conversations'
 import { extractText, stripQuoted, type GmailPart } from '@/lib/gmail/message-text'
+import { BRAND } from '@/lib/brand'
 
 // Messages of one thread GrowJin sent. Any other thread id is refused, so this can't be used
 // to read the rest of the mailbox. Bodies are passed through and not stored.
@@ -34,7 +35,7 @@ export async function GET(
   if (!brand) return NextResponse.json({ error: 'No brand' }, { status: 404 })
 
   if (!/^[0-9a-f]+$/i.test(threadId) || !(await isOwnThread(brand.id, threadId))) {
-    return NextResponse.json({ error: 'Not a thread sent from GrowJin' }, { status: 404 })
+    return NextResponse.json({ error: `Not a thread sent from ${BRAND.name}` }, { status: 404 })
   }
 
   let accessToken: string

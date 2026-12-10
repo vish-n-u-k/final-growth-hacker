@@ -8,6 +8,7 @@ import { Stars, competitorLabel, ago, fmtDate, initials, reviewHref, saveReview,
 import { useToast } from '@/components/email-outreach/shared'
 import { Card, ListTools, Tabs, Tag, useShowAll } from '@/components/tool-ui'
 import type { SavedReview, SavedScan } from '@/lib/lead-finder/saved'
+import { BRAND } from '@/lib/brand'
 
 // Competitor Leads, step one: read a competitor's newest reviews, list them, then check how well
 // the brand fits each unhappy (1–3 star) reviewer a few at a time, so the best fits rise to the top
@@ -278,7 +279,7 @@ export default function LeadFinder({ brandName, gmailConnected, competitors = []
               <span className="cl-art-ar">→</span>
               <span className="cl-art-env"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7"><rect x="2.5" y="4.5" width="15" height="11" rx="2" /><path d="M3.5 6l6.5 5 6.5-5" /></svg></span>
             </div>
-            <p>Pick a competitor above. GrowJin reads their newest reviews and lists the unhappy customers {brandName} could help, each with an email ready to send.</p>
+            <p>Pick a competitor above. {BRAND.name} reads their newest reviews and lists the unhappy customers {brandName} could help, each with an email ready to send.</p>
             <div className="cl-fine"><span>Takes under a minute</span><span>Costs a cent or two</span><span>Nothing is sent until you approve it</span></div>
           </section>
         )}

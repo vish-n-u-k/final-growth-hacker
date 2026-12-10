@@ -8,8 +8,9 @@
 
 import * as cheerio from 'cheerio'
 import { detectBlock, isFirewallRefusal } from '@/lib/audit/blocked'
+import { BRAND } from '@/lib/brand'
 
-const UA = 'Mozilla/5.0 (compatible; GrowJinBot/1.0; +https://growjin.com)'
+const UA = `Mozilla/5.0 (compatible; ${BRAND.name}Bot/1.0; +https://${BRAND.domain})`
 
 export interface DiscoveredUrl {
   url: string

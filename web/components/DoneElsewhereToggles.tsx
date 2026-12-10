@@ -6,6 +6,7 @@
 
 import { useEffect, useState } from 'react'
 import { AREA_TEXT, ELSEWHERE_AREAS, type DoneElsewhere, type ElsewhereArea } from '@/lib/daily/done-elsewhere'
+import { BRAND } from '@/lib/brand'
 
 type Length = 'open' | '14' | '30'
 const LENGTHS: { v: Length; label: string }[] = [
@@ -50,7 +51,7 @@ export default function DoneElsewhereToggles() {
   return (
     <div className="dx">
       <div className="dx-title">Things I do myself</div>
-      <div className="dx-sub">Doing these in another tool? Switch them on and GrowJin stops reminding you about them on Today and in the daily email.</div>
+      <div className="dx-sub">Doing these in another tool? Switch them on and {BRAND.name} stops reminding you about them on Today and in the daily email.</div>
       <ul className="dx-list">
         {ELSEWHERE_AREAS.map(area => {
           const p = state?.[area]

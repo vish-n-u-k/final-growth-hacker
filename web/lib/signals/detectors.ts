@@ -8,6 +8,7 @@ import { openSignal, clearSignals, getSnapshot, saveSnapshot, getOpenSignals } f
 import { db } from '@/lib/db'
 import { adLaunches } from '@/lib/db/schema'
 import { and, eq, gte } from 'drizzle-orm'
+import { BRAND } from '@/lib/brand'
 
 // ── Email deliverability (SPF / DKIM / DMARC newly broken) ────────────────────
 
@@ -128,8 +129,8 @@ export async function detectMetaAds(brandId: string, accessToken: string, rawAcc
       source: 'meta-ads',
       signalKey: 'token-expired',
       title: 'Meta Ads connection expired',
-      detail: 'GrowJin can no longer read your Meta Ads data, so ad performance isn\'t being tracked.',
-      action: 'Go to GrowJin Settings → Integrations and reconnect Meta Ads with a fresh access token.',
+      detail: `${BRAND.name} can no longer read your Meta Ads data, so ad performance isn't being tracked.`,
+      action: `Go to ${BRAND.name} Settings → Integrations and reconnect Meta Ads with a fresh access token.`,
       priority: 3,
     })
     return { opened: ['token-expired'] }
@@ -246,7 +247,7 @@ export async function detectLaunchedCampaigns(brandId: string, accessToken: stri
         source: 'meta-ads',
         signalKey: key,
         title: `Your campaign "${l.name}" is ready but still paused`,
-        detail: `GrowJin created it ${Math.floor(ageDays)} days ago, paused so you could review it first. It hasn't run yet, so it isn't reaching anyone.`,
+        detail: `${BRAND.name} created it ${Math.floor(ageDays)} days ago, paused so you could review it first. It hasn't run yet, so it isn't reaching anyone.`,
         action: 'Open Meta Ads Manager, review the campaign, ad set and ad, then switch the campaign on. If you decided not to run it, dismiss this task.',
         priority: 2,
       })

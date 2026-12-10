@@ -1,12 +1,13 @@
 import * as cheerio from 'cheerio'
 import { INACTIVE_DAYS, type SocialAccount, type SocialCheck, type SocialGroup, type SocialPlatform } from './social-types'
+import { BRAND } from '@/lib/brand'
 
 // Looks at a lead's company before the user writes to them: which social accounts their own website
 // links to (free: one page read), and for Instagram and Facebook when they last posted (Apify's
 // official scrapers, a few cents per account). Never throws: a site or account that cannot be read
 // comes back as "down" or "activity not checked", not as an error.
 
-const UA = 'Mozilla/5.0 (compatible; GrowJinBot/1.0; +https://growjin.com)'
+const UA = `Mozilla/5.0 (compatible; ${BRAND.name}Bot/1.0; +https://${BRAND.domain})`
 const SITE_TIMEOUT = 9000
 export const ACTOR_IG = 'apify~instagram-profile-scraper'
 export const ACTOR_FB = 'apify~facebook-posts-scraper'

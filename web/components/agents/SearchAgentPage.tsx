@@ -9,6 +9,7 @@ import { Spinner } from '@/components/ui/spinner'
 import { useToast } from '@/components/email-outreach/shared'
 import { ActionBar, Card, DemoSwitch, Pager, usePages, useShowAll, Finished, Flow, ListTools, LiveProgress, Sec, Side, Src, Tabs, Tag } from '@/components/tool-ui'
 import { Day, DemoBanner, fmtAgo, fmtDate, useAgentApi } from './shared'
+import { BRAND } from '@/lib/brand'
 
 // Search Agent: gets the brand found on Google and in AI answers. The bar at the top says what it
 // tracks (Change opens the settings); it researches by itself the first time the page is opened.
@@ -684,7 +685,7 @@ export default function SearchAgentPage({ initial, flags, drafts, brandName }: {
         }} />} />
       {open ? detail(open) : <>
         {demo && <DemoBanner>Run research again any time: rankings shift a little each run, so &ldquo;since last week&rdquo; has something to show.</DemoBanner>}
-        {!dataReady && <div className="ag-note ag-note-warn">The Search Agent needs GrowJin&apos;s DataForSEO account, which isn&apos;t set up yet. Settings can be saved now; research starts once it&apos;s connected.</div>}
+        {!dataReady && <div className="ag-note ag-note-warn">The Search Agent needs {BRAND.name}&apos;s DataForSEO account, which isn&apos;t set up yet. Settings can be saved now; research starts once it&apos;s connected.</div>}
         {data.lastError && !running && <div className="ag-note ag-note-crit">The last research had a problem: {data.lastError}</div>}
         {data.linksError && !running && <div className="ag-note ag-note-warn">Finding sites to pitch had a problem: {data.linksError}</div>}
 

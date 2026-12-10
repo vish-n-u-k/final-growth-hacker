@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server'
 import { askQuestion, questionsLeft } from '@/lib/ask/engine'
 import { enqueue, modeFor } from '@/lib/ask/queue'
 import type { AskEvent } from '@/lib/ask/types'
+import { BRAND } from '@/lib/brand'
 
 // Ask, phase 2: a typed question (lib/ask/engine.ts). POST { question, clarify? } answers it and
 // streams progress, one JSON object per line (AskEvent), ending with an answer, a question back,
@@ -32,7 +33,7 @@ export async function POST(req: NextRequest) {
   let queued: { t: 'queued'; id: string; text: string } | { t: 'error'; text: string } | null = null
   if (question.trim() && await modeFor(user?.email) === 'queue') {
     const r = await enqueue(a.brandId, { id: user?.id ?? '', email: user?.email ?? '' }, { kind: 'question', question: question.slice(0, 300), threadId, clarify })
-    queued = r.job ? { t: 'queued', id: r.job.id, text: 'Sent to the GrowJin team. Your answer will show on Ask’s home, and we’ll email you when it’s ready.' } : { t: 'error', text: r.error ?? 'Couldn’t send it. Try again.' }
+    queued = r.job ? { t: 'queued', id: r.job.id, text: `Sent to the ${BRAND.name} team. Your answer will show on Ask’s home, and we’ll email you when it’s ready.` } : { t: 'error', text: r.error ?? 'Couldn’t send it. Try again.' }
   }
 
   const enc = new TextEncoder()

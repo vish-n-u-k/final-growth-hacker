@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { db } from '@/lib/db'
 import { brands, brandBlogs } from '@/lib/db/schema'
 import { eq, and } from 'drizzle-orm'
+import { BRAND } from '@/lib/brand'
 
 export const maxDuration = 30
 
@@ -18,7 +19,7 @@ async function tryUrl(url: string, title: string): Promise<boolean> {
   try {
     const res = await fetch(url, {
       signal: AbortSignal.timeout(6000),
-      headers: { 'User-Agent': 'GrowJin-Verifier/1.0' },
+      headers: { 'User-Agent': `${BRAND.name}-Verifier/1.0` },
     })
     if (!res.ok) return false
     const html = await res.text()

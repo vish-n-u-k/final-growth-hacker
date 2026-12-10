@@ -6,6 +6,7 @@ import { eq, and, asc } from 'drizzle-orm'
 import { sql } from 'drizzle-orm'
 import { callAI } from '@/lib/ai/client'
 import * as cheerio from 'cheerio'
+import { BRAND } from '@/lib/brand'
 
 export const maxDuration = 90
 
@@ -41,7 +42,7 @@ export async function POST() {
 
   try {
     const res = await fetch(siteUrl, {
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; GrowJinBot/1.0)' },
+      headers: { 'User-Agent': `Mozilla/5.0 (compatible; ${BRAND.name}Bot/1.0)` },
       signal: AbortSignal.timeout(10000),
     })
     if (res.ok) {

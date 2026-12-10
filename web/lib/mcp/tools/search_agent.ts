@@ -2,6 +2,7 @@ import { withDemo } from '@/lib/agents/demo'
 import { readDemoSwitch, readSearchData, type AiAnswer } from '@/lib/agents/store'
 import { tidySearchFor } from '@/lib/agents/search-agent'
 import { ENGINE_LABEL } from '@/lib/agents/dataforseo'
+import { BRAND } from '@/lib/brand'
 
 // Read-only view of the Search Agent's saved data (signal_snapshots agent:search): AI answers and
 // the sites they cite, keyword ideas and rankings, posts to write, to-dos and sites to pitch.
@@ -52,7 +53,7 @@ export async function getSearchAgent(brandId: string, section: SearchSection = '
     await tidySearchFor(brandId).catch(() => {})
     const d = await readSearchData(brandId)
     if (!d) {
-      return { set_up: false, message: 'The Search Agent has not run for this brand yet. Open Tools → Search Agent in GrowJin to start its first research.' }
+      return { set_up: false, message: `The Search Agent has not run for this brand yet. Open Tools → Search Agent in ${BRAND.name} to start its first research.` }
     }
 
     const answers = d.answers?.items ?? []

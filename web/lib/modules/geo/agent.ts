@@ -6,6 +6,7 @@ import { parseClaudeJsonArray } from '@/lib/modules/parse-utils'
 import { isJsShell } from '@/lib/audit/js-shell'
 import { blockedSkipText } from '@/lib/audit/blocked'
 import { domainWord, type GeoFetchData, type PageFetch } from './fetcher'
+import { BRAND } from '@/lib/brand'
 
 // ── Robots.txt parser ─────────────────────────────────────────────────────────
 // Follows the robots.txt standard (RFC 9309): consecutive User-agent lines share one group,
@@ -762,7 +763,7 @@ export async function analyzeGeo(
 
   // Rule engine handles the deterministic items, plus the side-by-side checks when competitors loaded
   const gap = competitors.length ? buildCompetitorGapResults(findings, competitors.map(c => ({ url: c.url, f: buildRuleFindings(c.data) }))) : []
-  const suggestedNote = competitors.some(c => c.suggested) ? ' _(Compared with competitors GrowJin suggested — check them in GEO setup.)_' : ''
+  const suggestedNote = competitors.some(c => c.suggested) ? ` _(Compared with competitors ${BRAND.name} suggested — check them in GEO setup.)_` : ''
   const ruleResults = [
     ...buildGeoRuleResults(findings, data.url, brandName ?? ''),
     ...gap.map(r => (suggestedNote && !r.detail.startsWith('Couldn\'t check') ? { ...r, detail: r.detail + suggestedNote } : r)),
@@ -777,10 +778,10 @@ export async function analyzeGeo(
   const fileBlocked = (slug: string) => (data.robotsBlocked && ROBOTS.includes(slug)) || (data.llmsBlocked && LLMS.includes(slug))
   const readable = new Set(['geo-entity-wikipedia', ...ROBOTS, ...LLMS])
   const blockedResult = (slug: string): ModuleAnalysisResult | null => {
-    if (fileBlocked(slug)) return skip(slug, `Couldn't check: the site's firewall blocked GrowJin's checker from reading ${ROBOTS.includes(slug) ? 'robots.txt' : 'llms.txt'}. Allow GrowJin in your firewall, then re-analyse.`)
+    if (fileBlocked(slug)) return skip(slug, `Couldn't check: the site's firewall blocked ${BRAND.name}'s checker from reading ${ROBOTS.includes(slug) ? 'robots.txt' : 'llms.txt'}. Allow ${BRAND.name} in your firewall, then re-analyse.`)
     if (!block || readable.has(slug)) return null
     if (slug === 'geo-bots-firewall') {
-      return skip(slug, `Couldn't check: ${block.by} blocks GrowJin's checker on every visit, so we can't tell whether it lets AI bots in. If bot protection is on (e.g. Cloudflare's Bot Fight Mode), it may block AI crawlers like GPTBot and ClaudeBot too — allow verified bots there.`)
+      return skip(slug, `Couldn't check: ${block.by} blocks ${BRAND.name}'s checker on every visit, so we can't tell whether it lets AI bots in. If bot protection is on (e.g. Cloudflare's Bot Fight Mode), it may block AI crawlers like GPTBot and ClaudeBot too — allow verified bots there.`)
     }
     return skip(slug, blockedSkipText(block))
   }

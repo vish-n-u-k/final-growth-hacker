@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand'
 // ── Minimal client for Frekto's MCP server ───────────────────────────────────
 // Frekto's REST API can't schedule an already-rendered post; only its MCP server
 // (schedule_post) can. This calls it server-side with the brand's Frekto API key.
@@ -59,7 +60,7 @@ export async function callFrektoMcpTool(apiKey: string, name: string, args: Reco
     if (!call.ok) return { ok: false, status: call.status, error: statusReason(call.status) }
 
     const msg = await readRpc(call, 2)
-    if (!msg) return { ok: false, error: 'Frekto sent back a reply GrowJin couldn\'t read. Try again in a minute.' }
+    if (!msg) return { ok: false, error: `Frekto sent back a reply ${BRAND.name} couldn't read. Try again in a minute.` }
     if (msg.error) return { ok: false, error: (msg.error as { message?: string }).message ?? 'Frekto reported an error but didn\'t say what it was. Try again in a minute.' }
 
     const result = msg.result as { content?: { type: string; text?: string }[]; isError?: boolean } | undefined
@@ -68,6 +69,6 @@ export async function callFrektoMcpTool(apiKey: string, name: string, args: Reco
   } catch (e) {
     console.error('[frekto-mcp] request failed:', e)
     const timedOut = e instanceof Error && (e.name === 'TimeoutError' || e.name === 'AbortError')
-    return { ok: false, error: timedOut ? 'Frekto took too long to respond. Try again in a minute.' : 'GrowJin couldn\'t reach Frekto. It may be down; try again in a few minutes.' }
+    return { ok: false, error: timedOut ? 'Frekto took too long to respond. Try again in a minute.' : `${BRAND.name} couldn't reach Frekto. It may be down; try again in a few minutes.` }
   }
 }

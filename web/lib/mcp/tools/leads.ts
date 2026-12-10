@@ -6,6 +6,7 @@ import { readDemoSwitch, readLeadData, type Lead } from '@/lib/agents/store'
 import { domainOf, loadBrandContext } from '@/lib/agents/context'
 import { addEngineLeads, type EngineLead } from '@/lib/leads/engine'
 import { ENGINE_PROMPT } from '@/lib/leads/engine-prompt'
+import { BRAND } from '@/lib/brand'
 
 // MCP tools for finding leads in a Claude conversation with the dataforseo / hunter / apify tools and
 // putting them on Lead Finder's board: get_lead_settings (what to look for), check_contacts (who not
@@ -149,7 +150,7 @@ export async function saveLeads(brandId: string, args: Record<string, unknown>) 
       skipped: r.skipped,
       ...(demo ? { demo_mode: true } : {}),
       next: r.added.length
-        ? `${demo ? 'Saved to the DEMO list (demo mode is on for this brand). ' : ''}They're on Lead Finder (/leads) under Contact directly. The user opens each one, GrowJin writes the email, and once they approve it GrowJin sends it from their Gmail within the daily limit, with follow-ups that stop when they reply.`
+        ? `${demo ? 'Saved to the DEMO list (demo mode is on for this brand). ' : ''}They're on Lead Finder (/leads) under Contact directly. The user opens each one, ${BRAND.name} writes the email, and once they approve it ${BRAND.name} sends it from their Gmail within the daily limit, with follow-ups that stop when they reply.`
         : 'Nothing new was added.',
     }
   })

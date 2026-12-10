@@ -1,12 +1,13 @@
 import type { MetadataRoute } from 'next'
+import { BRAND } from '@/lib/brand'
 
 // Makes the app installable ("Add to Home Screen" / "Install GrowJin"). Served at /manifest.webmanifest.
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/dashboard',
-    name: 'GrowJin',
-    short_name: 'GrowJin',
-    description: 'Your road to 500 users',
+    name: `${BRAND.name}`,
+    short_name: `${BRAND.name}`,
+    description: BRAND.tagline,
     start_url: '/start',
     scope: '/',
     display: 'standalone',

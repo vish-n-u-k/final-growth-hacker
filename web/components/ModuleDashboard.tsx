@@ -14,6 +14,7 @@ import ThemeToggle from '@/components/ThemeToggle'
 import ComingSoon from '@/components/ComingSoon'
 import { connectUrl } from '@/lib/integrations/connect-url'
 import { Spinner } from '@/components/ui/spinner'
+import { BRAND } from '@/lib/brand'
 
 export interface DBItemState {
   id: string
@@ -665,9 +666,9 @@ export default function ModuleDashboard({ brand, module: mod, definition: def, i
         <div className="wrap md-header-inner">
           <div className="logo" style={{ cursor: 'pointer' }} onClick={() => router.push('/dashboard')}>
             <span className="mark">
-              <img src="/growjinlogo.svg" alt="" />
+              <img src={`${BRAND.logo}`} alt="" />
             </span>
-            GrowJin
+            {BRAND.name}
           </div>
           <div className="md-header-actions">
             <Button

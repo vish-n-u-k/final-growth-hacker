@@ -50,6 +50,7 @@ import { queueAnalysisRequest } from '@/lib/modules/analysis-queue'
 import { generatePlaybook, type PlaybookData } from '@/lib/playbook/generator'
 import type { ModuleAnalysisResult, DynamicModuleAnalysisResult, ModuleCategoryDefinition, ModuleItemDefinition, ModuleDefinition } from '@/lib/modules/types'
 import { getAllItems, defForBrand, itemFits } from '@/lib/modules/types'
+import { BRAND } from '@/lib/brand'
 
 // Derive export type from static item definition (saves adding to every definition file)
 function deriveExportType(item: ModuleItemDefinition): 'auto' | 'needs_choice' | 'external' | null {
@@ -271,7 +272,7 @@ export async function POST(request: NextRequest) {
 
   // Pro gate — a no-op unless BILLING_ENABLED=true. Admins analysing on a brand's behalf are exempt.
   if (!isAdmin && !canUseModule(await getAccess(brand.id, user.email), mod.type)) {
-    return NextResponse.json({ error: `${def.name} is part of GrowJin Pro.`, upgrade: true }, { status: 402 })
+    return NextResponse.json({ error: `${def.name} is part of ${BRAND.name} Pro.`, upgrade: true }, { status: 402 })
   }
 
   // Module runs switched to the manual queue (admin page): queue it instead of running.

@@ -3,6 +3,7 @@ import { readDemoSwitch, readLeadData, type Lead } from '@/lib/agents/store'
 import { listConversations, type Conversation } from '@/lib/gmail/conversations'
 import { getValidGmailToken } from '@/lib/gmail/token'
 import { extractText, stripQuoted, type GmailPart } from '@/lib/gmail/message-text'
+import { BRAND } from '@/lib/brand'
 
 // MCP tools list_leads and list_replies: read what's on Lead Finder's board and who replied to
 // emails GrowJin sent, so Claude (and Ask) can work through them. Read-only. Replies only cover
@@ -62,7 +63,7 @@ function leadOut(l: Lead, full: boolean) {
     reply_says: l.replyNote ? cut(l.replyNote, 200) : undefined,
     reply_intent: l.replyIntent || undefined,
     answered: l.status === 'replied' ? !!l.handledAt : undefined,
-    skipped_by: l.status === 'skipped' ? (l.skippedBy === 'auto' ? 'GrowJin' : 'you') : undefined,
+    skipped_by: l.status === 'skipped' ? (l.skippedBy === 'auto' ? `${BRAND.name}` : 'you') : undefined,
   }
 }
 
@@ -139,7 +140,7 @@ export async function listReplies(brandId: string, args: Record<string, unknown>
     // One thread: its messages, with the Message-ID send_email needs to answer in it
     if (threadId) {
       const c = convs.find(x => x.threadId === threadId)
-      if (!c || !/^[0-9a-f]+$/i.test(threadId)) return { error: 'Not a thread GrowJin sent. Only those can be read.' }
+      if (!c || !/^[0-9a-f]+$/i.test(threadId)) return { error: `Not a thread ${BRAND.name} sent. Only those can be read.` }
       let token: string
       try { token = await getValidGmailToken(brandId) } catch (e) { return { error: e instanceof Error ? e.message : 'Gmail is not connected.', thread: threadOut(c) } }
       const res = await fetch(`https://gmail.googleapis.com/gmail/v1/users/me/threads/${threadId}?format=full`, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(15000) })
@@ -183,7 +184,7 @@ export async function listReplies(brandId: string, args: Record<string, unknown>
       total: pick.length,
       counts,
       threads: pick.slice(0, num(args.limit, 20, 100)).map(threadOut),
-      note: !convs.length ? 'GrowJin hasn\'t sent any emails yet, so there are no replies to show.' : undefined,
+      note: !convs.length ? `${BRAND.name} hasn't sent any emails yet, so there are no replies to show.` : undefined,
     }
   })
 }

@@ -2,6 +2,7 @@
 
 import { useRef, useState, type ReactNode, type MouseEvent } from 'react'
 import FixWithClaudeModal, { FIX_CHOICE_KEY, type FixChoice } from '@/components/FixWithClaudeModal'
+import { BRAND } from '@/lib/brand'
 
 // Shared "do this with Claude" hand-off, used by Growth Path checks and the Today page.
 // start() shows the FixWithClaudeModal (GrowJin MCP first, or a plain prompt), unless the user
@@ -145,7 +146,7 @@ export function useClaudeHandoff({ mcpLastUsedAt = null, githubRepo = null }: { 
         <div className="sm-claude-callout" role="status" onClick={(e) => e.stopPropagation()}>
           <p className="sm-claude-callout-title">Fix copied. Paste it into your Claude Code tab</p>
           <p className="sm-claude-callout-text">
-            You opened Claude Code for an earlier fix, so GrowJin didn&apos;t open another tab. If it&apos;s still open,
+            You opened Claude Code for an earlier fix, so {BRAND.name} didn&apos;t open another tab. If it&apos;s still open,
             switch to it, start a new session and paste ({isMac() ? '⌘V' : 'Ctrl+V'}). Closed it? Open a new one.
           </p>
           <div className="sm-claude-callout-actions">

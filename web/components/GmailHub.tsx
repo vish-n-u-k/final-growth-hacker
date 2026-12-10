@@ -11,6 +11,7 @@ import InboxTab from '@/components/InboxTab'
 import { useToast } from '@/components/email-outreach/shared'
 import { Tabs } from '@/components/tool-ui'
 import { isDue, loadReminders, openFollowUps } from '@/lib/email-outreach/followups'
+import { BRAND } from '@/lib/brand'
 
 // Email Outreach: send personal emails to a list of prospects from the user's own Gmail, and
 // follow up with anyone who doesn't reply. Same layout as the other tools: the header with the
@@ -148,7 +149,7 @@ export default function GmailHub({
               <div className="gh-connect-eyebrow">Gmail</div>
               <h2 className="gh-connect-h2">Email your prospects from your own Gmail, and never miss a follow-up</h2>
               <p className="gh-connect-p">
-                Paste a list, say what you offer, and GrowJin writes a personal email for each person. You check every one before it goes.
+                Paste a list, say what you offer, and {BRAND.name} writes a personal email for each person. You check every one before it goes.
                 When someone doesn&apos;t reply, a follow-up is ready to send in the same thread.
               </p>
 

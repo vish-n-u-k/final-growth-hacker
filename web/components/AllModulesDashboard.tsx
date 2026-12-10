@@ -34,6 +34,7 @@ import PagePreview from '@/components/PagePreview'
 import { isPagePreview } from '@/lib/audit/page-preview'
 import { connectUrl } from '@/lib/integrations/connect-url'
 import { Spinner, WhileYouWait } from '@/components/ui/loading'
+import { BRAND } from '@/lib/brand'
 
 function renderMdStep(step: string): React.ReactNode {
   const parts = step.split(/(\[[^\]]+\]\([^)]+\))/g)
@@ -785,7 +786,7 @@ export default function AllModulesDashboard({ brand, allModulesData, pendingModu
     if (!readyNotice) return
     const t = setTimeout(() => setReadyNotice(null), 10_000)
     // The refresh after a finished run makes Next re-apply the page title; keep ours while the notice shows.
-    const keep = setInterval(() => { document.title = `✓ ${readyNotice.name} is ready – GrowJin` }, 1000)
+    const keep = setInterval(() => { document.title = `✓ ${readyNotice.name} is ready – ${BRAND.name}` }, 1000)
     return () => { clearTimeout(t); clearInterval(keep) }
   }, [readyNotice])
   const anyRunning = Object.values(reanalyzingMap).some(Boolean)
@@ -1055,12 +1056,12 @@ export default function AllModulesDashboard({ brand, allModulesData, pendingModu
     const mod = allModulesData.find(m => m.id === p.modId)
     const clean = (t: string) => t.replace(/\*\*/g, '')
     return [
-      `Use the GrowJin connector to fix one check for ${brand.name}${brand.websiteUrl ? ` (${brand.websiteUrl})` : ''}.`,
+      `Use the ${BRAND.name} connector to fix one check for ${brand.name}${brand.websiteUrl ? ` (${brand.websiteUrl})` : ''}.`,
       repoLine(githubRepo),
       '',
       `1. Call get_module_detail with module_type "${mod?.type ?? ''}" and find the check "${clean(p.label)}" (slug ${p.slug}).`,
       `2. Fix it.${p.action ? ` Suggested fix: ${clean(p.action)}` : ''} If it needs a change to my website code, make it, or give me the exact change to apply.`,
-      `3. When it's fixed, call toggle_item with item_id "${p.itemId ?? ''}" and checked true so GrowJin marks it done. Pass link (the pull request or changed page) and note (one sentence on what you changed) so I can see the result.`,
+      `3. When it's fixed, call toggle_item with item_id "${p.itemId ?? ''}" and checked true so ${BRAND.name} marks it done. Pass link (the pull request or changed page) and note (one sentence on what you changed) so I can see the result.`,
     ].join('\n')
   }
   const fixWithClaude = (key: string, plain: string, ctx: { modId: string; itemId?: string | null; slug: string; label: string; action?: string | null }) => {
@@ -1294,7 +1295,7 @@ export default function AllModulesDashboard({ brand, allModulesData, pendingModu
     lines.push('→ Do **not** attempt to implement any fixes, do not run the Part 1/2 questions, and do not claim any change was made. Instead, give a concise executive-style summary — not a step-by-step walkthrough — using this exact shape:')
     lines.push('')
     lines.push(`1. **One-line framing**: state that this is an action script meant to run inside an agentic coding tool (Claude Code, Cursor, Windsurf) connected to the real ${brand.name} repo, not something to execute in plain chat.`)
-    lines.push(`2. **Executive summary** (2–3 sentences): GrowJin audited **${brand.name}** (${brandUrl}) and found **${totalIssues} issue${totalIssues === 1 ? '' : 's'}** worth fixing — ${fixSummary} — organized into sequential parts meant to be run one step at a time with user approval at each step.`)
+    lines.push(`2. **Executive summary** (2–3 sentences): ${BRAND.name} audited **${brand.name}** (${brandUrl}) and found **${totalIssues} issue${totalIssues === 1 ? '' : 's'}** worth fixing — ${fixSummary} — organized into sequential parts meant to be run one step at a time with user approval at each step.`)
     lines.push('3. **Grouped breakdown**, one line per item, short headers only — do not restate the full Issue/Fix prose:')
     if (part1Items.length > 0) lines.push(`   - Part 1 — ${part1Items.length} technical/structural fix${part1Items.length === 1 ? '' : 'es'} (in-code, yes/no approval per item): ${part1Items.map(i => i.label).join(', ')}`)
     if (part2Items.length > 0) lines.push(`   - Part 2 — ${part2Items.length} item${part2Items.length === 1 ? '' : 's'} needing real user-supplied data before writing (in-code, never invented): ${part2Items.map(i => i.label).join(', ')}`)
@@ -1309,7 +1310,7 @@ export default function AllModulesDashboard({ brand, allModulesData, pendingModu
     lines.push('')
     lines.push(`*This file is a growth fix script built for Claude Code — it\'s not meant to be executed in a chat interface.*`)
     lines.push('')
-    lines.push(`GrowJin audited **${brand.name}** (${brandUrl}) and found **${totalIssues} issue${totalIssues === 1 ? '' : 's'}** worth addressing.${fixableCount > 0 ? ` ${fixableCount} can be fixed directly in the codebase${skipItems.length > 0 ? ` and ${skipItems.length} require off-page action` : ''}.` : ` All require off-page action.`} The fixes are organized into sequential parts and run one at a time — nothing changes without your approval.`)
+    lines.push(`${BRAND.name} audited **${brand.name}** (${brandUrl}) and found **${totalIssues} issue${totalIssues === 1 ? '' : 's'}** worth addressing.${fixableCount > 0 ? ` ${fixableCount} can be fixed directly in the codebase${skipItems.length > 0 ? ` and ${skipItems.length} require off-page action` : ''}.` : ` All require off-page action.`} The fixes are organized into sequential parts and run one at a time — nothing changes without your approval.`)
     lines.push('')
     lines.push('**What\'s in this file:**')
     if (part1Items.length > 0) lines.push(`- **Part 1** — ${part1Items.length} technical fix${part1Items.length === 1 ? '' : 'es'} (in-code, you approve each one): ${part1Items.map(i => i.label).join(' · ')}`)
@@ -1482,8 +1483,8 @@ export default function AllModulesDashboard({ brand, allModulesData, pendingModu
     const a = document.createElement('a')
     a.href = url
     a.download = onlySlug
-      ? `${brand.name}-${(failingItems[0]?.label ?? onlySlug).replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '')}-Fix-Growjin.md`
-      : `${brand.name}-${modData.name.split(/\s+/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('-')}-Report-Growjin.md`
+      ? `${brand.name}-${(failingItems[0]?.label ?? onlySlug).replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '')}-Fix-${BRAND.name}.md`
+      : `${brand.name}-${modData.name.split(/\s+/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('-')}-Report-${BRAND.name}.md`
     a.click()
     URL.revokeObjectURL(url)
     setExportingMap(prev => ({ ...prev, [modData.id]: false }))
@@ -1566,7 +1567,7 @@ export default function AllModulesDashboard({ brand, allModulesData, pendingModu
   }
 
   // How a finished item was done: the link (commit, pull request, live page) and what changed
-  const PROOF_BY: Record<TaskProof['source'], string> = { claude: 'Done by Claude', agent: 'Fixed by GrowJin', ai: 'Checked by AI', user: 'Done by you' }
+  const PROOF_BY: Record<TaskProof['source'], string> = { claude: 'Done by Claude', agent: `Fixed by ${BRAND.name}`, ai: 'Checked by AI', user: 'Done by you' }
   const renderProof = (itemId: string | undefined) => {
     const proof = itemId ? proofs[itemId] : undefined
     if (!proof) return null
@@ -2147,8 +2148,8 @@ export default function AllModulesDashboard({ brand, allModulesData, pendingModu
   // Tab title: "Analysing …" while a run is going, "✓ ready" for a moment after, then back to normal.
   useEffect(() => {
     if (baseTitleRef.current === null) baseTitleRef.current = document.title
-    document.title = liveMod ? `Analysing ${liveMod.name}… – GrowJin`
-      : readyNotice ? `✓ ${readyNotice.name} is ready – GrowJin`
+    document.title = liveMod ? `Analysing ${liveMod.name}… – ${BRAND.name}`
+      : readyNotice ? `✓ ${readyNotice.name} is ready – ${BRAND.name}`
       : baseTitleRef.current
   }, [liveMod?.id, readyNotice]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -2256,7 +2257,7 @@ export default function AllModulesDashboard({ brand, allModulesData, pendingModu
       return {
         label: 'Next step', progress, busy: false,
         title: `Run ${m.name}`,
-        text: 'GrowJin checks your site and gives you a checklist of fixes.',
+        text: `${BRAND.name} checks your site and gives you a checklist of fixes.`,
         cta: null,
       }
     }
@@ -2656,7 +2657,7 @@ export default function AllModulesDashboard({ brand, allModulesData, pendingModu
                   onClick={() => requestManualRun(modData.id, setupError)}
                   style={{ background: 'none', border: 0, padding: 0, font: 'inherit', color: 'inherit', textDecoration: 'underline', cursor: 'pointer' }}
                 >
-                  Ask the GrowJin team to run it for you instead
+                  Ask the {BRAND.name} team to run it for you instead
                 </button>
               </p>
             ) : null
@@ -2991,7 +2992,7 @@ export default function AllModulesDashboard({ brand, allModulesData, pendingModu
                     <div className="gp-pro-panel">
                       <div>
                         <div className="gp-pro-panel-title"><span className="pro-badge">Pro</span> Unlock {modData.name}</div>
-                        <p className="gp-pro-panel-text">{def.description ? `${def.description} ` : ''}Analyse it, get fixes and track it with GrowJin Pro.</p>
+                        <p className="gp-pro-panel-text">{def.description ? `${def.description} ` : ''}Analyse it, get fixes and track it with {BRAND.name} Pro.</p>
                       </div>
                       <Link href="/pricing" className="gp-pro-panel-cta">See Pro plans</Link>
                     </div>
@@ -3173,7 +3174,7 @@ export default function AllModulesDashboard({ brand, allModulesData, pendingModu
                           <div>
                             <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--text)', marginBottom: 6 }}>Connect Gmail to use this module</div>
                             <div style={{ fontSize: 13, color: 'var(--text-dim)', lineHeight: 1.6, maxWidth: 360 }}>
-                              This module identifies potential clients from your website and lets you generate and send cold emails directly from GrowJin.
+                              This module identifies potential clients from your website and lets you generate and send cold emails directly from {BRAND.name}.
                             </div>
                           </div>
                           <a

@@ -3,11 +3,12 @@ import { createClient } from '@/lib/supabase/server'
 import { db } from '@/lib/db'
 import { brands } from '@/lib/db/schema'
 import { eq, and } from 'drizzle-orm'
+import { BRAND } from '@/lib/brand'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 30
 
-const UA = 'Mozilla/5.0 (compatible; GrowJinBot/1.0; +https://growjin.com)'
+const UA = `Mozilla/5.0 (compatible; ${BRAND.name}Bot/1.0; +https://${BRAND.domain})`
 
 async function safeFetch(url: string, ms = 8000): Promise<{ text: string; status: number } | null> {
   try {

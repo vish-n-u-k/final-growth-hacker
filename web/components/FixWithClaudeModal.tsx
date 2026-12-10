@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { BRAND } from '@/lib/brand'
 
 // "Fix with Claude" chooser. Leads with the GrowJin MCP connector (Claude reads the check, fixes it
 // and ticks it off here), with "just send the fix to Claude Code" as the no-setup alternative.
@@ -11,7 +12,7 @@ import { useEffect, useRef, useState } from 'react'
 // ('mcp-code' is an old saved choice that opened the terminal app; it now means 'mcp'.)
 export type FixChoice = 'mcp' | 'code'
 export const FIX_CHOICE_KEY = 'growjin_fix_with'
-const MCP_URL = 'https://app.growjin.com/api/mcp'
+const MCP_URL = `https://app.${BRAND.domain}/api/mcp`
 
 function agoText(iso: string): string {
   const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000)
@@ -70,15 +71,15 @@ export default function FixWithClaudeModal({ title = 'Fix this with Claude', ite
         {/* Option 1: GrowJin MCP */}
         <section className="fwc-opt fwc-opt--main">
           <div className="fwc-opt-hd">
-            <span className="fwc-opt-name">Let Claude do it with GrowJin</span>
+            <span className="fwc-opt-name">Let Claude do it with {BRAND.name}</span>
             <span className="fwc-badge">Recommended</span>
           </div>
           <p className="fwc-text">
-            Connect GrowJin to Claude once. Claude then sees all your checks, makes the fix, and ticks it off here when it&apos;s done. No copying and pasting.
+            Connect {BRAND.name} to Claude once. Claude then sees all your checks, makes the fix, and ticks it off here when it&apos;s done. No copying and pasting.
           </p>
 
           {mcpConnected ? (
-            <p className="fwc-ok">✓ GrowJin is connected to your Claude{mcpLastUsedAt ? ` · last used ${agoText(mcpLastUsedAt)}` : ''}</p>
+            <p className="fwc-ok">✓ {BRAND.name} is connected to your Claude{mcpLastUsedAt ? ` · last used ${agoText(mcpLastUsedAt)}` : ''}</p>
           ) : (
             <div className="fwc-setup">
               <button type="button" className="fwc-setup-toggle" aria-expanded={setupOpen} onClick={() => setSetupOpen(v => !v)}>
@@ -88,8 +89,8 @@ export default function FixWithClaudeModal({ title = 'Fix this with Claude', ite
                 <>
                   <ol className="fwc-steps">
                     <li>In Claude, open <b>Settings → Connectors</b> and click <b>Add custom connector</b></li>
-                    <li>Name it <b>GrowJin</b> and paste this URL:<CopyBox text={MCP_URL} /></li>
-                    <li>Click <b>Add</b>, then <b>Connect</b>, and log in to GrowJin when asked</li>
+                    <li>Name it <b>{BRAND.name}</b> and paste this URL:<CopyBox text={MCP_URL} /></li>
+                    <li>Click <b>Add</b>, then <b>Connect</b>, and log in to {BRAND.name} when asked</li>
                   </ol>
                   <p className="fwc-note">Once added, it works in Claude Code on the web and in the Claude apps.</p>
                   <div className="fwc-setup-actions">

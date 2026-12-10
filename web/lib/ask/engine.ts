@@ -26,6 +26,7 @@ import { reviewBrief } from './review'
 import { getSnapshot, saveSnapshot } from '@/lib/signals'
 import { savedCards } from './cards'
 import { CARD_IDS, type Answer, type AskEvent, type CardId, type NextStep, type Picture } from './types'
+import { BRAND } from '@/lib/brand'
 
 const MODEL = 'claude-sonnet-5-5'
 export const DAILY_LIMIT = Number(process.env.ASK_DAILY_LIMIT) || 20
@@ -65,7 +66,7 @@ const ACTIONS: Record<string, { label: string; href: string; external?: boolean;
   search_console: { label: 'Open Search Console', href: 'https://search.google.com/search-console', external: true },
 }
 
-const SYSTEM = `You answer questions a small-business owner asks about their own business in GrowJin, a growth app, and start the jobs they ask for. You have tools that read their data. Answer only from what the tools return.
+const SYSTEM = `You answer questions a small-business owner asks about their own business in ${BRAND.name}, a growth app, and start the jobs they ask for. You have tools that read their data. Answer only from what the tools return.
 
 How to work:
 1. In your first turn, call \`understood\` with one short line saying what you take the question to mean (with dates and names filled in), together with the data tools you need. Call tools in parallel when you can.
@@ -194,7 +195,7 @@ const ASK_TOOLS: Anthropic.Tool[] = [
   },
   {
     name: 'ready_answers',
-    description: 'This morning’s ready answers: replies to emails sent from GrowJin (last 14 days), Lead Finder emails waiting for an OK, sitemap pages that showed up in Google searches (last 28 days), posts to write, Reddit / Hacker News threads to reply to, easy search words, and this week vs last on Google. Free.',
+    description: `This morning’s ready answers: replies to emails sent from ${BRAND.name} (last 14 days), Lead Finder emails waiting for an OK, sitemap pages that showed up in Google searches (last 28 days), posts to write, Reddit / Hacker News threads to reply to, easy search words, and this week vs last on Google. Free.`,
     input_schema: { type: 'object', additionalProperties: false, required: [], properties: {} },
     strict: true,
   },

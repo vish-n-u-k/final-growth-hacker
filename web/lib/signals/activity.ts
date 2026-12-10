@@ -11,6 +11,7 @@ import { db } from '@/lib/db'
 import { brandBlogs, brandIntegrations, frektoScheduledPosts } from '@/lib/db/schema'
 import { and, desc, eq, inArray, lte, ne } from 'drizzle-orm'
 import { getSnapshot, saveSnapshot } from '@/lib/signals'
+import { BRAND } from '@/lib/brand'
 
 export interface BlogActivity {
   canSee: boolean                  // found a sitemap or RSS feed (or GrowJin blogs)
@@ -30,7 +31,7 @@ export interface SocialActivity {
 }
 
 const MAX_AGE_MS = 20 * 3600000
-const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; GrowJinBot/1.0)' }
+const UA = { 'User-Agent': `Mozilla/5.0 (compatible; ${BRAND.name}Bot/1.0)` }
 
 // Paths that usually hold articles, e.g. /blog/my-post, /resources/guide-to-x
 const BLOG_PATH = /\/(blog|blogs|articles?|posts?|news|insights|resources|guides?|learn|stories|journal)\/[^/?#]+/i

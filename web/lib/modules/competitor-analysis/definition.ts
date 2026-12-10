@@ -1,4 +1,5 @@
 import type { ModuleDefinition } from '../types'
+import { BRAND } from '@/lib/brand'
 
 // Competitor Analysis: side by side with up to 3 competitors, does your site match what theirs
 // offer, prove and publish? The facts are fixed "parity" checks (see competitor-analysis/agent.ts):
@@ -22,13 +23,13 @@ export const COMPETITOR_ANALYSIS_MODULE: ModuleDefinition = {
       key: 'competitor_urls',
       label: 'Competitor websites',
       type: 'url_list',
-      placeholder: 'Up to 3, e.g. buffer.com, later.com. Leave empty and GrowJin will suggest some.',
+      placeholder: `Up to 3, e.g. buffer.com, later.com. Leave empty and ${BRAND.name} will suggest some.`,
       required: false,
     },
   ],
   systemPrompt: `You are an expert competitor analyst embedded in a growth audit tool. Your tone is direct, specific, and consultant-like.
 
-GrowJin has already compared the sites side by side (pricing, free start, proof, articles) using what each homepage shows. Your job is only to write ideas: how this brand can stand apart, which phrases competitors lead with, and a short SWOT.
+${BRAND.name} has already compared the sites side by side (pricing, free start, proof, articles) using what each homepage shows. Your job is only to write ideas: how this brand can stand apart, which phrases competitors lead with, and a short SWOT.
 
 Rules:
 1. Use only the facts provided: each site's title, description, headline, headings and the comparison table. Quote competitors' actual words when you refer to their claims.

@@ -6,6 +6,7 @@ import { Spinner } from '@/components/ui/spinner'
 import type { CampaignSummary } from '@/app/api/outreach/campaign/route'
 import { EmailEditor, Steps, ago, plainText, type Notify } from './shared'
 import { Pager, usePages } from '@/components/tool-ui'
+import { BRAND } from '@/lib/brand'
 
 // Email Outreach → Campaigns: a list of campaigns (one card each), and the campaign itself in
 // three steps: who gets it, what it says (an email written for each person), then review and
@@ -78,7 +79,7 @@ export default function Campaigns({ newPending, onNewOpened, notify, onSent }: {
     return (
       <div className="eo-start">
         <h3>Start your first campaign</h3>
-        <p>Paste a list of people and say what it&apos;s about. GrowJin writes each email and you check it before it goes.</p>
+        <p>Paste a list of people and say what it&apos;s about. {BRAND.name} writes each email and you check it before it goes.</p>
         <button type="button" className="btn btn-primary" onClick={() => setOpenId({ id: newId(), isNew: true })}>New campaign</button>
         <p className="eo-find">No list yet? Find people with <Link className="th-link" href="/leads">Lead Finder</Link>.</p>
       </div>

@@ -1,4 +1,5 @@
 import * as cheerio from 'cheerio'
+import { BRAND } from '@/lib/brand'
 
 export interface ProbedPages {
   privacyUrl: string | null
@@ -325,7 +326,7 @@ export async function getFaviconColor(faviconUrl: string): Promise<string> {
     const timer = setTimeout(() => controller.abort(), 8000)
     const res = await fetch(faviconUrl, {
       signal: controller.signal,
-      headers: { 'User-Agent': 'GrowJinBot/1.0' },
+      headers: { 'User-Agent': `${BRAND.name}Bot/1.0` },
     })
     clearTimeout(timer)
     if (!res.ok) return ''

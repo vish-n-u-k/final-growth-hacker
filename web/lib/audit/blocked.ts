@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand'
 // Firewalls and bot protection (Cloudflare, Vercel, Akamai, Sucuri, Imperva…) often answer
 // requests from cloud servers, like GrowJin's checker, with a challenge or "access denied" page
 // instead of the site. Reading that page as if it were the site gives false results (e.g. "your
@@ -58,8 +59,8 @@ export function detectBlock(status: number, headers: HeaderBag, html: string): B
 
 /** "Couldn't check…" text for a check that needed the page (shown as Not checked, left out of the score). */
 export function blockedSkipText(b: BlockInfo): string {
-  return `Couldn't check: ${b.by} blocked GrowJin's checker and showed a ${b.title ? `"${b.title}" ` : ''}page (status ${b.status}) instead of your site. `
-    + `Allow GrowJin in your firewall (e.g. Cloudflare → Security → Bots / WAF), then re-analyse. Real visitors usually aren't affected, but other bots and AI crawlers may be.`
+  return `Couldn't check: ${b.by} blocked ${BRAND.name}'s checker and showed a ${b.title ? `"${b.title}" ` : ''}page (status ${b.status}) instead of your site. `
+    + `Allow ${BRAND.name} in your firewall (e.g. Cloudflare → Security → Bots / WAF), then re-analyse. Real visitors usually aren't affected, but other bots and AI crawlers may be.`
 }
 
 /**

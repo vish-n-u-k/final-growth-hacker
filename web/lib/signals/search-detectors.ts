@@ -12,6 +12,7 @@ import { brandBlogs } from '@/lib/db/schema'
 import { eq } from 'drizzle-orm'
 import { getGscAccessToken } from '@/lib/modules/seo/keyword-fetchers'
 import { openSignal, clearSignals, getOpenSignals, saveSnapshot, type SignalInput } from '@/lib/signals'
+import { BRAND } from '@/lib/brand'
 
 const SOURCE = 'seo'
 const PREFIXES = ['page-decay:', 'low-ctr:', 'off-page-one:']
@@ -110,7 +111,7 @@ export function findSearchChanges(
       detail: `${d.url} got ${fmt(d.curClicks)} clicks from Google in the last 28 days, down from ${fmt(d.prev.clicks)} the 28 days before. Impressions ${fmt(d.prev.impressions)} → ${fmt(d.curImpr)}.${posNote}`,
       action: snippetProblem
         ? `People still see this page in Google but click it less. Rewrite its title tag and meta description so they match what searchers want, and check that a competitor hasn't taken the top spot with a better snippet.`
-        : `This page is showing up in Google less. Refresh it: update outdated facts and dates, cover the questions people now search for, improve the intro, and link to it from your newer pages.${blog ? ' It is a GrowJin blog post, so you can regenerate or edit it from Blogs.' : ''}`,
+        : `This page is showing up in Google less. Refresh it: update outdated facts and dates, cover the questions people now search for, improve the intro, and link to it from your newer pages.${blog ? ` It is a ${BRAND.name} blog post, so you can regenerate or edit it from Blogs.` : ''}`,
       route: blog ? 'content' : 'code',
       priority: d.prev.clicks >= 100 ? 3 : 2,
       cooldownDays: COOLDOWN_DAYS,

@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand'
 // Small pieces shared by the Competitor Leads list (components/LeadFinder) and the reach-out page
 // (components/lead-finder/ReachOut).
 
@@ -27,7 +28,7 @@ export const reviewHref = (id: string) => `/lead-finder/review/${encodeURICompon
 export async function step<T>(payload: Record<string, unknown>): Promise<T> {
   const res = await fetch('/api/lead-finder/step', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
   const j = await res.json().catch(() => ({})) as T & { error?: string; upgrade?: boolean }
-  if (!res.ok) throw new Error(j.upgrade ? 'Competitor Leads is part of GrowJin Pro.' : j.error ?? 'That step failed. Try again.')
+  if (!res.ok) throw new Error(j.upgrade ? `Competitor Leads is part of ${BRAND.name} Pro.` : j.error ?? 'That step failed. Try again.')
   return j
 }
 

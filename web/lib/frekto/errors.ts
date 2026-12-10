@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand'
 // Plain-language Frekto errors: what went wrong and what to do next, instead of
 // "Frekto rejected request (422): {...}" or "Render failed". The raw detail is logged for debugging.
 
@@ -36,7 +37,7 @@ function bodyMessage(body: string): string | null {
 export function frektoHttpError(status: number, body: string, action = 'handle the request'): string {
   const detail = bodyMessage(body)
   console.error(`[frekto] ${action} failed (${status}):`, body.slice(0, 1000))
-  if (status === 401 || status === 403) return `Frekto didn't accept GrowJin's API key, so it couldn't ${action}. ${CONNECT_HINT}`
+  if (status === 401 || status === 403) return `Frekto didn't accept ${BRAND.name}'s API key, so it couldn't ${action}. ${CONNECT_HINT}`
   if (status === 402) return `Frekto couldn't ${action}: your Frekto plan is out of credits${detail ? ` (${detail})` : ''}. Top up in Frekto and try again.`
   if (status === 404) return `Frekto couldn't find what it needed to ${action}${detail ? `: ${detail}` : ''}. It may have been deleted in Frekto.`
   if (status === 429) return `Frekto is limiting requests right now, so it couldn't ${action}. Wait a minute and try again.`
@@ -56,7 +57,7 @@ export function frektoNetworkError(e: unknown, action = 'handle the request'): s
   const timedOut = e instanceof Error && (e.name === 'TimeoutError' || e.name === 'AbortError')
   return timedOut
     ? `Frekto took too long to respond, so it couldn't ${action}. Try again in a minute.`
-    : `GrowJin couldn't reach Frekto to ${action}. Frekto may be down; try again in a few minutes.`
+    : `${BRAND.name} couldn't reach Frekto to ${action}. Frekto may be down; try again in a few minutes.`
 }
 
 /** Message for a render/series job Frekto marked failed. `error` is Frekto's own reason, if it gave one. */
@@ -67,7 +68,7 @@ export function frektoJobFailed(error: string | null | undefined, what = 'post')
 
 /** Message when checking on a job's progress failed. */
 export function frektoPollError(status: number): string {
-  if (status === 401 || status === 403) return `Frekto stopped accepting GrowJin's API key while checking on this. ${CONNECT_HINT}`
+  if (status === 401 || status === 403) return `Frekto stopped accepting ${BRAND.name}'s API key while checking on this. ${CONNECT_HINT}`
   if (status === 404) return 'Frekto no longer has this job. It may have been deleted in Frekto; try again.'
-  return `GrowJin couldn't check on this in Frekto (error ${status}). Refresh in a minute to see if it finished.`
+  return `${BRAND.name} couldn't check on this in Frekto (error ${status}). Refresh in a minute to see if it finished.`
 }

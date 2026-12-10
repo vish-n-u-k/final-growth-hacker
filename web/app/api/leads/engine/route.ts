@@ -5,6 +5,7 @@ import { readDemoSwitch, readLeadData } from '@/lib/agents/store'
 import { advanceEngine, readJob, startEngine, statusOf, stopEngine } from '@/lib/leads/engine'
 import { createClient } from '@/lib/supabase/server'
 import { enqueue, modeFor } from '@/lib/ask/queue'
+import { BRAND } from '@/lib/brand'
 
 export const dynamic = 'force-dynamic'
 // Each request may advance the search for ~4 minutes after answering (lib/leads/engine.ts)
@@ -44,7 +45,7 @@ export async function POST(req: NextRequest) {
   const { data: { user } } = await (await createClient()).auth.getUser()
   if (await modeFor(user?.email) === 'queue') {
     await enqueue(a.brandId, { id: user?.id ?? '', email: user?.email ?? '' }, { kind: 'leads', question: 'Find new leads' })
-    return NextResponse.json({ queued: true, error: 'Sent to the GrowJin team. They’ll start your search and we’ll email you when it’s running.' }, { status: 202 })
+    return NextResponse.json({ queued: true, error: `Sent to the ${BRAND.name} team. They’ll start your search and we’ll email you when it’s running.` }, { status: 202 })
   }
   const r = await withDemo(false, () => startEngine(a.brandId))
   if (!r.job) return NextResponse.json({ error: r.error }, { status: 400 })

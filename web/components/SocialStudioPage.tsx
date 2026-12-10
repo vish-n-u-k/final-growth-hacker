@@ -8,6 +8,7 @@ import { Spinner } from '@/components/ui/spinner'
 import TimezoneSelect, { deviceTimezone, canonicalTimezone } from '@/components/TimezoneSelect'
 import TimeField from '@/components/TimeField'
 import ToolHeader from '@/components/ToolHeader'
+import { BRAND } from '@/lib/brand'
 
 // Reads a JSON reply. When the server crashed and sent an error page instead, say so rather than
 // letting the parse error read as "Network error".
@@ -15,7 +16,7 @@ async function readJson<T extends { error?: string }>(res: Response): Promise<T>
   try {
     return (await res.json()) as T
   } catch {
-    return { error: `Something went wrong on GrowJin's side (error ${res.status}). Try again in a minute; if it keeps happening, let us know.` } as T
+    return { error: `Something went wrong on ${BRAND.name}'s side (error ${res.status}). Try again in a minute; if it keeps happening, let us know.` } as T
   }
 }
 
@@ -385,7 +386,7 @@ export default function SocialStudioPage({
       setPosts(list => list.map(x => x.id === post.id ? data.post! : x))
       setReschedulingId(null)
     } catch {
-      setPostError({ id: post.id, message: "Couldn't reach GrowJin. Check your connection and try again.", canRegenerate: false })
+      setPostError({ id: post.id, message: `Couldn't reach ${BRAND.name}. Check your connection and try again.`, canRegenerate: false })
     } finally {
       setBusyPost(null)
     }
@@ -413,7 +414,7 @@ export default function SocialStudioPage({
       if (data.error) { setSuggestError(data.error); return }
       setSuggestions(data.suggestions ?? [])
     } catch {
-      setSuggestError("Couldn't reach GrowJin. Check your connection and try again.")
+      setSuggestError(`Couldn't reach ${BRAND.name}. Check your connection and try again.`)
     } finally {
       setSuggestLoading(false)
     }
@@ -434,7 +435,7 @@ export default function SocialStudioPage({
       upsertPost(data.post)
       setSuggestions(list => list.filter(x => x.id !== s.id))
     } catch {
-      setSuggestError("Couldn't reach GrowJin. Check your connection and try again.")
+      setSuggestError(`Couldn't reach ${BRAND.name}. Check your connection and try again.`)
     } finally {
       setPreviewingId(null)
     }
@@ -466,7 +467,7 @@ export default function SocialStudioPage({
       if (data.error) { setSeriesError(data.error); return }
       setSeriesSuggestions((data.suggestions ?? []).filter(s => s.shouldPost))
     } catch {
-      setSeriesError("Couldn't reach GrowJin. Check your connection and try again.")
+      setSeriesError(`Couldn't reach ${BRAND.name}. Check your connection and try again.`)
     } finally {
       setSuggestSeriesLoading(false)
     }
@@ -497,7 +498,7 @@ export default function SocialStudioPage({
       setPosts(list => [...(data.rows ?? []), ...list])
       setSeriesSuggestions(list => list.filter(x => (x.id ?? x.platform) !== key))
     } catch {
-      setSeriesError("Couldn't reach GrowJin. Check your connection and try again.")
+      setSeriesError(`Couldn't reach ${BRAND.name}. Check your connection and try again.`)
     } finally {
       setLaunchingId(null)
     }
@@ -519,7 +520,7 @@ export default function SocialStudioPage({
       upsertPost(data.post)
       setManual(m => ({ ...m, topic: '' }))
     } catch {
-      setManualError("Couldn't reach GrowJin. Check your connection and try again.")
+      setManualError(`Couldn't reach ${BRAND.name}. Check your connection and try again.`)
     } finally {
       setManualBusy(false)
     }
@@ -549,7 +550,7 @@ export default function SocialStudioPage({
         {header}
         <div className="tool-card tool-col">
           <h2 className="tool-card-title">Connect Frekto to start posting</h2>
-          <p className="tool-card-sub">GrowJin plans your posts; Frekto creates and publishes them from your Frekto account. Once it&apos;s connected, Social Studio can:</p>
+          <p className="tool-card-sub">{BRAND.name} plans your posts; Frekto creates and publishes them from your Frekto account. Once it&apos;s connected, Social Studio can:</p>
           <ul style={{ margin: '0 0 18px', paddingLeft: '18px', listStyle: 'disc', fontSize: '13.5px', color: 'var(--text-dim)', lineHeight: 1.8 }}>
             <li>Suggest one ready-to-post idea per platform from your audit</li>
             <li>Show you each post before it&apos;s scheduled</li>
@@ -661,10 +662,10 @@ export default function SocialStudioPage({
             </p>
             <p className="tool-card-sub" style={{ marginBottom: 0 }}>
               {!autoPost
-                ? 'Turn on to have a post made for you every day: GrowJin picks the topic, Frekto designs it and publishes it.'
+                ? `Turn on to have a post made for you every day: ${BRAND.name} picks the topic, Frekto designs it and publishes it.`
                 : autoMode === 'approve'
-                  ? 'Every day GrowJin picks topics and Frekto makes the posts. They wait under "Waiting for your approval"; nothing goes out until you approve it.'
-                  : 'Every day GrowJin picks topics, and Frekto makes the posts and schedules them straight away, without asking.'}
+                  ? `Every day ${BRAND.name} picks topics and Frekto makes the posts. They wait under "Waiting for your approval"; nothing goes out until you approve it.`
+                  : `Every day ${BRAND.name} picks topics, and Frekto makes the posts and schedules them straight away, without asking.`}
             </p>
             {autoPost && platformsSet && (
               <p style={{ fontSize: '11px', color: 'var(--text-faint)', margin: '6px 0 0' }}>
@@ -881,7 +882,7 @@ export default function SocialStudioPage({
       {/* Section 5 — Series Suggest */}
       <div className="tool-card">
         <h2 className="tool-card-title">Series Suggest</h2>
-        <p className="tool-card-sub">Plan a full content series — GrowJin writes the brief, Frekto makes and schedules every post. You can cancel or move any of them under Upcoming.</p>
+        <p className="tool-card-sub">Plan a full content series — {BRAND.name} writes the brief, Frekto makes and schedules every post. You can cancel or move any of them under Upcoming.</p>
 
         {!socialModuleId ? (
           <p style={{ fontSize: '13px', color: 'var(--text-faint)', margin: 0 }}>

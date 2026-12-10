@@ -4,6 +4,7 @@ import { db } from '@/lib/db'
 import { brands } from '@/lib/db/schema'
 import { eq } from 'drizzle-orm'
 import { billingEnabled, getAccess } from '@/lib/billing/plan'
+import { BRAND } from '@/lib/brand'
 
 /**
  * For Pro-only API routes: returns a 402 response for a free account, or null to continue.
@@ -19,5 +20,5 @@ export async function requirePro(): Promise<NextResponse | null> {
   if (!brand) return null
   const access = await getAccess(brand.id, user.email)
   if (access.pro) return null
-  return NextResponse.json({ error: 'This feature is part of GrowJin Pro.', upgrade: true }, { status: 402 })
+  return NextResponse.json({ error: `This feature is part of ${BRAND.name} Pro.`, upgrade: true }, { status: 402 })
 }

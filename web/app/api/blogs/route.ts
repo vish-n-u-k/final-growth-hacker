@@ -4,6 +4,7 @@ import { db } from '@/lib/db'
 import { brands, brandBlogs } from '@/lib/db/schema'
 import { eq, and, ne, desc, count } from 'drizzle-orm'
 import { blogMarkdownUrl } from '@/lib/blog-share'
+import { BRAND } from '@/lib/brand'
 
 export const dynamic = 'force-dynamic'
 
@@ -61,6 +62,6 @@ export async function GET() {
 
   const weeklyDue = daysSinceLast === null || daysSinceLast >= 7
 
-  const appUrl = (process.env.NEXT_PUBLIC_APP_URL || 'https://app.growjin.com')
+  const appUrl = (process.env.NEXT_PUBLIC_APP_URL || `https://app.${BRAND.domain}`)
   return NextResponse.json({ blogs: blogs.map(b => ({ ...b, mdUrl: blogMarkdownUrl(appUrl, b.id) })), limit, activeCount, weeklyDue })
 }

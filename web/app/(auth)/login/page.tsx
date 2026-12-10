@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
+import { BRAND } from '@/lib/brand'
 
 function LoginForm() {
   const [email, setEmail] = useState('')
@@ -63,9 +64,9 @@ function LoginForm() {
     <div className="auth-card">
       <div className="auth-logo">
         <span className="mark">
-          <img src="/growjinlogo.svg" alt="" />
+          <img src={`${BRAND.logo}`} alt="" />
         </span>
-        <span>GrowJin</span>
+        <span>{BRAND.name}</span>
       </div>
       <h1>Welcome back</h1>
       <p className="auth-sub">Sign in to your account</p>

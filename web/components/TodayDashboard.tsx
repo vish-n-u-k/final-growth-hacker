@@ -22,6 +22,7 @@ import DailyEmailToggle from '@/components/DailyEmailToggle'
 import DoneElsewhereToggles from '@/components/DoneElsewhereToggles'
 import ToolHeader from '@/components/ToolHeader'
 import { TrendingUp, ListChecks, PenLine, Share2, CircleCheck, Mail, Search, FileText, Wrench, CircleAlert, Target, Bell, type LucideIcon } from 'lucide-react'
+import { BRAND } from '@/lib/brand'
 
 interface TrafficData {
   visits: number
@@ -146,16 +147,16 @@ function taskHandoff(card: ActionCard, c: SiteCtx): HandoffArgs {
   const action = typeof d.action === 'string' ? d.action : ''
   const finding = typeof d.finding === 'string' ? d.finding : card.reason
   const done = kind === 'item'
-    ? `call toggle_item with item_id "${id}" and checked true, passing link (the pull request, changed page or published post) and note (one sentence on what you changed) so I can see the result in GrowJin`
-    : `call resolve_signal with signal_id "${id}" and status "done", passing link (the pull request, changed page or published post) and note (one sentence on what you changed) so I can see the result in GrowJin`
+    ? `call toggle_item with item_id "${id}" and checked true, passing link (the pull request, changed page or published post) and note (one sentence on what you changed) so I can see the result in ${BRAND.name}`
+    : `call resolve_signal with signal_id "${id}" and status "done", passing link (the pull request, changed page or published post) and note (one sentence on what you changed) so I can see the result in ${BRAND.name}`
   const mcp = [
-    `Use the GrowJin connector to do one of today's growth tasks for ${c.brandName}${where(c)}.`,
+    `Use the ${BRAND.name} connector to do one of today's growth tasks for ${c.brandName}${where(c)}.`,
     repoLine(c.githubRepo),
     '',
     `1. Call get_today_tasks and find the task "${card.headline}" (id ${id}).`,
     `2. Do it in ${codebase(c)}.${action ? ` Suggested fix: ${action}` : ''} If it needs real data from me (stats, quotes, prices), ask instead of inventing it.`,
     '3. Ship it the way this repo usually ships changes (open a pull request if that is the norm) and tell me exactly what changed.',
-    `4. When it's done, ${done} so GrowJin marks it complete.`,
+    `4. When it's done, ${done} so ${BRAND.name} marks it complete.`,
   ].join('\n')
   const plain = [
     `Please make this change on my website${where(c)}, in ${codebase(c)}.`,
@@ -177,7 +178,7 @@ function blogHandoff(blog: { id: string; title: string; mdUrl?: string }, c: Sit
     '4. Ship it the way this repo usually ships changes (open a pull request if that is the norm) and tell me the URL it will be live at.',
   ]
   const mcp = [
-    `Use the GrowJin connector to publish a blog post on my website${where(c)}.`,
+    `Use the ${BRAND.name} connector to publish a blog post on my website${where(c)}.`,
     repoLine(c.githubRepo),
     '',
     `1. Call get_blog_post with blog_id "${blog.id}" to get the article (markdown) with its slug, meta title and meta description.`,
@@ -188,9 +189,9 @@ function blogHandoff(blog: { id: string; title: string; mdUrl?: string }, c: Sit
     `Please publish this blog post on my website${where(c)}: "${blog.title}".`,
     repoLine(c.githubRepo),
     '',
-    `1. Download the post (markdown with front matter: title, slug, meta title, meta description) from ${blog.mdUrl ?? 'GrowJin (Today › Weekly blog › Copy markdown)'}`,
+    `1. Download the post (markdown with front matter: title, slug, meta title, meta description) from ${blog.mdUrl ?? `${BRAND.name} (Today › Weekly blog › Copy markdown)`}`,
     ...steps,
-    '5. Tell me the live URL so I can mark it published in GrowJin.',
+    `5. Tell me the live URL so I can mark it published in ${BRAND.name}.`,
   ].join('\n')
   return { key: `blog:${blog.id}`, label: blog.title, plain, mcp, title: 'Add this post to your website' }
 }
@@ -704,7 +705,7 @@ function WeeklyBlogSection({ initialData, frektoConnected = false, onAddToSite, 
         body: JSON.stringify({ replaceId: rid ?? replaceId ?? undefined, topic: topic || undefined, via: writer, frektoMode: mode }),
       })
       // A crashed or timed-out request returns an error page, not JSON: say that instead of a generic failure
-      const json = await res.json().catch(() => ({ error: res.status === 504 ? 'Writing the article took too long and was stopped. Try again.' : `Something went wrong on GrowJin's side (error ${res.status}). Try again in a minute.` }))
+      const json = await res.json().catch(() => ({ error: res.status === 504 ? 'Writing the article took too long and was stopped. Try again.' : `Something went wrong on ${BRAND.name}'s side (error ${res.status}). Try again in a minute.` }))
       if (json.atLimit) {
         setData(prev => ({ ...prev, activeCount: prev.limit, blogs: json.blogs }))
         return

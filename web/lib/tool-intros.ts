@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand'
 // The "What is this?" panel at the top of each tool (components/ToolIntro): one plain sentence on
 // what the tool is for, then three titled steps on how it works. Written for someone who has never seen
 // the tool: no jargon, no feature names.
@@ -32,13 +33,13 @@ export const TOOL_INTROS = {
       { title: 'Get reminded', body: 'When it is due, it shows here, on Today and in your daily email.' },
       { title: 'Tick it off', body: 'Do it and tick it. The next one is scheduled for you.' },
     ],
-    note: '"What changed" at the top lists drops GrowJin spotted in your Google and email data.',
+    note: `"What changed" at the top lists drops ${BRAND.name} spotted in your Google and email data.`,
   },
   social: {
     icon: 'image',
-    what: 'Get social media posts made and published for you. GrowJin decides what to post; Frekto designs it and publishes it to your accounts.',
+    what: `Get social media posts made and published for you. ${BRAND.name} decides what to post; Frekto designs it and publishes it to your accounts.`,
     steps: [
-      { title: 'Pick an idea', body: 'GrowJin suggests a post idea from your audit, or you describe your own.' },
+      { title: 'Pick an idea', body: `${BRAND.name} suggests a post idea from your audit, or you describe your own.` },
       { title: 'Get a preview', body: 'Frekto makes a preview: the image or video, caption and hashtags.' },
       { title: 'Approve & publish', body: 'You approve it and pick a time. Frekto publishes it.' },
     ],
@@ -69,7 +70,7 @@ export const TOOL_INTROS = {
     what: 'Finds unhappy customers of a competitor who your product could actually help.',
     steps: [
       { title: 'Pick a competitor', body: 'Their website, Trustpilot or Shopify App Store link.' },
-      { title: 'See the good fits', body: 'GrowJin reads their newest reviews and keeps the people you could help.' },
+      { title: 'See the good fits', body: `${BRAND.name} reads their newest reviews and keeps the people you could help.` },
       { title: 'Email them', body: 'A short, personal email from your Gmail.' },
     ],
   },

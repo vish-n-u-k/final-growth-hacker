@@ -1,6 +1,7 @@
 import { db } from '@/lib/db'
 import { trackedKeywords, keywordSnapshots } from '@/lib/db/schema'
 import { eq, and, asc, inArray } from 'drizzle-orm'
+import { BRAND } from '@/lib/brand'
 
 export async function getKeywordTrends(brandId: string) {
   // Get all actively tracked or implemented keywords
@@ -15,7 +16,7 @@ export async function getKeywordTrends(brandId: string) {
   if (tracked.length === 0) {
     return {
       keywords: [],
-      message: 'No keywords are being tracked yet. Go to the Keywords section in GrowJin to start tracking keywords.',
+      message: `No keywords are being tracked yet. Go to the Keywords section in ${BRAND.name} to start tracking keywords.`,
       summary: null,
     }
   }

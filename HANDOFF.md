@@ -877,6 +877,13 @@ The owner's "Social listening" sheet, second row only (customer language & trend
 - **`history`**: past months' top phrases and saved reviews.
 - Tested with every source faked (brand search left out, invented quote dropped, cache, reviews run → pick up, second month compared). **Not run against real data yet**; Capterra's output field names are read tolerantly.
 
+## 4q. One codebase, more than one brand (10 Dec)
+
+The owner wants the same app under a new brand (name not picked yet) that launches one feature at a time. Guide: `docs/NEW_BRAND.md`.
+- `web/lib/brand.ts`: `BRAND` (name, domain, logo, tagline, colour) from `NEXT_PUBLIC_BRAND_*`, defaulting to GrowJin; `brandColorCss()` overrides `--green` in the root layout. Every user-facing "GrowJin" / `growjin.com` / logo path in `web/**/*.ts(x)` now reads `BRAND` (a codemod, 115 files). Comments, data keys and cookie names were left alone. **New text: write `${BRAND.name}`, never "GrowJin".**
+- `lib/features.ts`: `NEXT_PUBLIC_FEATURES` (ids in `FEATURES`), `routeOff`, `homePath`. Off features are hidden (`isComingSoon` returns true even for early access), `middleware.ts` redirects their pages to `homePath()`, `/start` and the sidebar skip them. Unset = everything, so GrowJin is unchanged.
+- Checked: `tsc`; the sidebar in the preview harness as "Nimbus" with three features. The full build couldn't fetch Google Fonts in the sandbox.
+
 ## 5. What we are doing right now: making the tools calm
 
 **Problem.** In a demo, people were confused about what to do. The tool pages are too noisy:

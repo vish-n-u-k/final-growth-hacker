@@ -34,6 +34,7 @@ import { PLATFORM_LABEL, type SocialCheck } from '@/lib/leads/social-types'
 import { normalizeShopifyUrl, shopifyStoreDomain, startReviews, trustpilotDomain, trustpilotPoll } from '@/lib/lead-finder/scan'
 import type { RawReview } from '@/lib/lead-finder/reviews'
 import { brandBlock, leadBrandBlock, daysFrom, domainOf, firstName, idOf, loadBrandContext, parseJsonLoose, textToHtml, type BrandContext } from './context'
+import { BRAND } from '@/lib/brand'
 
 const EU = new Set(['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE'])
 const MIN_SCORE = 7
@@ -487,7 +488,7 @@ async function findCompanies(b: BrandContext, s: LeadSettings, d: LeadAgentData,
   const launches = s.icp?.kind === 'saas' ? (await showHnSites(o.turn)).filter(x => fresh(x.domain) && !queued.some(q => q.domain === x.domain)) : []
   if (launches.length) console.log(`[lead-agent] Show HN launches: ${launches.length} new`)
   if (queued.length + launches.length >= o.limit) { o.searched(); const pool = [...queued, ...launches]; o.rest(pool.slice(o.limit)); return checkSites(pool.slice(0, o.limit)) }
-  if (!searchDataReady()) { if (launches.length) { o.searched(); return checkSites([...queued, ...launches]) } warn('Companies: needs GrowJin’s DataForSEO account, which isn’t set up'); return [] }
+  if (!searchDataReady()) { if (launches.length) { o.searched(); return checkSites([...queued, ...launches]) } warn(`Companies: needs ${BRAND.name}’s DataForSEO account, which isn’t set up`); return [] }
   // DataForSEO finds the websites, with the questions planned from the playbook (lead-playbook.ts):
   // Google searches with operators, the technology index and sites like a customer. Each question
   // asks for its next page. Hunter only finds emails, later.

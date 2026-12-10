@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
+import { BRAND } from '@/lib/brand'
 
 export default function SignupPage() {
   const [email, setEmail] = useState('')
@@ -64,7 +65,7 @@ export default function SignupPage() {
               <path d="M5 12h4l2-6 3 12 2-6h3" stroke="#06140c" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </span>
-          <span>GrowJin</span>
+          <span>{BRAND.name}</span>
         </div>
         <h1>Check your email</h1>
         <p className="auth-sub" style={{ marginBottom: 0 }}>
@@ -82,9 +83,9 @@ export default function SignupPage() {
     <div className="auth-card">
       <div className="auth-logo">
         <span className="mark">
-          <img src="/growjinlogo.svg" alt="" />
+          <img src={`${BRAND.logo}`} alt="" />
         </span>
-        <span>GrowJin</span>
+        <span>{BRAND.name}</span>
       </div>
       <h1>Create account</h1>
       <p className="auth-sub">Start tracking your road to 500 users</p>

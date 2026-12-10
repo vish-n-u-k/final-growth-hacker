@@ -9,6 +9,7 @@ import { listReplies } from '@/lib/mcp/tools/inbox'
 import { apify } from '@/lib/mcp/tools/apify'
 import { pageFacts } from './blog-keywords'
 import { compareMonths, isProblemSearch, quoteIsReal, wordsMissing, type MonthPhrase } from './customer-language-pure'
+import { BRAND } from '@/lib/brand'
 
 // The customer_language tool: the exact words buyers use for their problems, from Search Console,
 // replies to emails GrowJin sent, Reddit and Hacker News threads, Google's "People also ask" and
@@ -104,7 +105,7 @@ async function serp(keyword: string, country: string, meter: UsageMeter): Promis
 /** A Reddit thread's post and top comments through its public .json (often refused; then Google's snippet is kept). */
 async function redditThread(url: string): Promise<string> {
   try {
-    const res = await fetch(`${url.replace(/\/?(\?.*)?$/, '')}.json?limit=12&sort=top`, { headers: { 'User-Agent': 'GrowJinBot/1.0 (customer language research)' }, signal: AbortSignal.timeout(6_000) })
+    const res = await fetch(`${url.replace(/\/?(\?.*)?$/, '')}.json?limit=12&sort=top`, { headers: { 'User-Agent': `${BRAND.name}Bot/1.0 (customer language research)` }, signal: AbortSignal.timeout(6_000) })
     if (!res.ok) return ''
     const j = await res.json() as { data?: { children?: { data?: { selftext?: string; body?: string; title?: string } }[] } }[]
     const post = j[0]?.data?.children?.[0]?.data

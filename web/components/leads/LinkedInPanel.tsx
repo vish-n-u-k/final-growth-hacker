@@ -6,6 +6,7 @@ import { fmtAgo } from '@/components/agents/shared'
 import type { SavedLinkedIn } from '@/lib/leads/linkedin-saved'
 import { GROUP_HINT, GROUP_LABEL, GROUP_ORDER, PLATFORM_LABEL, type SocialCheck, type SocialGroup } from '@/lib/leads/social-types'
 import { bars } from './model'
+import { BRAND } from '@/lib/brand'
 
 // Lead Finder, LinkedIn source: find the people who could buy, by job title, industry, company size,
 // website technology and country (Apify, through /api/lead-finder/linkedin). The form starts filled in
@@ -116,7 +117,7 @@ export default function LinkedInPanel({ ready, brandName, saved = null, onAdd }:
       })
       const j = await res.json().catch(() => ({})) as { leads?: Lead[]; error?: string; upgrade?: boolean; hidden?: number }
       if (res.status === 401) throw new Error('You have been signed out. Reload the page and sign in again, then search.')
-      if (!res.ok) throw new Error(j.upgrade ? 'LinkedIn search is part of GrowJin Pro.' : j.error ?? 'The search did not work. Try again.')
+      if (!res.ok) throw new Error(j.upgrade ? `LinkedIn search is part of ${BRAND.name} Pro.` : j.error ?? 'The search did not work. Try again.')
       const found = j.leads ?? []
       setLeads(found)
       // Tick people with their own email who look like buyers (or weren't scored)
@@ -222,7 +223,7 @@ export default function LinkedInPanel({ ready, brandName, saved = null, onAdd }:
           {detect === 'detecting' && <><Spinner />Reading what we know about your website to fill this in…</>}
           {detect === 'done' && <><span>{why || (edited ? 'Edited by you.' : 'Filled in from your website.')}</span><button type="button" style={link} onClick={() => detectNow(true)}>Fill in again</button></>}
           {detect === 'none' && ready && <><span>{detectNote}</span><button type="button" style={link} onClick={() => detectNow(true)}>Try again</button></>}
-          {!ready && <span className="lfh-warn">LinkedIn search needs GrowJin&apos;s Apify account, which isn&apos;t set up yet.</span>}
+          {!ready && <span className="lfh-warn">LinkedIn search needs {BRAND.name}&apos;s Apify account, which isn&apos;t set up yet.</span>}
         </div>
       </div>
 

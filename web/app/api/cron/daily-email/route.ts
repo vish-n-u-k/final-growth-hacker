@@ -14,6 +14,7 @@ import { pausedAreas, areaOfReminder, areaOfSignal } from '@/lib/daily/done-else
 import { getDoneElsewhere } from '@/lib/daily/done-elsewhere-store'
 import { getTodayTasks, buildTodayPrompt, type TodayTasks, type TaskRoute } from '@/lib/daily/today-tasks'
 import { claudeClickUrl, logActivity } from '@/lib/activity'
+import { BRAND } from '@/lib/brand'
 
 export const dynamic  = 'force-dynamic'
 export const maxDuration = 60
@@ -270,7 +271,7 @@ function buildRemindersSection(dueReminders: DueReminder[], appUrl: string): str
 
 function buildHtml(brandName: string, date: string, ga4: Ga4Summary | null, ph: PhSummary | null, dueReminders: DueReminder[] = [], today: TodayTasks | null = null, brandId: string | null = null): string {
   const flags = computeFlags(ga4, ph)
-  const dashUrl = `${process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.growjin.com'}/authAnalytics`
+  const dashUrl = `${process.env.NEXT_PUBLIC_APP_URL ?? `https://app.${BRAND.domain}`}/authAnalytics`
 
   // ── Traffic section ──────────────────────────────────────────────────────────
   const maxSessions = Math.max(...(ga4?.channels ?? []).map(c => c.sessions), 1)
@@ -399,7 +400,7 @@ function buildHtml(brandName: string, date: string, ga4: Ga4Summary | null, ph: 
     <tr><td style="background:#0d2218;border-radius:12px 12px 0 0;padding:22px 32px;">
       <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
         <tr>
-          <td style="font-size:16px;font-weight:700;color:#4ade80;letter-spacing:-0.3px;">GrowJin</td>
+          <td style="font-size:16px;font-weight:700;color:#4ade80;letter-spacing:-0.3px;">${BRAND.name}</td>
           <td style="text-align:right;font-size:12px;color:#6ee7b7;">${date}</td>
         </tr>
       </table>
@@ -424,7 +425,7 @@ function buildHtml(brandName: string, date: string, ga4: Ga4Summary | null, ph: 
 
       ${ph || ga4?.topPage ? engagementBlock : ''}
 
-      ${dueReminders.length > 0 ? divider + buildRemindersSection(dueReminders, process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.growjin.com') : ''}
+      ${dueReminders.length > 0 ? divider + buildRemindersSection(dueReminders, process.env.NEXT_PUBLIC_APP_URL ?? `https://app.${BRAND.domain}`) : ''}
 
       ${divider}
       <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
@@ -443,7 +444,7 @@ function buildHtml(brandName: string, date: string, ga4: Ga4Summary | null, ph: 
     <tr><td style="background:#f9fafb;border:1px solid #e5e7eb;border-top:none;border-radius:0 0 12px 12px;padding:16px 32px;">
       <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
         <tr>
-          <td style="font-size:11px;color:#9ca3af;">GrowJin &middot; Daily digest</td>
+          <td style="font-size:11px;color:#9ca3af;">${BRAND.name} &middot; Daily digest</td>
           <td style="text-align:right;font-size:11px;color:#9ca3af;"><a href="${dashUrl}" style="color:#9ca3af;text-decoration:none;">Open dashboard</a></td>
         </tr>
       </table>
@@ -472,7 +473,7 @@ function esc(s: string): string {
 function buildTodayTasksSection(today: TodayTasks, brandId: string | null): string {
   // Tracked link (counts the click, then opens Claude) when we know the brand
   const claudeUrl = brandId
-    ? claudeClickUrl(process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.growjin.com', brandId)
+    ? claudeClickUrl(process.env.NEXT_PUBLIC_APP_URL ?? `https://app.${BRAND.domain}`, brandId)
     : `https://claude.ai/new?q=${encodeURIComponent(buildTodayPrompt(today))}`
 
   const rows = today.tasks.map(t => {
@@ -498,8 +499,8 @@ function buildTodayTasksSection(today: TodayTasks, brandId: string | null): stri
           <a href="${claudeUrl}" style="display:inline-block;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;padding:14px 32px;">Do it in Claude &#8594;</a>
         </td></tr>
       </table>
-      <p style="margin:8px 0 0;font-size:11px;color:#9ca3af;">Opens Claude with today's tasks. Requires the GrowJin connector in Claude.</p>
-      ${today.tasks.some(t => t.kind !== 'item' && areaOfSignal(t.moduleType, t.key)) ? `<p style="margin:6px 0 0;font-size:11px;color:#9ca3af;">Writing blog posts or sending outreach in another tool? <a href="${process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.growjin.com'}/settings?tab=account" style="color:#6b7280;">Tell GrowJin you do it yourself</a> and these reminders stop.</p>` : ''}
+      <p style="margin:8px 0 0;font-size:11px;color:#9ca3af;">Opens Claude with today's tasks. Requires the ${BRAND.name} connector in Claude.</p>
+      ${today.tasks.some(t => t.kind !== 'item' && areaOfSignal(t.moduleType, t.key)) ? `<p style="margin:6px 0 0;font-size:11px;color:#9ca3af;">Writing blog posts or sending outreach in another tool? <a href="${process.env.NEXT_PUBLIC_APP_URL ?? `https://app.${BRAND.domain}`}/settings?tab=account" style="color:#6b7280;">Tell ${BRAND.name} you do it yourself</a> and these reminders stop.</p>` : ''}
     </td></tr>
   </table>`
 }
@@ -512,7 +513,7 @@ async function sendViaGmail(
   subject = stripEmDashes(subject)
   html = cleanEmailHtml(html, 'daily_digest')
   const message = [
-    `From: GrowJin <${from}>`,
+    `From: ${BRAND.name} <${from}>`,
     `To: ${to}`,
     `Subject: =?UTF-8?B?${Buffer.from(subject).toString('base64')}?=`,
     'MIME-Version: 1.0',

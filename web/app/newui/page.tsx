@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { BRAND } from '@/lib/brand'
 
 type Item = { label: string; note: string; done: boolean }
 type Cat = { name: string; open?: boolean; items: Item[] }
@@ -156,7 +157,7 @@ export default function NewUIPage() {
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
 
       <header className="nu-header">
-        <div className="nu-logo"><div className="nu-mark" />GrowJin</div>
+        <div className="nu-logo"><div className="nu-mark" />{BRAND.name}</div>
         <div className="nu-header-right">
         <a className="nu-tools-link" href="/tools">Tools</a>
         <div className="nu-mode-toggle">

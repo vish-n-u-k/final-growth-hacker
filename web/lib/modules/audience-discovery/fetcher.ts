@@ -1,4 +1,5 @@
 import * as cheerio from 'cheerio'
+import { BRAND } from '@/lib/brand'
 
 export interface AudienceDiscoveryFetchResult {
   brandName: string
@@ -19,7 +20,7 @@ async function safeFetch(url: string, timeoutMs = 12000): Promise<string | null>
     const timer = setTimeout(() => controller.abort(), timeoutMs)
     const res = await fetch(url, {
       signal: controller.signal,
-      headers: { 'User-Agent': 'GrowJinBot/1.0 (Site Auditor)' },
+      headers: { 'User-Agent': `${BRAND.name}Bot/1.0 (Site Auditor)` },
     })
     clearTimeout(timer)
     if (!res.ok) return null

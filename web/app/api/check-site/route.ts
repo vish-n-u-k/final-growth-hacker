@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import * as cheerio from 'cheerio'
+import { BRAND } from '@/lib/brand'
 
 export const maxDuration = 15
 
@@ -14,7 +15,7 @@ async function safeFetch(url: string): Promise<string | null> {
   try {
     const res = await fetch(url, {
       signal: AbortSignal.timeout(10000),
-      headers: { 'User-Agent': 'GrowJinBot/1.0 (Site Checker)' },
+      headers: { 'User-Agent': `${BRAND.name}Bot/1.0 (Site Checker)` },
     })
     if (!res.ok) return null
     return await res.text()

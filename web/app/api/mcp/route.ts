@@ -3,6 +3,7 @@ import { TOOLS } from '@/lib/mcp/tool-registry'
 import { dispatch } from '@/lib/mcp/dispatch'
 import { getTodayTasks, buildTodayPrompt } from '@/lib/daily/today-tasks'
 import { logActivity, touchMcp } from '@/lib/activity'
+import { BRAND } from '@/lib/brand'
 
 export const maxDuration = 300
 
@@ -16,12 +17,12 @@ const CORS_HEADERS = {
 const INITIALIZE_RESPONSE = {
   protocolVersion: '2024-11-05',
   capabilities: { tools: {}, prompts: {} },
-  serverInfo: { name: 'growjin', version: '1.0.0' },
+  serverInfo: { name: BRAND.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), version: '1.0.0' },
 }
 
 const DAILY_PROMPT = {
   name: 'daily_growth_tasks',
-  description: "Work through today's GrowJin growth tasks (code fixes, content, manual steps).",
+  description: `Work through today's ${BRAND.name} growth tasks (code fixes, content, manual steps).`,
   arguments: [],
 }
 

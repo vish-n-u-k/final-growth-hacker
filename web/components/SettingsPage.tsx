@@ -12,6 +12,7 @@ import DailyEmailToggle from '@/components/DailyEmailToggle'
 import DoneElsewhereToggles from '@/components/DoneElsewhereToggles'
 import UsageSection from '@/components/settings/UsageSection'
 import type { UsageView } from '@/lib/usage'
+import { BRAND } from '@/lib/brand'
 
 interface ConnectedIntegration {
   status: string
@@ -99,9 +100,9 @@ export default function SettingsPage({ brand, playbook, userEmail, integrationRe
         <div className="md-header-inner">
           <div className="logo" style={{ cursor: 'pointer' }} onClick={() => router.push('/dashboard')}>
             <span className="mark">
-              <img src="/growjinlogo.svg" alt="" />
+              <img src={`${BRAND.logo}`} alt="" />
             </span>
-            GrowJin
+            {BRAND.name}
           </div>
           <div className="md-header-actions">
             <ThemeToggle />
@@ -1076,7 +1077,7 @@ function PostHogSettingsSection({ connected }: { connected: ConnectedIntegration
     <div className="st-section" style={{ marginTop: 24 }}>
       <div className="st-section-hd">
         <h2 className="st-section-title">User Count Settings</h2>
-        <p className="st-section-desc">Configure how GrowJin counts unique users from PostHog.</p>
+        <p className="st-section-desc">Configure how {BRAND.name} counts unique users from PostHog.</p>
       </div>
       <div className="st-card">
         <div className="st-form">
@@ -1142,7 +1143,7 @@ const MCP_TOOLS = [
   { name: 'toggle_item', desc: 'Mark a checklist item as done or undone' },
   { name: 'get_brand_info', desc: 'Brand profile: name, website, industry, USP, playbook summary' },
   { name: 'get_pending_items', desc: 'All incomplete items sorted by priority — optionally scoped to a module' },
-  { name: 'get_blog_post', desc: 'A blog post written in GrowJin, ready to add to your website' },
+  { name: 'get_blog_post', desc: `A blog post written in ${BRAND.name}, ready to add to your website` },
   { name: 'mark_blog_published', desc: 'Mark a blog post as live on your website' },
   { name: 'blog_keywords', desc: 'Your weekly blog keyword routine: find and judge keywords, plan a post, check rankings and posts to refresh' },
   { name: 'customer_language', desc: 'How your buyers describe their problems: phrases, real quotes, words your site doesn\'t use, month on month' },
@@ -1152,12 +1153,12 @@ const MCP_TOOLS = [
   { name: 'check_contacts', desc: 'Whether people or companies were already emailed, are already leads, or opted out' },
   { name: 'save_leads', desc: 'Add leads Claude found to Lead Finder, ready for you to approve' },
   { name: 'list_leads', desc: 'The leads on your Lead Finder board, with why they fit and what was written for them' },
-  { name: 'list_replies', desc: 'Who replied to emails GrowJin sent, and follow-ups that are due' },
+  { name: 'list_replies', desc: `Who replied to emails ${BRAND.name} sent, and follow-ups that are due` },
   { name: 'gmail_status', desc: 'Whether Gmail is connected and Claude may send from it' },
   { name: 'send_email', desc: 'Send an email from your Gmail (only when you allow it below)' },
 ]
 
-const MCP_URL = 'https://app.growjin.com/api/mcp'
+const MCP_URL = `https://app.${BRAND.domain}/api/mcp`
 
 function ClaudeCodeSection({ initialKeyPrefix }: { initialKeyPrefix: string | null }) {
   const [keyPrefix, setKeyPrefix] = useState<string | null>(initialKeyPrefix)
@@ -1236,7 +1237,7 @@ function ClaudeCodeSection({ initialKeyPrefix }: { initialKeyPrefix: string | nu
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {[
                 { step: 1, text: <>Go to <strong style={{ color: 'var(--text)' }}>claude.ai</strong> → Settings → Connectors → Add</> },
-                { step: 2, text: <>Set <strong style={{ color: 'var(--text)' }}>Name</strong> to <code style={{ fontSize: 12, background: 'var(--bg)', padding: '1px 6px', borderRadius: 4 }}>GrowJin</code></> },
+                { step: 2, text: <>Set <strong style={{ color: 'var(--text)' }}>Name</strong> to <code style={{ fontSize: 12, background: 'var(--bg)', padding: '1px 6px', borderRadius: 4 }}>{BRAND.name}</code></> },
                 { step: 3, text: <>Paste the URL below into the <strong style={{ color: 'var(--text)' }}>Remote MCP server URL</strong> field</> },
                 { step: 4, text: <>Click <strong style={{ color: 'var(--text)' }}>Add</strong> — you&apos;ll be redirected to log in and it connects automatically</> },
               ].map(({ step, text }) => (
@@ -1268,7 +1269,7 @@ function ClaudeCodeSection({ initialKeyPrefix }: { initialKeyPrefix: string | nu
           <div style={labelStyle}>Claude Code (CLI)</div>
 
           <div style={cardStyle}>
-            <p style={dimStyle}>Generate an API key and add it to your <code style={{ fontSize: 12 }}>~/.claude.json</code> to use GrowJin tools from the terminal.</p>
+            <p style={dimStyle}>Generate an API key and add it to your <code style={{ fontSize: 12 }}>~/.claude.json</code> to use {BRAND.name} tools from the terminal.</p>
 
             {keyPrefix ? (
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
@@ -1483,7 +1484,7 @@ function AccountSection({ userEmail, dailyEmailEnabled: initialDailyEmail, frekt
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)' }}>Auto-post social media</div>
-                  <div style={{ fontSize: '11px', color: 'var(--text-faint)', marginTop: '2px' }}>GrowJin suggests and publishes posts daily via Frekto</div>
+                  <div style={{ fontSize: '11px', color: 'var(--text-faint)', marginTop: '2px' }}>{BRAND.name} suggests and publishes posts daily via Frekto</div>
                 </div>
                 <button
                   disabled={autoPostToggling}

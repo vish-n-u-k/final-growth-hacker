@@ -6,6 +6,7 @@ import { ActionBar, Card, Pager, Sec, Src, Tabs, Tag, usePages } from '@/compone
 import { Spinner } from '@/components/ui/loading'
 import { Toast, fmtAgo, initials, useAgentApi } from '@/components/agents/shared'
 import { STATUS_CHOICES, STATUS_LABEL, type EngagementData, type EngagementLead, type EngagementProfile } from '@/lib/engagement/types'
+import { BRAND } from '@/lib/brand'
 
 // Engagement Leads: the accounts and threads where this brand's buyers are, to follow, comment on
 // and reply to by hand. One list, two tabs (To do / Done), one green button: find new leads.
@@ -41,14 +42,14 @@ export default function EngagementPage({ initial, ready }: { initial: Engagement
         actions={<button type="button" className="th-link tu-linkbtn" onClick={() => setSettings(s => !s)}>{settings ? 'Close settings' : 'Settings'}</button>}
       />
 
-      {!ready && <p className="tu-hint">Engagement search isn’t switched on yet. It needs GrowJin’s Apify account.</p>}
+      {!ready && <p className="tu-hint">Engagement search isn’t switched on yet. It needs {BRAND.name}’s Apify account.</p>}
 
       {settings && <Settings key={data.profile?.at ?? 'new'} profile={data.profile ?? emptyProfile()} busy={busy} onFill={() => call('profile')} onSave={p => call('save_profile', { profile: p }).then(() => setSettings(false))} onCancel={() => setSettings(false)} />}
 
       {!settings && data.leads.length === 0 && !searching && (
         <section className="tu-panel lfp-form" style={{ width: '100%', boxSizing: 'border-box' }}>
           <h2 className="lfp-form-h">Where we’ll look</h2>
-          <p className="tu-hint">GrowJin works out who your buyers are from your brand, then reads Reddit threads where they ask for help, Instagram posts under the tags they use, and the people commenting on a competitor’s newest posts. You follow and comment by hand from your own account. Nothing is posted for you.</p>
+          <p className="tu-hint">{BRAND.name} works out who your buyers are from your brand, then reads Reddit threads where they ask for help, Instagram posts under the tags they use, and the people commenting on a competitor’s newest posts. You follow and comment by hand from your own account. Nothing is posted for you.</p>
           <div className="tu-panel-acts">
             <button type="button" className="btn btn-primary" disabled={!ready} onClick={run}>Start finding leads</button>
           </div>

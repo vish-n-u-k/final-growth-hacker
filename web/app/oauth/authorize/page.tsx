@@ -4,6 +4,7 @@ import { db } from '@/lib/db'
 import { brands, mcpOAuthCodes } from '@/lib/db/schema'
 import { eq } from 'drizzle-orm'
 import { randomBytes } from 'crypto'
+import { BRAND } from '@/lib/brand'
 
 export default async function OAuthAuthorizePage({
   searchParams,
@@ -45,9 +46,9 @@ export default async function OAuthAuthorizePage({
         borderRadius: 12,
         border: '1px solid #1e3a2f',
       }}>
-        <h2 style={{ color: '#2fbf71', marginBottom: '0.5rem' }}>Connect GrowJin to Claude</h2>
+        <h2 style={{ color: '#2fbf71', marginBottom: '0.5rem' }}>Connect {BRAND.name} to Claude</h2>
         <p style={{ color: '#8aa897', marginBottom: '1.5rem' }}>
-          You need to be logged in to GrowJin to connect your account.
+          You need to be logged in to {BRAND.name} to connect your account.
         </p>
         <a
           href={`/login?next=${encodeURIComponent(`/oauth/authorize?${new URLSearchParams(params).toString()}`)}`}
@@ -61,7 +62,7 @@ export default async function OAuthAuthorizePage({
             fontWeight: 600,
           }}
         >
-          Log in to GrowJin
+          Log in to {BRAND.name}
         </a>
       </div>
     )

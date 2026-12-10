@@ -29,6 +29,7 @@ import {
   type FixPlan,
 } from '@/lib/modules/seo/fix-agent'
 import { saveProof } from '@/lib/proofs'
+import { BRAND } from '@/lib/brand'
 
 export const maxDuration = 60
 
@@ -160,7 +161,7 @@ export async function POST(request: NextRequest) {
 
     t('template — committing')
     lastCommitUrl = await commitFile(owner, repo, filePath, modified, sha, defaultBranch, `fix(seo): ${item.label}`, pat)
-    await markFixed(itemId, item.moduleId, { brandId: brand.id, url: lastCommitUrl ?? repoHomeUrl, note: `GrowJin committed this fix to ${owner}/${repo} (${defaultBranch}).` })
+    await markFixed(itemId, item.moduleId, { brandId: brand.id, url: lastCommitUrl ?? repoHomeUrl, note: `${BRAND.name} committed this fix to ${owner}/${repo} (${defaultBranch}).` })
 
     t('done — template (0 AI calls)')
     return NextResponse.json({ ok: true, prUrl: repoHomeUrl })
@@ -219,7 +220,7 @@ export async function POST(request: NextRequest) {
 
     t('value — committing')
     lastCommitUrl = await commitFile(owner, repo, filePath, modified, sha, defaultBranch, `fix(seo): ${item.label}`, pat)
-    await markFixed(itemId, item.moduleId, { brandId: brand.id, url: lastCommitUrl ?? repoHomeUrl, note: `GrowJin committed this fix to ${owner}/${repo} (${defaultBranch}).` })
+    await markFixed(itemId, item.moduleId, { brandId: brand.id, url: lastCommitUrl ?? repoHomeUrl, note: `${BRAND.name} committed this fix to ${owner}/${repo} (${defaultBranch}).` })
 
     t('done — value (1 tiny AI call)')
     return NextResponse.json({ ok: true, prUrl: repoHomeUrl })
@@ -344,7 +345,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Patch agent found no changes to apply across any of the target files.' }, { status: 422 })
     }
 
-    await markFixed(itemId, item.moduleId, { brandId: brand.id, url: lastCommitUrl ?? repoHomeUrl, note: `GrowJin committed this fix to ${owner}/${repo} (${defaultBranch}).` })
+    await markFixed(itemId, item.moduleId, { brandId: brand.id, url: lastCommitUrl ?? repoHomeUrl, note: `${BRAND.name} committed this fix to ${owner}/${repo} (${defaultBranch}).` })
     t(`done — patch (${plan.files_to_read.length} file(s), DOM map only)`)
     return NextResponse.json({ ok: true, prUrl: repoHomeUrl })
   }
@@ -503,7 +504,7 @@ export async function POST(request: NextRequest) {
     console.log(`[apply-fix] committed ${path}`)
   }
 
-  await markFixed(itemId, item.moduleId, { brandId: brand.id, url: lastCommitUrl ?? repoHomeUrl, note: `GrowJin committed this fix to ${owner}/${repo} (${defaultBranch}).` })
+  await markFixed(itemId, item.moduleId, { brandId: brand.id, url: lastCommitUrl ?? repoHomeUrl, note: `${BRAND.name} committed this fix to ${owner}/${repo} (${defaultBranch}).` })
 
   t('done — legacy (2 AI calls, full file rewrite)')
   return NextResponse.json({ ok: true, prUrl: repoHomeUrl })

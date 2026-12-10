@@ -1,4 +1,5 @@
 import { TOOL_INTROS, type ToolIntroId } from '@/lib/tool-intros'
+import { BRAND } from '@/lib/brand'
 
 // The short cards about each page, shown in two places (components/ui/loading.tsx):
 //  - "While you wait": under a long loader (agent runs, module analysis, reading reviews…)
@@ -44,8 +45,8 @@ const PAGE_INFO: Record<PageInfoId, { title: string; cards: PageInfoCard[] }> = 
   onboarding: {
     title: 'Getting started',
     cards: [
-      { kind: 'what', text: 'GrowJin is reading your website to fill in your brand details, so you don’t have to type them.' },
-      { kind: 'tip', text: 'Check what it found and fix anything that’s off. Everything GrowJin writes for you starts from these details.' },
+      { kind: 'what', text: `${BRAND.name} is reading your website to fill in your brand details, so you don’t have to type them.` },
+      { kind: 'tip', text: `Check what it found and fix anything that’s off. Everything ${BRAND.name} writes for you starts from these details.` },
       { kind: 'fact', text: 'The first website went live in 1991, at CERN. It explained what the World Wide Web was.', source: 'CERN' },
     ],
   },

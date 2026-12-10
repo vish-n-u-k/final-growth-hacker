@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand'
 export interface MCPTool {
   name: string
   description: string
@@ -52,7 +53,7 @@ export const TOOLS: MCPTool[] = [
   {
     name: 'toggle_item',
     description:
-      'Marks a checklist item as checked or unchecked (user self-reported completion). Does not affect AI verification. When you did the work, pass link (the pull request, changed page or published post) and note (what you changed) so the user can see the result in GrowJin.',
+      `Marks a checklist item as checked or unchecked (user self-reported completion). Does not affect AI verification. When you did the work, pass link (the pull request, changed page or published post) and note (what you changed) so the user can see the result in ${BRAND.name}.`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -79,7 +80,7 @@ export const TOOLS: MCPTool[] = [
   {
     name: 'get_blog_post',
     description:
-      'Returns a blog post written in GrowJin (title, slug, meta title/description, target keyword and the full article as markdown) so you can add it to the user\'s website. Without blog_id it returns the newest unpublished post. After the post is live, call mark_blog_published.',
+      `Returns a blog post written in ${BRAND.name} (title, slug, meta title/description, target keyword and the full article as markdown) so you can add it to the user's website. Without blog_id it returns the newest unpublished post. After the post is live, call mark_blog_published.`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -90,7 +91,7 @@ export const TOOLS: MCPTool[] = [
   {
     name: 'mark_blog_published',
     description:
-      'Marks a GrowJin blog post as published once it is live on the user\'s website, so GrowJin tracks it (and checks it is live and indexed).',
+      `Marks a ${BRAND.name} blog post as published once it is live on the user's website, so ${BRAND.name} tracks it (and checks it is live and indexed).`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -128,7 +129,7 @@ export const TOOLS: MCPTool[] = [
   {
     name: 'get_weekly_review',
     description:
-      'Use for the weekly or monthly look back: "what moved us towards 500 this week, and what barely mattered?", "what should we double down on, what should we drop?", "where did our time go?". One answer with: goal pace (this week, last full week, per week over 4 weeks, trend, on track), visits / new visitors / sign-ups / Google clicks this week vs last, channels that moved or went quiet, unusual days, work done (work log, emails sent, GrowJin tasks ticked), Search & AI changes being tested, and module score changes. You make the call from it; say when the numbers are too small to tell.',
+      `Use for the weekly or monthly look back: "what moved us towards 500 this week, and what barely mattered?", "what should we double down on, what should we drop?", "where did our time go?". One answer with: goal pace (this week, last full week, per week over 4 weeks, trend, on track), visits / new visitors / sign-ups / Google clicks this week vs last, channels that moved or went quiet, unusual days, work done (work log, emails sent, ${BRAND.name} tasks ticked), Search & AI changes being tested, and module score changes. You make the call from it; say when the numbers are too small to tell.`,
     inputSchema: { type: 'object', properties: {} },
   },
   {
@@ -178,7 +179,7 @@ export const TOOLS: MCPTool[] = [
   {
     name: 'get_today_tasks',
     description:
-      "Use this when the user asks what to do today, says \"do today's tasks\", or arrives from the GrowJin daily email. Returns today's top growth tasks (same list as the daily email). Each task has an id, label, priority, route (\"code\" = change the website codebase, \"content\" = create posts/blog content, \"manual\" = the user must do it themselves), the AI finding, and a recommended action. Also returns focus: the current growth bottleneck (awareness = not enough traffic, conversion = visitors don't act, retention = users go quiet, growth = healthy) with a one-line summary based on live analytics. Task kinds: \"alert\" = something broke or changed (DNS record missing, ads underperforming); \"play\" = the action that best fixes the bottleneck; \"item\" = a checklist fix. finding explains why the task was picked, with numbers. Present only these tasks; do not mention other pending items. needsUserInput=true means ask the user for real data instead of inventing it. daysPending = days since the task was first shown; overdue=true means it has waited 2+ days (its priority is already raised one level): do overdue tasks first and say how long they have waited. askToDrop=true (5+ days) means ask the user to do it now or drop it; to drop, call skip_item for kind=\"item\" or resolve_signal with status=\"dismissed\" for kind=\"alert\"/\"play\". After completing a task: for kind=\"item\" call toggle_item with its id and checked=true; for kind=\"alert\" or \"play\" call resolve_signal with its id.",
+      `Use this when the user asks what to do today, says "do today's tasks", or arrives from the ${BRAND.name} daily email. Returns today's top growth tasks (same list as the daily email). Each task has an id, label, priority, route ("code" = change the website codebase, "content" = create posts/blog content, "manual" = the user must do it themselves), the AI finding, and a recommended action. Also returns focus: the current growth bottleneck (awareness = not enough traffic, conversion = visitors don't act, retention = users go quiet, growth = healthy) with a one-line summary based on live analytics. Task kinds: "alert" = something broke or changed (DNS record missing, ads underperforming); "play" = the action that best fixes the bottleneck; "item" = a checklist fix. finding explains why the task was picked, with numbers. Present only these tasks; do not mention other pending items. needsUserInput=true means ask the user for real data instead of inventing it. daysPending = days since the task was first shown; overdue=true means it has waited 2+ days (its priority is already raised one level): do overdue tasks first and say how long they have waited. askToDrop=true (5+ days) means ask the user to do it now or drop it; to drop, call skip_item for kind="item" or resolve_signal with status="dismissed" for kind="alert"/"play". After completing a task: for kind="item" call toggle_item with its id and checked=true; for kind="alert" or "play" call resolve_signal with its id.`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -192,7 +193,7 @@ export const TOOLS: MCPTool[] = [
   {
     name: 'create_social_post',
     description:
-      "Use when the user asks to create, make or draft a social media post (or to do today's \"Post on social media\" task). Generates the post image/video with Frekto using the brand's stored Frekto brand profile, as a PREVIEW only — nothing is published. Returns job_id, preview_url (and slide_urls for carousels) and an inline preview image. Show the preview to the user and ask whether to post now, schedule it for a date, or make a different one. Never schedule without the user's explicit approval. If status is \"rendering\", call get_social_post_status with the job_id after ~20 seconds. Requires Frekto connected in GrowJin.",
+      `Use when the user asks to create, make or draft a social media post (or to do today's "Post on social media" task). Generates the post image/video with Frekto using the brand's stored Frekto brand profile, as a PREVIEW only — nothing is published. Returns job_id, preview_url (and slide_urls for carousels) and an inline preview image. Show the preview to the user and ask whether to post now, schedule it for a date, or make a different one. Never schedule without the user's explicit approval. If status is "rendering", call get_social_post_status with the job_id after ~20 seconds. Requires Frekto connected in ${BRAND.name}.`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -229,12 +230,12 @@ export const TOOLS: MCPTool[] = [
   {
     name: 'schedule_social_post',
     description:
-      'Publishes or schedules a post the user has APPROVED (from create_social_post), through Frekto. Call only after the user explicitly says to post or schedule it. Use post_now=true to publish within about a minute, or start_date (+ optional time and timezone) to schedule. Frekto writes the caption and hashtags. GrowJin records the post and closes today\'s "Post on social media" task automatically. If scheduling the approved render fails, ask the user before retrying with allow_regenerate=true (that schedules a new render on the same topic, which may look different).',
+      `Publishes or schedules a post the user has APPROVED (from create_social_post), through Frekto. Call only after the user explicitly says to post or schedule it. Use post_now=true to publish within about a minute, or start_date (+ optional time and timezone) to schedule. Frekto writes the caption and hashtags. ${BRAND.name} records the post and closes today's "Post on social media" task automatically. If scheduling the approved render fails, ask the user before retrying with allow_regenerate=true (that schedules a new render on the same topic, which may look different).`,
     inputSchema: {
       type: 'object',
       properties: {
         job_id: { type: 'string', description: 'The job_id of the approved post.' },
-        topic: { type: 'string', description: 'The post topic (for GrowJin\'s record).' },
+        topic: { type: 'string', description: `The post topic (for ${BRAND.name}'s record).` },
         platform: { type: 'string', description: 'linkedin, instagram, facebook, pinterest or youtube. Defaults to the brand\'s main Frekto platform.' },
         post_type: { type: 'string', description: 'Instagram/Facebook only: "feed" (default), "story" or "reel".' },
         post_now: { type: 'boolean', description: 'true to publish as soon as possible (within about a minute).' },
@@ -249,7 +250,7 @@ export const TOOLS: MCPTool[] = [
   {
     name: 'resolve_signal',
     description:
-      'Closes an alert or play (a kind="alert" or kind="play" task from get_today_tasks) once it has been handled. Use status="done" when the issue was fixed, or "dismissed" when the user says it does not apply. A closed signal will not be raised again for 7 days. When status is "done", pass link (the pull request, changed page or published post) and note (what you changed) so the user can see the result in GrowJin.',
+      `Closes an alert or play (a kind="alert" or kind="play" task from get_today_tasks) once it has been handled. Use status="done" when the issue was fixed, or "dismissed" when the user says it does not apply. A closed signal will not be raised again for 7 days. When status is "done", pass link (the pull request, changed page or published post) and note (what you changed) so the user can see the result in ${BRAND.name}.`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -468,7 +469,7 @@ export const TOOLS: MCPTool[] = [
   {
     name: 'dataforseo',
     description:
-      'Calls any DataForSEO v3 endpoint with GrowJin\'s account and returns DataForSEO\'s raw JSON response (no filtering). COSTS MONEY: every call is billed by DataForSEO (usually $0.002-$0.05 per task; the response\'s cost_usd says what it cost), so start with a small limit. Use only "live" endpoints if you want the results in the same call. Inputs: endpoint (the v3 path without /v3, e.g. "serp/google/organic/live/advanced", "serp/google/maps/live/advanced", "dataforseo_labs/google/competitors_domain/live", "dataforseo_labs/google/ranked_keywords/live", "domain_analytics/technologies/domain_technologies/live", "backlinks/backlinks/live"); payload (the task object as in the DataForSEO docs, e.g. { "keyword": "soy candles", "location_code": 2840, "language_code": "en" }, or an array of up to 10 tasks); limit (default 10, max 50; applied as "depth" on SERP endpoints and as "limit" on Labs, Backlinks, Domain Analytics and Business Listings endpoints, capping any value in the payload). Results are under response.tasks[].result. On failure returns error with DataForSEO\'s status message.',
+      `Calls any DataForSEO v3 endpoint with ${BRAND.name}'s account and returns DataForSEO's raw JSON response (no filtering). COSTS MONEY: every call is billed by DataForSEO (usually $0.002-$0.05 per task; the response's cost_usd says what it cost), so start with a small limit. Use only "live" endpoints if you want the results in the same call. Inputs: endpoint (the v3 path without /v3, e.g. "serp/google/organic/live/advanced", "serp/google/maps/live/advanced", "dataforseo_labs/google/competitors_domain/live", "dataforseo_labs/google/ranked_keywords/live", "domain_analytics/technologies/domain_technologies/live", "backlinks/backlinks/live"); payload (the task object as in the DataForSEO docs, e.g. { "keyword": "soy candles", "location_code": 2840, "language_code": "en" }, or an array of up to 10 tasks); limit (default 10, max 50; applied as "depth" on SERP endpoints and as "limit" on Labs, Backlinks, Domain Analytics and Business Listings endpoints, capping any value in the payload). Results are under response.tasks[].result. On failure returns error with DataForSEO's status message.`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -482,7 +483,7 @@ export const TOOLS: MCPTool[] = [
   {
     name: 'hunter',
     description:
-      'Calls Hunter.io with GrowJin\'s key and returns Hunter\'s raw JSON response. COSTS CREDITS (the account has few): domain-search costs 1 credit per email returned, email-finder 1 credit when it finds an email (a miss is free), email-verifier uses verification credits. Start with a small limit. Actions and params: "domain-search" { domain, optional: department (executive, it, finance, management, sales, legal, support, hr, marketing, communication, education, design, health, operations), seniority (junior, senior, executive), type (personal, generic), offset }: people and emails at a company, plus its email pattern and organization; "email-finder" { domain, first_name, last_name } (or full_name): one person\'s email with a confidence score; "email-verifier" { email }: whether the address is deliverable (status valid / invalid / accept_all / webmail / disposable / unknown). limit (default 10, max 50) sets domain-search\'s limit. On failure returns error with Hunter\'s message (HTTP 429 = credits used up).',
+      `Calls Hunter.io with ${BRAND.name}'s key and returns Hunter's raw JSON response. COSTS CREDITS (the account has few): domain-search costs 1 credit per email returned, email-finder 1 credit when it finds an email (a miss is free), email-verifier uses verification credits. Start with a small limit. Actions and params: "domain-search" { domain, optional: department (executive, it, finance, management, sales, legal, support, hr, marketing, communication, education, design, health, operations), seniority (junior, senior, executive), type (personal, generic), offset }: people and emails at a company, plus its email pattern and organization; "email-finder" { domain, first_name, last_name } (or full_name): one person's email with a confidence score; "email-verifier" { email }: whether the address is deliverable (status valid / invalid / accept_all / webmail / disposable / unknown). limit (default 10, max 50) sets domain-search's limit. On failure returns error with Hunter's message (HTTP 429 = credits used up).`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -523,7 +524,7 @@ export const TOOLS: MCPTool[] = [
     name: 'customer_language',
     description: [
       'Customer-language listening: the exact words buyers use for their problems, to sharpen positioning, landing pages and content. Use it for "how do my buyers describe the problem", "what words do customers use", "what pain points come up", "is my homepage using my buyers\' words", "what are people complaining about", or a monthly listening run.',
-      'action "listen" (default; about $0.02 DataForSEO + one AI call): gathers problem-like searches from Search Console (90 days), replies to emails GrowJin sent, Reddit threads and Google\'s People also ask / related searches (DataForSEO), Hacker News comments, saved competitor reviews and anything pasted in; then groups the words by problem (phrases, counts, sources, 2-3 real quotes with links: quotes not found word for word are dropped), lists buyer words the site doesn\'t use (vs the homepage and main pages), suggests headlines, sub-headings, page sections and blog topics, and compares with last month (new, growing, fading phrases). Saved 30 days (fresh: true listens again). Present: the summary, the top problems with a quote each, the words to adopt, where to use them.',
+      `action "listen" (default; about $0.02 DataForSEO + one AI call): gathers problem-like searches from Search Console (90 days), replies to emails ${BRAND.name} sent, Reddit threads and Google's People also ask / related searches (DataForSEO), Hacker News comments, saved competitor reviews and anything pasted in; then groups the words by problem (phrases, counts, sources, 2-3 real quotes with links: quotes not found word for word are dropped), lists buyer words the site doesn't use (vs the homepage and main pages), suggests headlines, sub-headings, page sections and blog topics, and compares with last month (new, growing, fading phrases). Saved 30 days (fresh: true listens again). Present: the summary, the top problems with a quote each, the words to adopt, where to use them.`,
       'action "reviews" (Apify, about $0.20-0.40): reads low-star reviews from up to 3 competitor Capterra review pages (review_urls) and keeps them 30 days so the next listen includes them. If it says still reading, call it again without review_urls.',
       'action "history" (free): past months\' top phrases and saved reviews.',
       'Slack, Discord and private groups can\'t be read: ask the owner to paste messages and pass them as pasted. Blog topics it suggests can go to blog_keywords (evaluate) to check searches and difficulty.',
@@ -543,7 +544,7 @@ export const TOOLS: MCPTool[] = [
   {
     name: 'ga4',
     description: [
-      'Asks the brand\'s own Google Analytics 4 property anything, through the GA4 Data API with the service account connected in GrowJin. Use it when get_ga_analytics, get_ga_conversions or get_daily_numbers don\'t have the cut you need: any dimensions, metrics, date ranges, filters and ordering. Free (GA4 quota only). Read-only.',
+      `Asks the brand's own Google Analytics 4 property anything, through the GA4 Data API with the service account connected in ${BRAND.name}. Use it when get_ga_analytics, get_ga_conversions or get_daily_numbers don't have the cut you need: any dimensions, metrics, date ranges, filters and ordering. Free (GA4 quota only). Read-only.`,
       'action "report" (default): request = a GA4 runReport body. metrics (required) and dimensions may be plain names, e.g. { "dimensions": ["sessionSource", "landingPage"], "metrics": ["sessions", "newUsers", "engagementRate"], "dateRanges": [{ "startDate": "28daysAgo", "endDate": "yesterday" }], "dimensionFilter": { "filter": { "fieldName": "sessionMedium", "stringFilter": { "value": "organic" } } }, "orderBys": [{ "metric": { "metricName": "sessions" }, "desc": true }], "limit": 50 }. Two dateRanges compare periods (each row gets dateRange). Default dates: last 28 days to yesterday. Rows come back as { dimension: value, metric: number }, plus totals and row_count.',
       'action "realtime": request with metrics / dimensions for the last 30 minutes (e.g. activeUsers by country or unifiedScreenName).',
       'action "metadata": every dimension and metric name this property has, custom ones included; search filters by name.',
@@ -562,7 +563,7 @@ export const TOOLS: MCPTool[] = [
   {
     name: 'gsc',
     description: [
-      'Asks the brand\'s own Google Search Console directly, with the service account connected in GrowJin (the property for the brand\'s site is picked automatically, domain properties included). Use it when get_gsc_data doesn\'t have the cut you need. Free. Read-only.',
+      `Asks the brand's own Google Search Console directly, with the service account connected in ${BRAND.name} (the property for the brand's site is picked automatically, domain properties included). Use it when get_gsc_data doesn't have the cut you need. Free. Read-only.`,
       'action "query" (default): request = a Search Analytics body, e.g. { "dimensions": ["query", "page"], "startDate": "2026-10-01", "endDate": "2026-10-31", "dimensionFilterGroups": [{ "filters": [{ "dimension": "query", "operator": "contains", "expression": "instagram" }] }], "rowLimit": 200 }. Dimensions: query, page, date, country, device, searchAppearance, hour. Filter operators: equals, notEquals, contains, notContains, includingRegex, excludingRegex. "type": web (default), image, video, news, discover, googleNews. "aggregationType": auto, byPage, byProperty. Default window: last 30 days ending 2 days ago (Search Console runs 2-3 days behind). Rows: the dimensions plus clicks, impressions, ctr_pct, position. Page on with startRow.',
       'action "inspect" with url: Google\'s own verdict on one page (indexed or not and why, last crawl, Google\'s chosen canonical, robots, mobile usability, rich results).',
       'action "sitemaps": submitted sitemaps with errors, warnings and when Google last read them. action "sites": every property the service account can see.',
@@ -580,7 +581,7 @@ export const TOOLS: MCPTool[] = [
   {
     name: 'apify',
     description: [
-      'Runs an Apify actor with GrowJin\'s account and returns its raw dataset items (no filtering). COSTS MONEY: actors bill per result or per run (cost_usd in the answer shows what it cost; cost_cap_usd is the most this run may charge, set from limit and the actor\'s price), so start with limit 3-5.',
+      `Runs an Apify actor with ${BRAND.name}'s account and returns its raw dataset items (no filtering). COSTS MONEY: actors bill per result or per run (cost_usd in the answer shows what it cost; cost_cap_usd is the most this run may charge, set from limit and the actor's price), so start with limit 3-5.`,
       'actor: one of the aliases below, or any Apify actor ID ("username~actor-name"). input: the actor\'s own input object (the field names below are the real ones from each actor\'s input schema). limit (default 10, max 50) is set as the actor\'s max-results field and as Apify\'s maxItems; for actors whose input is a URL list, the list is also cut to limit.',
       'Aliases:',
       '- "b2b_database": Pre-built B2B contact database (NOT live LinkedIn). Data may be years out of date; verify against live sources. People with title, company, website, LinkedIn URL and work email. Input e.g. { "personTitleIncludes": ["Founder"], "companyIndustryIncludes": ["Internet"], "personLocationCountryIncludes": ["United States"], "companySizeIncludes": ["1-10"] }. ("linkedin" still works as a deprecated name for this alias.)',
@@ -610,7 +611,7 @@ export const TOOLS: MCPTool[] = [
   {
     name: 'get_lead_settings',
     description:
-      'Who the user wants as leads, as saved in GrowJin\'s Lead Finder: brand (name, website, what it sells, competitors to never contact), the Lead Finder brief and filters (industry, location, company size, who to contact, leads per search), the ideal-customer card (kind of business, who, how they market, kinds of business to search, good fit / not a fit, example customers), sending settings, how many leads are on the board by status, already_known (domains already on the board, so you don\'t spend on them again) and the last search. Call this FIRST when the user asks you to find leads, then search with dataforseo / hunter / apify, check people with check_contacts, and add the good ones with save_leads. include_playbook: true also returns GrowJin\'s Lead Engine instructions (the step-by-step method and rating scale the app\'s own search follows); use them when finding leads so results match the app.',
+      `Who the user wants as leads, as saved in ${BRAND.name}'s Lead Finder: brand (name, website, what it sells, competitors to never contact), the Lead Finder brief and filters (industry, location, company size, who to contact, leads per search), the ideal-customer card (kind of business, who, how they market, kinds of business to search, good fit / not a fit, example customers), sending settings, how many leads are on the board by status, already_known (domains already on the board, so you don't spend on them again) and the last search. Call this FIRST when the user asks you to find leads, then search with dataforseo / hunter / apify, check people with check_contacts, and add the good ones with save_leads. include_playbook: true also returns ${BRAND.name}'s Lead Engine instructions (the step-by-step method and rating scale the app's own search follows); use them when finding leads so results match the app.`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -621,7 +622,7 @@ export const TOOLS: MCPTool[] = [
   {
     name: 'check_contacts',
     description:
-      'Checks people or companies against GrowJin before you contact or save them: for each email or domain says new, already_a_lead (on the Lead Finder board, any status, including ones the user skipped), emailed / scheduled (GrowJin sent or will send them an email in the last 2 years: when and the subject), opted_out (asked not to be emailed) or bounced. A domain matches any address at that domain. Only contact or save "new" ones unless the user says otherwise. Up to 200 emails and 200 domains per call. Free.',
+      `Checks people or companies against ${BRAND.name} before you contact or save them: for each email or domain says new, already_a_lead (on the Lead Finder board, any status, including ones the user skipped), emailed / scheduled (${BRAND.name} sent or will send them an email in the last 2 years: when and the subject), opted_out (asked not to be emailed) or bounced. A domain matches any address at that domain. Only contact or save "new" ones unless the user says otherwise. Up to 200 emails and 200 domains per call. Free.`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -633,7 +634,7 @@ export const TOOLS: MCPTool[] = [
   {
     name: 'save_leads',
     description:
-      'Adds leads you found to the user\'s Lead Finder board in GrowJin (Contact directly tab), where they open each one, GrowJin writes the email (or an Instagram / Facebook message when there is no email), and once they approve it GrowJin sends it from their Gmail within the daily limit, with follow-ups that stop when they reply. Repeats, people already emailed and opted out are left out (returned under skipped). Leads rated below Neutral go to "Checked but not kept" (kept_aside). Up to 50 per call. Each lead: company, website, what_it_does (≤ 6 words), location, company_size (≤ 4 words), contact_name, contact_title, email, email_status (verified, found, guessed, generic or none), linkedin, socials ([{ platform, url, activity }], activity ≤ 6 words, e.g. "last post 3 months ago"), signals (object, up to 3 short facts), rating (Very Likely, Likely, Leaning Likely, Uncertain (High), Neutral, Uncertain (Low), Leaning Unlikely, Unlikely, Very Unlikely), why (≤ 15 words, why they would buy), sources ({ discovered_via: "how you found them, a few words" }), not_checked (short nouns). Keep the text short: users find long lead text hard to read. Do not draft the email here; GrowJin writes it when the user opens the lead. Only save when the user asks you to (e.g. "add them to GrowJin").',
+      `Adds leads you found to the user's Lead Finder board in ${BRAND.name} (Contact directly tab), where they open each one, ${BRAND.name} writes the email (or an Instagram / Facebook message when there is no email), and once they approve it ${BRAND.name} sends it from their Gmail within the daily limit, with follow-ups that stop when they reply. Repeats, people already emailed and opted out are left out (returned under skipped). Leads rated below Neutral go to "Checked but not kept" (kept_aside). Up to 50 per call. Each lead: company, website, what_it_does (≤ 6 words), location, company_size (≤ 4 words), contact_name, contact_title, email, email_status (verified, found, guessed, generic or none), linkedin, socials ([{ platform, url, activity }], activity ≤ 6 words, e.g. "last post 3 months ago"), signals (object, up to 3 short facts), rating (Very Likely, Likely, Leaning Likely, Uncertain (High), Neutral, Uncertain (Low), Leaning Unlikely, Unlikely, Very Unlikely), why (≤ 15 words, why they would buy), sources ({ discovered_via: "how you found them, a few words" }), not_checked (short nouns). Keep the text short: users find long lead text hard to read. Do not draft the email here; ${BRAND.name} writes it when the user opens the lead. Only save when the user asks you to (e.g. "add them to ${BRAND.name}").`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -646,12 +647,12 @@ export const TOOLS: MCPTool[] = [
   {
     name: 'gmail_status',
     description:
-      'Whether the user\'s Gmail is connected to GrowJin and Claude may send from it: connected, address (the Gmail address emails go from), can_send (connected with send permission), sending_allowed (the user switched on "Let Claude send email" in GrowJin Settings → Connect Claude), daily_limit, sent_today, left_today, ready_to_send, and problem (what to tell the user when something is missing). Call before send_email, and when the user asks whether email is set up.',
+      `Whether the user's Gmail is connected to ${BRAND.name} and Claude may send from it: connected, address (the Gmail address emails go from), can_send (connected with send permission), sending_allowed (the user switched on "Let Claude send email" in ${BRAND.name} Settings → Connect Claude), daily_limit, sent_today, left_today, ready_to_send, and problem (what to tell the user when something is missing). Call before send_email, and when the user asks whether email is set up.`,
     inputSchema: { type: 'object', properties: {} },
   },
   {
     name: 'list_leads',
-    description: 'Lists the leads on the user\'s Lead Finder board in GrowJin, best first: who they are, why they fit, their email (or the page to message them on), the email or reply GrowJin wrote for them (written when a lead is first opened; empty until then), and where they are (to_do, queued, sent, replied, posted, skipped, closed). Use for "who should I email today?", "which leads are waiting?", "who did I email?", "what did they say?". status: to_do (default), queued, sent, replied, posted, skipped, closed or all. lane: email (people to email or message), talk (Reddit / Hacker News posts to reply to) or all. search: text in the name, site, email or why. lead_id: one lead in full (with the whole draft). include_text: true for full drafts in the list. limit default 20, max 100. Read-only: to email a lead use send_email (a first email to a lead on the board is sent as that lead).',
+    description: `Lists the leads on the user's Lead Finder board in ${BRAND.name}, best first: who they are, why they fit, their email (or the page to message them on), the email or reply ${BRAND.name} wrote for them (written when a lead is first opened; empty until then), and where they are (to_do, queued, sent, replied, posted, skipped, closed). Use for "who should I email today?", "which leads are waiting?", "who did I email?", "what did they say?". status: to_do (default), queued, sent, replied, posted, skipped, closed or all. lane: email (people to email or message), talk (Reddit / Hacker News posts to reply to) or all. search: text in the name, site, email or why. lead_id: one lead in full (with the whole draft). include_text: true for full drafts in the list. limit default 20, max 100. Read-only: to email a lead use send_email (a first email to a lead on the board is sent as that lead).`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -666,7 +667,7 @@ export const TOOLS: MCPTool[] = [
   },
   {
     name: 'list_replies',
-    description: 'Who replied to emails GrowJin sent (Lead Finder, campaigns, follow-ups, pitches), newest first, with what the reply says and what it is (meeting, interested, question, objection, later, other). Only threads GrowJin sent; the rest of the mailbox is never read. show: replies (default, last `days` days, default 14; include_answered: true adds ones already marked answered), due (no reply and the follow-up is due), or all (every thread with its status). thread_id: read one thread\'s last messages (messages, default 4), each with message_id; to answer, call send_email with that thread_id, in_reply_to = the last message_id that isn\'t yours, and the same subject with "Re: ". Read-only.',
+    description: `Who replied to emails ${BRAND.name} sent (Lead Finder, campaigns, follow-ups, pitches), newest first, with what the reply says and what it is (meeting, interested, question, objection, later, other). Only threads ${BRAND.name} sent; the rest of the mailbox is never read. show: replies (default, last \`days\` days, default 14; include_answered: true adds ones already marked answered), due (no reply and the follow-up is due), or all (every thread with its status). thread_id: read one thread's last messages (messages, default 4), each with message_id; to answer, call send_email with that thread_id, in_reply_to = the last message_id that isn't yours, and the same subject with "Re: ". Read-only.`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -682,7 +683,7 @@ export const TOOLS: MCPTool[] = [
   {
     name: 'send_email',
     description:
-      'Sends email from the user\'s connected Gmail through GrowJin. Works only when gmail_status says ready_to_send (Gmail connected with send permission AND the user switched on "Let Claude send email" in GrowJin Settings); otherwise nothing is sent and the answer says what is missing. ALWAYS show the user the exact recipient, subject and body first and send only after they say yes in this conversation. Never send to addresses check_contacts reports as opted_out or bounced (GrowJin refuses those anyway); check new people with check_contacts first. One email (to, subject, body) or several with emails (up to 20; within the daily limit). body: plain text (blank line = new paragraph) or simple HTML. To reply in a thread give thread_id (and in_reply_to, the Message-ID header) and the same subject. follow_up_days (optional) adds a follow-up reminder in GrowJin. A first email to someone already on the Lead Finder board is sent as that lead (an opt-out line is added; its automatic follow-ups and reply check take over). Sent emails show in Email Outreach and count as contacted. Returns per email sent / not_sent with the reason, and thread_id.',
+      `Sends email from the user's connected Gmail through ${BRAND.name}. Works only when gmail_status says ready_to_send (Gmail connected with send permission AND the user switched on "Let Claude send email" in ${BRAND.name} Settings); otherwise nothing is sent and the answer says what is missing. ALWAYS show the user the exact recipient, subject and body first and send only after they say yes in this conversation. Never send to addresses check_contacts reports as opted_out or bounced (${BRAND.name} refuses those anyway); check new people with check_contacts first. One email (to, subject, body) or several with emails (up to 20; within the daily limit). body: plain text (blank line = new paragraph) or simple HTML. To reply in a thread give thread_id (and in_reply_to, the Message-ID header) and the same subject. follow_up_days (optional) adds a follow-up reminder in ${BRAND.name}. A first email to someone already on the Lead Finder board is sent as that lead (an opt-out line is added; its automatic follow-ups and reply check take over). Sent emails show in Email Outreach and count as contacted. Returns per email sent / not_sent with the reason, and thread_id.`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -691,7 +692,7 @@ export const TOOLS: MCPTool[] = [
         body: { type: 'string', description: 'The email: plain text or simple HTML.' },
         thread_id: { type: 'string', description: 'Optional. Gmail thread id, to reply in that thread.' },
         in_reply_to: { type: 'string', description: 'Optional. The Message-ID header of the email being replied to.' },
-        follow_up_days: { type: 'number', description: 'Optional. Add a GrowJin reminder to follow up after this many days.' },
+        follow_up_days: { type: 'number', description: `Optional. Add a ${BRAND.name} reminder to follow up after this many days.` },
         emails: { type: 'array', items: { type: 'object' }, description: 'Optional. Several emails at once, each { to, subject, body, thread_id?, in_reply_to?, follow_up_days? } (up to 20). Leave the top-level fields out when using this.' },
       },
     },
@@ -699,7 +700,7 @@ export const TOOLS: MCPTool[] = [
   {
     name: 'log_work',
     description:
-      'Saves growth work the user did OUTSIDE GrowJin (blogs published, posts that need indexing, community posts and replies, leads or people emailed, directory listings, social posts…) to their work log, so they can ask for it later. Call it when the user tells you they did something and wants it kept ("log this", "save that I posted…", "I sent these leads"); do not log on your own. Log one entry with the fields directly, or many at once with entries (up to 100, e.g. a list of blog URLs). Each entry: kind (blog, community, outreach, listing, social or other; another short word is fine), title (what was done, e.g. "Published: 10 Instagram caption ideas for bakeries", "Replied on r/smallbusiness about scheduling posts", "Emailed Bloom Salon"), url (the blog post, the thread, the person\'s site or email), done_on (YYYY-MM-DD, default today), how (one line on how it was done, e.g. "wrote by hand, posted from Webflow", "sent from my Gmail"), status (done, waiting or follow_up; default done), next_check (YYYY-MM-DD to check on it again, e.g. indexing or a follow-up), notes. Ask for a missing title only if there is no url either; fill the rest from what the user said and leave unknown fields out. An entry whose url is already logged is not added again (returned under already_logged). Returns the saved entries with their ids. Confirm briefly what was saved.',
+      `Saves growth work the user did OUTSIDE ${BRAND.name} (blogs published, posts that need indexing, community posts and replies, leads or people emailed, directory listings, social posts…) to their work log, so they can ask for it later. Call it when the user tells you they did something and wants it kept ("log this", "save that I posted…", "I sent these leads"); do not log on your own. Log one entry with the fields directly, or many at once with entries (up to 100, e.g. a list of blog URLs). Each entry: kind (blog, community, outreach, listing, social or other; another short word is fine), title (what was done, e.g. "Published: 10 Instagram caption ideas for bakeries", "Replied on r/smallbusiness about scheduling posts", "Emailed Bloom Salon"), url (the blog post, the thread, the person's site or email), done_on (YYYY-MM-DD, default today), how (one line on how it was done, e.g. "wrote by hand, posted from Webflow", "sent from my Gmail"), status (done, waiting or follow_up; default done), next_check (YYYY-MM-DD to check on it again, e.g. indexing or a follow-up), notes. Ask for a missing title only if there is no url either; fill the rest from what the user said and leave unknown fields out. An entry whose url is already logged is not added again (returned under already_logged). Returns the saved entries with their ids. Confirm briefly what was saved.`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -718,7 +719,7 @@ export const TOOLS: MCPTool[] = [
   {
     name: 'list_work',
     description:
-      'Shows the user\'s work log: growth work they did outside GrowJin and asked you to save with log_work. Use when they ask what they did ("what blogs did I publish this month?", "which posts still need indexing?", "who did I email last week?", "what is due for a follow-up?"). Filters: kind, status, from / to (YYYY-MM-DD on done_on), search (text in title, url, how or notes), due=true (not done and next_check is today or earlier). Returns total, counts by kind and status, and the entries newest first (limit default 50, max 500). To check whether logged blog posts are indexed, list them and then use get_gsc_data.',
+      `Shows the user's work log: growth work they did outside ${BRAND.name} and asked you to save with log_work. Use when they ask what they did ("what blogs did I publish this month?", "which posts still need indexing?", "who did I email last week?", "what is due for a follow-up?"). Filters: kind, status, from / to (YYYY-MM-DD on done_on), search (text in title, url, how or notes), due=true (not done and next_check is today or earlier). Returns total, counts by kind and status, and the entries newest first (limit default 50, max 500). To check whether logged blog posts are indexed, list them and then use get_gsc_data.`,
     inputSchema: {
       type: 'object',
       properties: {

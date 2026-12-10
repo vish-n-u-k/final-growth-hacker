@@ -6,6 +6,7 @@ import { brands, brandIntegrations } from '@/lib/db/schema'
 import { eq, and } from 'drizzle-orm'
 import { createSign } from 'crypto'
 import { getValidAdminGmailToken, getAdminGmailAddress } from '@/lib/gmail/admin-token'
+import { BRAND } from '@/lib/brand'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
@@ -166,7 +167,7 @@ function fmt(n: number): string {
 
 function buildHtml(brandName: string, date: string, ga4: Awaited<ReturnType<typeof fetchGA4>>, ph: Awaited<ReturnType<typeof fetchPostHog>> | null): string {
   const flags = computeFlags(ga4, ph)
-  const dashUrl = `${process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.growjin.com'}/authAnalytics`
+  const dashUrl = `${process.env.NEXT_PUBLIC_APP_URL ?? `https://app.${BRAND.domain}`}/authAnalytics`
 
   // ── Traffic section ──────────────────────────────────────────────────────────
   const maxSessions = Math.max(...(ga4?.channels ?? []).map(c => c.sessions), 1)
@@ -294,7 +295,7 @@ function buildHtml(brandName: string, date: string, ga4: Awaited<ReturnType<type
     <tr><td style="background:#0d2218;border-radius:12px 12px 0 0;padding:22px 32px;">
       <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
         <tr>
-          <td style="font-size:16px;font-weight:700;color:#4ade80;letter-spacing:-0.3px;">GrowJin</td>
+          <td style="font-size:16px;font-weight:700;color:#4ade80;letter-spacing:-0.3px;">${BRAND.name}</td>
           <td style="text-align:right;font-size:12px;color:#6ee7b7;">${date}</td>
         </tr>
       </table>
@@ -326,7 +327,7 @@ function buildHtml(brandName: string, date: string, ga4: Awaited<ReturnType<type
           <td style="font-size:12px;color:#6b7280;">
             <a href="${dashUrl}" style="color:#16a34a;text-decoration:none;font-weight:600;">View full dashboard &#8594;</a>
           </td>
-          <td style="text-align:right;font-size:11px;color:#9ca3af;">GrowJin &middot; Daily digest</td>
+          <td style="text-align:right;font-size:11px;color:#9ca3af;">${BRAND.name} &middot; Daily digest</td>
         </tr>
       </table>
     </td></tr>
@@ -344,7 +345,7 @@ function buildHtml(brandName: string, date: string, ga4: Awaited<ReturnType<type
 async function sendViaGmail(accessToken: string, from: string, to: string, subject: string, html: string): Promise<boolean> {
   subject = stripEmDashes(subject)
   html = cleanEmailHtml(html, 'daily_summary')
-  const message = [`From: GrowJin <${from}>`, `To: ${to}`, `Subject: ${subject}`, 'MIME-Version: 1.0', 'Content-Type: text/html; charset=utf-8', '', html].join('\r\n')
+  const message = [`From: ${BRAND.name} <${from}>`, `To: ${to}`, `Subject: ${subject}`, 'MIME-Version: 1.0', 'Content-Type: text/html; charset=utf-8', '', html].join('\r\n')
   const encoded = Buffer.from(message).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
   const res = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
     method: 'POST',

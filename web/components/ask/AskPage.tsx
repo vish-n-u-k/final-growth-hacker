@@ -6,6 +6,7 @@ import type { Answer, AskCards, AskEvent, CardId, FillEvent, Panel, Proposal, Qu
 import AskPicture from './AskPicture'
 import AskPanel from './AskPanel'
 import { ProposalView, TaskView } from './TaskView'
+import { BRAND } from '@/lib/brand'
 
 // Ask (md_files/ASK_PLAN.md): a home page with one ask box and the ready answers. A card opens its
 // saved answer; a typed question is answered live (phase 2) and drawn in the same shape: a
@@ -302,8 +303,8 @@ export default function AskPage({ brandName, site, initial, stale, initialOpen, 
   return (
     <div className="ask">
       <header className="ask-bar">
-        <button type="button" className="ask-mark" onClick={() => go({ kind: 'home' })} aria-label="GrowJin: Ask home">
-          <img src="/growjinlogo.svg" alt="" width={24} height={24} />GrowJin
+        <button type="button" className="ask-mark" onClick={() => go({ kind: 'home' })} aria-label={`${BRAND.name}: Ask home`}>
+          <img src={`${BRAND.logo}`} alt="" width={24} height={24} />{BRAND.name}
         </button>
         <span className="ask-who">
           <button type="button" className="ask-out ask-mem-link" onClick={() => setPanel({ kind: 'review' })}><span className="ask-long">Re-analyse website</span><span className="ask-short">Review</span></button>
@@ -337,7 +338,7 @@ export default function AskPage({ brandName, site, initial, stale, initialOpen, 
               </div>
             ))}
             <h1 className="ask-q">{live.question}</h1>
-            {live.fromTeam && <p className="ask-team-when">Run by the GrowJin team · {dayOf(live.fromTeam)}</p>}
+            {live.fromTeam && <p className="ask-team-when">Run by the {BRAND.name} team · {dayOf(live.fromTeam)}</p>}
             {live.queued && (
               <div className="ask-queued" role="status">
                 <b>Sent to the team</b>

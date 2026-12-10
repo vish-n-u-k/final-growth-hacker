@@ -1,4 +1,5 @@
 import { detectBlock, type BlockInfo } from '@/lib/audit/blocked'
+import { BRAND } from '@/lib/brand'
 
 export interface PageFetch {
   url: string
@@ -44,7 +45,7 @@ export interface GeoFetchData {
   llmsBlocked: boolean
 }
 
-const UA = 'Mozilla/5.0 (compatible; GrowJinBot/1.0)'
+const UA = `Mozilla/5.0 (compatible; ${BRAND.name}Bot/1.0)`
 
 type Kind = 'html' | 'text' | 'xml'
 
@@ -168,7 +169,7 @@ async function lookupWikidata(brandName: string, siteUrl: string): Promise<WikiL
   if (!site || terms.length === 0) return { status: 'skipped' }
   const api = 'https://www.wikidata.org/w/api.php?format=json&origin=*'
   const get = async (q: string) => {
-    const res = await fetch(`${api}&${q}`, { headers: { 'User-Agent': 'GrowJinBot/1.0 (GEO audit)' }, signal: AbortSignal.timeout(8000) })
+    const res = await fetch(`${api}&${q}`, { headers: { 'User-Agent': `${BRAND.name}Bot/1.0 (GEO audit)` }, signal: AbortSignal.timeout(8000) })
     if (!res.ok) throw new Error(`wikidata ${res.status}`)
     return res.json() as Promise<Record<string, any>>
   }

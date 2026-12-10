@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import type { Access } from '@/lib/billing/plan'
 import type { PriceInfo } from '@/lib/billing/stripe'
 import { Spinner } from '@/components/ui/spinner'
+import { BRAND } from '@/lib/brand'
 
 const PRO_FEATURES = [
   'Every Growth Path module after the free ones — GEO, competitors, social, brand, content, Meta Ads, outreach, analytics',
@@ -98,7 +99,7 @@ export default function PricingPlans({ access, prices, freeModuleNames, checkout
         </div>
 
         <div className={`pricing-card pricing-card--pro${access.pro ? ' pricing-card--current' : ''}`}>
-          <div className="pricing-card-name"><span className="pro-badge">Pro</span> GrowJin Pro</div>
+          <div className="pricing-card-name"><span className="pro-badge">Pro</span> {BRAND.name} Pro</div>
           <div className="pricing-price">
             {price ? <>{money(price)} <span>/ {interval === 'year' ? 'year' : 'month'}</span></> : <span>Price not set</span>}
           </div>

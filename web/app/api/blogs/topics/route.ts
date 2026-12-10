@@ -5,6 +5,7 @@ import { db } from '@/lib/db'
 import { brandIntegrations } from '@/lib/db/schema'
 import { and, eq } from 'drizzle-orm'
 import { fetchGscTopQueries } from '@/lib/modules/seo/keyword-fetchers'
+import { BRAND } from '@/lib/brand'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 30
@@ -57,7 +58,7 @@ export async function GET() {
   }
 
   for (const k of (brand.keywords ?? '').split(/[,\n]/)) {
-    add(k, 'One of the keywords you told GrowJin your business is about', 'Articles on your core topics teach Google what you do, so you start showing up when people search for it.')
+    add(k, `One of the keywords you told ${BRAND.name} your business is about`, 'Articles on your core topics teach Google what you do, so you start showing up when people search for it.')
   }
 
   return NextResponse.json({ ideas })

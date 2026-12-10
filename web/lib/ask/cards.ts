@@ -22,6 +22,7 @@ import { CARD_IDS, type Answer, type AskCards, type CardId } from './types'
 import { norm, section } from './urls'
 import { indexInfo, readAsks, sortPages, type Asks, type IndexInfo } from './indexing'
 import { linkingSites, readHomepageCheck, visibilityAnswer } from './visibility'
+import { BRAND } from '@/lib/brand'
 
 const KEY = 'ask:cards'
 const key = () => (agentsDemo() ? `${KEY}:demo` : KEY)
@@ -60,7 +61,7 @@ export function repliesCard(threads: ToolThread[], at: string): Answer {
     .filter(c => c.status === 'replied' && (!c.replied_at || Date.parse(c.replied_at) >= since))
     .sort((a, b) => INTENT_ORDER.indexOf(a.intent ?? 'other') - INTENT_ORDER.indexOf(b.intent ?? 'other')
       || Date.parse(b.replied_at ?? '0') - Date.parse(a.replied_at ?? '0'))
-  const base = { id: 'replies' as const, question: 'Did anyone reply?', source: 'Emails GrowJin sent, checked for replies every morning', at }
+  const base = { id: 'replies' as const, question: 'Did anyone reply?', source: `Emails ${BRAND.name} sent, checked for replies every morning`, at }
   if (!replied.length) {
     return {
       ...base, number: '0', numberLabel: 'new replies', state: 'empty',
@@ -511,7 +512,7 @@ export function trackCard(gsc: { now: Week; before: Week } | 'connect' | 'failed
       picture: { kind: 'tiles', items: [...mail, { value: '?', label: 'seen on Google · needs Search Console', missing: true }] },
       pictureTitle: 'Last 7 days', finds: [],
       next: { title: gsc === 'connect' ? 'Connect Search Console' : 'Check the Search Console connection', why: 'On the Analytics page, Website tab.', label: gsc === 'connect' ? 'Connect' : 'Check', href: '/analytics' },
-      then: [], source: 'Emails GrowJin sent · last 7 days',
+      then: [], source: `Emails ${BRAND.name} sent · last 7 days`,
     }
   }
   const { now, before } = gsc
@@ -538,7 +539,7 @@ export function trackCard(gsc: { now: Week; before: Week } | 'connect' | 'failed
     next: up
       ? (sent ? null : { title: 'Send a few emails', why: 'Leads are waiting for your OK.', label: 'Open Leads', href: '/leads', panel: { kind: 'leads' } })
       : { title: 'See which pages Google left out', why: 'The “Why am I not on Google?” answer shows where.', label: 'Open the answer', href: '/ask?q=google' },
-    then: [], source: 'Google Search Console (ends 2 days ago, it runs behind) · emails GrowJin sent',
+    then: [], source: `Google Search Console (ends 2 days ago, it runs behind) · emails ${BRAND.name} sent`,
   }
 }
 

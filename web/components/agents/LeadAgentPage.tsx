@@ -10,6 +10,7 @@ import { Day, fmtAgo, fmtDate, initials, useAgentApi } from './shared'
 import OwnListFlow from './OwnListFlow'
 import { IcpFields } from './IcpFields'
 import { PLATFORM_GLYPH, platformOf } from '@/lib/agents/profiles'
+import { BRAND } from '@/lib/brand'
 
 // Lead Agent: finds people who need the product in two places, Reddit / Hacker News posts (a reply
 // to post yourself) and Google Maps businesses or companies like your customers (an email to approve), and follows up until they
@@ -151,7 +152,7 @@ function FinderSources({ s, setS, linkedin, competitors }: { s: LeadSettings; se
       // Turned on with nothing filled in: fill it in from the brand
       if (e.target.checked && !Object.values(liText).some(Boolean)) fill()
     }} />
-      <span>People on LinkedIn<small>Founders and marketing people by job title, industry and size. Their company is checked like any other, and most come with a checked email.{linkedin ? '' : ' Needs GrowJin’s Apify key, which isn’t set up yet.'}</small></span></label>
+      <span>People on LinkedIn<small>Founders and marketing people by job title, industry and size. Their company is checked like any other, and most come with a checked email.{linkedin ? '' : ` Needs ${BRAND.name}’s Apify key, which isn’t set up yet.`}</small></span></label>
     {on && <div className="tu-full lfx-li">
       <div className="lfx-li-hd"><span>{err || s.linkedin?.why || 'Comma separated. Filled in from your brand; change anything.'}</span>
         <button type="button" className="btn btn-ghost btn-sm" disabled={filling} onClick={fill}>{filling ? <><Spinner />Filling in…</> : 'Fill in from my brand'}</button></div>
@@ -195,7 +196,7 @@ export function Settings({ initial, saving, picking, hunter, onSave, onCancel, o
           <button type="button" className="btn btn-ghost btn-sm" disabled={picking} onClick={onPick}>{picking ? <><Spinner />Picking…</> : 'Pick for me'}</button>
         </div>
         <label className="tu-chk tu-full"><input type="checkbox" checked={s.sources.companies} onChange={e => set('sources', { ...s.sources, companies: e.target.checked })} />
-          <span>{finder ? 'Companies like your customers' : 'Email: companies like your customers'}<small>Websites that match who you look for, found with DataForSEO; emails found with Hunter. {finder ? 'Sellers with only an Etsy shop or social page get a message you send yourself.' : 'Sellers with only an Etsy shop or social page go to Community, with a message you send yourself.'}{hunter ? '' : ' Needs GrowJin’s Hunter key for the emails, which isn’t set up yet.'}</small></span></label>
+          <span>{finder ? 'Companies like your customers' : 'Email: companies like your customers'}<small>Websites that match who you look for, found with DataForSEO; emails found with Hunter. {finder ? 'Sellers with only an Etsy shop or social page get a message you send yourself.' : 'Sellers with only an Etsy shop or social page go to Community, with a message you send yourself.'}{hunter ? '' : ` Needs ${BRAND.name}’s Hunter key for the emails, which isn’t set up yet.`}</small></span></label>
         {s.sources.companies && <label className="tu-full la-src-who">Who to look for
           <input value={s.companyQuery} onChange={e => set('companyQuery', e.target.value)} placeholder="e.g. small fashion and beauty online stores, 1-50 people" />
         </label>}
@@ -651,8 +652,8 @@ export default function LeadAgentPage({ initial, flags, variant = 'agent', compe
           onClose={() => { setAdding(false); window.scrollTo({ top: 0 }) }} />
       ) : listId ? listView(listId) : <>
         {!gmail && <div className="ag-note ag-note-warn">Connect Gmail so approved emails go out from your address. <a href="/api/gmail/connect">Connect Gmail</a></div>}
-        {!flags.dataforseo && (s.sources.reddit || s.sources.local) && <div className="ag-note ag-note-warn">Reddit and Google Maps search need GrowJin&apos;s DataForSEO account, which isn&apos;t set up yet. Hacker News and competitor reviews still work.</div>}
-        {s.sources.companies && !flags.hunter && <div className="ag-note ag-note-warn">Companies like your customers needs GrowJin&apos;s Hunter key to find their emails, which isn&apos;t set up yet.</div>}
+        {!flags.dataforseo && (s.sources.reddit || s.sources.local) && <div className="ag-note ag-note-warn">Reddit and Google Maps search need {BRAND.name}&apos;s DataForSEO account, which isn&apos;t set up yet. Hacker News and competitor reviews still work.</div>}
+        {s.sources.companies && !flags.hunter && <div className="ag-note ag-note-warn">Companies like your customers needs {BRAND.name}&apos;s Hunter key to find their emails, which isn&apos;t set up yet.</div>}
         {flags.hunterOut && !demo && <div className="ag-note ag-note-warn">Hunter’s email credits are used up, so new leads come without an email until they renew. You can still add one by hand, or upgrade Hunter.</div>}
         {data.lastError && !running && <div className="ag-note ag-note-crit">The last search had a problem: {data.lastError}</div>}
 

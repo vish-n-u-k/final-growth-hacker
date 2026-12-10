@@ -7,6 +7,7 @@ import {
 } from '@/lib/email-outreach/followups'
 import { fmtDate, initials, type Notify } from './shared'
 import { Pager, usePages } from '@/components/tool-ui'
+import { BRAND } from '@/lib/brand'
 
 // Email Outreach → Done: follow-ups closed in the last two weeks (a reply, opt-out or bounce
 // found in Gmail, or skipped by the user, which can be restored) and every email sent or
@@ -81,7 +82,7 @@ export default function Done({ reloadKey, sent, notify, onChanged, onCancel }: {
       <Pager p={closedPg} />
 
       <h2 className="eo-h">Emails sent <span className="eo-count">{sent.length}</span></h2>
-      {sent.length === 0 ? <p className="eo-empty">Emails you send from any GrowJin tool show up here.</p> : (
+      {sent.length === 0 ? <p className="eo-empty">Emails you send from any {BRAND.name} tool show up here.</p> : (
         <div className="eo-list">
           {sentPg.items.map(e => (
             <div key={e.id} className="eo-row">

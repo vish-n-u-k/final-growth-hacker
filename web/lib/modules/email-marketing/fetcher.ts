@@ -1,5 +1,6 @@
 import * as cheerio from 'cheerio'
 import { promises as dnsPromises } from 'dns'
+import { BRAND } from '@/lib/brand'
 
 export interface EmailMarketingFetchResult {
   url: string
@@ -133,7 +134,7 @@ export async function fetchEmailMarketingData(
   let html = ''
   try {
     const res = await fetch(url, {
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; GrowJinBot/1.0)' },
+      headers: { 'User-Agent': `Mozilla/5.0 (compatible; ${BRAND.name}Bot/1.0)` },
       signal: AbortSignal.timeout(15000),
     })
     if (res.ok) html = await res.text()

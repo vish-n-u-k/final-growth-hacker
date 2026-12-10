@@ -5,6 +5,7 @@ import { eq } from 'drizzle-orm'
 import { isJsShell } from '@/lib/audit/js-shell'
 import { detectBlock, type BlockInfo } from '@/lib/audit/blocked'
 import { getCompetitors } from '@/lib/modules/competitor-registry'
+import { BRAND } from '@/lib/brand'
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -42,7 +43,7 @@ export interface BrandAuditFetchResult {
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
-const UA = 'Mozilla/5.0 (compatible; GrowJinBot/1.0; +https://growjin.com)'
+const UA = `Mozilla/5.0 (compatible; ${BRAND.name}Bot/1.0; +https://${BRAND.domain})`
 const clean = (s: string) => s.replace(/\s+/g, ' ').trim()
 
 export async function fetchPage(url: string): Promise<{ html: string; block: BlockInfo | null }> {

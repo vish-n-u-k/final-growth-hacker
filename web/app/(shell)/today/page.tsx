@@ -10,6 +10,7 @@ import TodayDashboard from '@/components/TodayDashboard'
 import type { ActionCard } from '@/lib/daily/signals'
 import type { DBItemFull } from '@/lib/modules/types'
 import { validTimezone } from '@/lib/frekto/time'
+import { BRAND } from '@/lib/brand'
 
 const BLOG_LIMITS: Record<string, number> = {
   blog: 30, saas: 15, ecommerce: 12, agency: 10,
@@ -202,7 +203,7 @@ export default async function TodayPage() {
       dailyEmailEnabled={brand.dailyEmailEnabled ?? false}
       dailyEmailTo={brand.notificationEmail ?? null}
       blogData={{
-        blogs: recentBlogs.map(b => ({ ...b, mdUrl: blogMarkdownUrl((process.env.NEXT_PUBLIC_APP_URL || 'https://app.growjin.com'), b.id) })),
+        blogs: recentBlogs.map(b => ({ ...b, mdUrl: blogMarkdownUrl((process.env.NEXT_PUBLIC_APP_URL || `https://app.${BRAND.domain}`), b.id) })),
         limit: blogLimit,
         activeCount: blogActiveCount,
         weeklyDue: blogWeeklyDue,

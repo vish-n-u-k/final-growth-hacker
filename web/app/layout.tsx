@@ -4,6 +4,7 @@ import Script from 'next/script'
 import './globals.css'
 import { cn } from "@/lib/utils";
 import PwaRegister from '@/components/PwaRegister'
+import { BRAND, brandColorCss } from '@/lib/brand'
 
 // Outfit for body text, Fraunces for headings, Geist Mono only for code-like bits.
 // --font-display / --font-body are mapped onto these in globals.css so older rules keep working.
@@ -12,14 +13,14 @@ const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-serif', displa
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' })
 
 export const metadata: Metadata = {
-  title: 'GrowJin',
-  description: 'Your road to 500 users',
+  title: BRAND.name,
+  description: BRAND.tagline,
   icons: {
-    icon: '/growjinlogo.svg',
+    icon: BRAND.logo,
     apple: '/icons/apple-touch-icon.png',
   },
   // iPhone "Add to Home Screen": open full-screen with its own name instead of as a Safari tab.
-  appleWebApp: { capable: true, title: 'GrowJin', statusBarStyle: 'default' },
+  appleWebApp: { capable: true, title: BRAND.name, statusBarStyle: 'default' },
 }
 
 export const viewport: Viewport = {
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `(function(){try{if(localStorage.getItem('gh_theme')==='dark'){document.documentElement.classList.remove('light')}}catch(e){}})()`,
           }}
         />
+        {brandColorCss() && <style dangerouslySetInnerHTML={{ __html: brandColorCss() }} />}
       </head>
       <body>
         {children}

@@ -12,6 +12,7 @@ import { readGoogleAdsCreds } from '@/lib/agents/google-ads'
 import { searchFallback, tidySearchData } from '@/lib/agents/search-agent'
 import { readSearchData } from '@/lib/agents/store'
 import SearchAgentPage from '@/components/agents/SearchAgentPage'
+import { BRAND } from '@/lib/brand'
 
 export const dynamic = 'force-dynamic'
 
@@ -43,7 +44,7 @@ async function SearchAgent() {
       : Promise.resolve([]),
     readGoogleAdsCreds(brand.id).catch(() => null),
   ])
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://app.growjin.com'
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL || `https://app.${BRAND.domain}`
 
   return (
     <SearchAgentPage

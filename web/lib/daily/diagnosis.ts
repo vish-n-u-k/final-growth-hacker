@@ -19,6 +19,7 @@ import { getPosthogSegments } from '@/lib/mcp/tools/get_posthog_segments'
 import { openSignal, clearSignals, getOpenSignals, saveSnapshot, type SignalInput } from '@/lib/signals'
 import { getActivity } from '@/lib/signals/activity'
 import { checkGa4 } from '@/lib/integrations/health'
+import { BRAND } from '@/lib/brand'
 
 export type GrowthStage = 'awareness' | 'conversion' | 'retention' | 'growth' | 'unknown'
 
@@ -222,7 +223,7 @@ function isAppBrand(m: DiagnosisMetrics): boolean {
 export function findStage(m: DiagnosisMetrics): { stage: GrowthStage; summary: string } {
   const t = m.traffic
   if (!t) {
-    if (m.gaProblem) return { stage: 'unknown', summary: `Google Analytics is connected, but GrowJin can't read it, so traffic and conversions can't be measured yet. ${m.gaProblem}` }
+    if (m.gaProblem) return { stage: 'unknown', summary: `Google Analytics is connected, but ${BRAND.name} can't read it, so traffic and conversions can't be measured yet. ${m.gaProblem}` }
     return { stage: 'unknown', summary: 'Google Analytics is not connected, so traffic and conversions can\'t be measured yet.' }
   }
 
@@ -273,7 +274,7 @@ function blogPlay(m: DiagnosisMetrics, reason: string): Play | null {
   // Only when we can actually see the blog and its newest post is old.
   // Unknown dates or no visible blog → say nothing rather than guess.
   if (m.blog.canSee && m.blog.daysSinceLast !== null && m.blog.daysSinceLast >= BLOG_GAP_DAYS) {
-    const where = m.blog.source === 'rss' ? 'your blog feed' : m.blog.source === 'sitemap' ? 'your sitemap' : 'GrowJin'
+    const where = m.blog.source === 'rss' ? 'your blog feed' : m.blog.source === 'sitemap' ? 'your sitemap' : `${BRAND.name}`
     return {
       signalKey: 'blog-weekly',
       title: 'Publish a new blog post',
@@ -325,23 +326,23 @@ export function buildPlays(stage: GrowthStage, m: DiagnosisMetrics): Play[] {
             signalKey: 'fix-ga4-tracking',
             title: 'Fix Google Analytics tracking',
             detail: 'Google Analytics recorded zero visits in 30 days. Either the tracking tag is missing from the site or the connected GA4 property is the wrong one.',
-            action: 'Check the GA4 tag (gtag.js or Google Tag Manager) loads on every page of the site, and that the property ID in GrowJin Settings → Integrations matches the property receiving data.',
+            action: `Check the GA4 tag (gtag.js or Google Tag Manager) loads on every page of the site, and that the property ID in ${BRAND.name} Settings → Integrations matches the property receiving data.`,
             route: 'code',
             priority: 3,
           }
         : m.gaProblem ? {
             signalKey: 'fix-ga4-access',
             title: 'Fix Google Analytics access',
-            detail: `Google Analytics is connected, but GrowJin can't read it: ${m.gaProblem}`,
-            action: 'Fix it in Google, then in GrowJin go to Settings → Integrations → Google Analytics Data API and press Test again.',
+            detail: `Google Analytics is connected, but ${BRAND.name} can't read it: ${m.gaProblem}`,
+            action: `Fix it in Google, then in ${BRAND.name} go to Settings → Integrations → Google Analytics Data API and press Test again.`,
             route: 'manual',
             priority: 3,
           }
         : {
             signalKey: 'connect-ga4',
             title: 'Connect Google Analytics',
-            detail: 'Without traffic data GrowJin can\'t tell whether your problem is getting visitors, converting them, or keeping them, so suggestions are generic.',
-            action: 'In GrowJin go to Settings → Integrations → Google Analytics Data API and add your service account credentials.',
+            detail: `Without traffic data ${BRAND.name} can't tell whether your problem is getting visitors, converting them, or keeping them, so suggestions are generic.`,
+            action: `In ${BRAND.name} go to Settings → Integrations → Google Analytics Data API and add your service account credentials.`,
             route: 'manual',
             priority: 3,
           })

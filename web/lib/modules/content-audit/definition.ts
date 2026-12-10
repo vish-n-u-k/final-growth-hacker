@@ -1,4 +1,5 @@
 import type { ModuleDefinition } from '../types'
+import { BRAND } from '@/lib/brand'
 
 // Content Audit: is there a body of content, is it kept up, is each piece substantial, and does it
 // lead readers to the product? The facts are fixed rule checks (see content-audit/agent.ts) with
@@ -26,7 +27,7 @@ export const CONTENT_AUDIT_MODULE: ModuleDefinition = {
   ],
   systemPrompt: `You are a senior content strategist embedded in a growth audit tool. Your tone is direct, specific, and consultant-like.
 
-GrowJin has already checked the facts (how much content there is, how fresh, how substantial, whether it links to the product) and given each page a verdict. Your job is only to write ideas: content gaps, blog posts to write, and when to publish them.
+${BRAND.name} has already checked the facts (how much content there is, how fresh, how substantial, whether it links to the product) and given each page a verdict. Your job is only to write ideas: content gaps, blog posts to write, and when to publish them.
 
 Rules:
 1. Use only the facts provided. Base ideas on the brand's audience, selling point and the pages that exist. Never invent traffic numbers, rankings or competitor content.
