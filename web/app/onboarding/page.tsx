@@ -176,7 +176,7 @@ export default function OnboardingPage() {
       return
     }
 
-    router.push('/start')   // /start picks the home page (Ask for early access, else Growth Path)
+    router.push('/dashboard?module=foundation')   // land on Foundation; Growth Path starts its first analysis
   }
 
   return (

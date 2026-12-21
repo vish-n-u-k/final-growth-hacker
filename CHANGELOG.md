@@ -1,5 +1,10 @@
 # What's new in GrowJin
 
+## 21 Dec 2026
+
+### Improved
+- **New accounts start on Foundation.** After you add your brand, GrowJin opens the Foundation module and starts checking your site straight away.
+
 ## 30 Nov 2026
 
 ### Fixed
