@@ -1,17 +1,17 @@
 import { redirect } from 'next/navigation'
-import { and, eq, isNotNull } from 'drizzle-orm'
+import { eq } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { modules } from '@/lib/db/schema'
 import { getSessionUser, getBrandForUser, getAccessCached } from '@/lib/server-session'
 import { hasEarlyAccess } from '@/lib/early-access'
 import { askIsHome } from '@/lib/features'
-import { isPathModule } from '@/lib/modules/registry'
+import { isPathModule, MODULE_MAP } from '@/lib/modules/registry'
 
 export const dynamic = 'force-dynamic'
 
-// Where people land after logging in (and when they open the app): users with an analysed
-// roadmap go to Today. Until at least one Growth Path module has been analysed they go to Growth Path,
-// which starts Foundation (and sends anyone who hasn't finished onboarding there). Today is a Pro tool,
+// Where people land after logging in (and when they open the app): users whose whole
+// roadmap has been analysed go to Today. While any step is still not analysed they go to Growth Path,
+// which starts Foundation on a first visit (and sends anyone who hasn't finished onboarding there). Today is a Pro tool,
 // so Free users land on Growth Path instead of an upgrade screen.
 export default async function Start() {
   const user = await getSessionUser()
@@ -20,12 +20,14 @@ export default async function Start() {
   if (!brand) redirect('/onboarding')
   // Ask is home for early-access users (lib/features.ts)
   if (askIsHome(await hasEarlyAccess(user.email))) redirect('/ask')
-  const [analysed, access] = await Promise.all([
-    db.select({ type: modules.type }).from(modules)
-      .where(and(eq(modules.brandId, brand.id), isNotNull(modules.lastAnalyzedAt))),
+  const [rows, access] = await Promise.all([
+    db.select({ type: modules.type, status: modules.status, lastAnalyzedAt: modules.lastAnalyzedAt })
+      .from(modules).where(eq(modules.brandId, brand.id)),
     getAccessCached(brand.id, user.email),
   ])
-  // Tools and internal modules (Meta Ads, Outreach, Growth Stage) aren't part of the roadmap
-  const roadmapAnalysed = analysed.some(m => isPathModule(m.type))
+  // The roadmap's steps for this brand (the same ones the sidebar locks in order): not tools or internal
+  // modules, not steps that don't apply to this kind of business, not coming-soon ones
+  const steps = rows.filter(m => isPathModule(m.type) && m.status !== 'not-applicable' && !MODULE_MAP[m.type].comingSoon)
+  const roadmapAnalysed = steps.length > 0 && steps.every(m => m.lastAnalyzedAt)
   redirect(roadmapAnalysed && access.pro ? '/today' : '/dashboard')
 }

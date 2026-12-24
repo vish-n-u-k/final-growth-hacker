@@ -3,7 +3,7 @@
 ## 24 Dec 2026
 
 ### Improved
-- **Your roadmap comes first until it's been checked.** If none of your roadmap has been analysed yet, logging in opens your roadmap instead of Today. Once a module has been analysed, you land on Today as before.
+- **Your roadmap comes first until it's been checked.** While any step of your roadmap still hasn't been analysed, logging in opens your roadmap instead of Today. Once every step has been analysed, you land on Today.
 
 ## 21 Dec 2026
 
