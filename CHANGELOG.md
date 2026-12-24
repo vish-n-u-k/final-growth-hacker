@@ -1,5 +1,10 @@
 # What's new in GrowJin
 
+## 24 Dec 2026
+
+### Improved
+- **Your roadmap comes first until it's been checked.** If none of your roadmap has been analysed yet, logging in opens your roadmap instead of Today. Once a module has been analysed, you land on Today as before.
+
 ## 21 Dec 2026
 
 ### Improved
